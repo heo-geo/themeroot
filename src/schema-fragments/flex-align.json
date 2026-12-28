@@ -1,0 +1,40 @@
+{
+  "description": "Flexbox cross-axis alignment and main-axis distribution for one breakpoint. CSS: --<var>-align / --<var>-justify, with -mob for mobile.",
+  "params": {
+    "var": null,
+    "breakpoint": "desktop",
+    "visible_if": ""
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "align_items$id_suffix",
+      "label": "Align items (cross-axis)",
+      "options": [
+        { "value": "flex-start", "label": "Start" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "End" },
+        { "value": "stretch", "label": "Stretch" }
+      ],
+      "default": "flex-start",
+      "visible_if": "$visible_if"
+    },
+    {
+      "type": "select",
+      "id": "justify_content$id_suffix",
+      "label": "Distribute items (main-axis)",
+      "options": [
+        { "value": "flex-start", "label": "Start" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "End" },
+        { "value": "space-between", "label": "Space between" }
+      ],
+      "default": "flex-start",
+      "visible_if": "$visible_if"
+    }
+  ],
+  "css": [
+    "--$var-align$css_suffix: {{ $settings.align_items$id_suffix }};",
+    "--$var-justify$css_suffix: {{ $settings.justify_content$id_suffix }};"
+  ]
+}

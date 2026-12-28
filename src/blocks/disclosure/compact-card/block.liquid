@@ -1,0 +1,138 @@
+{% doc %}
+  Compact content card for a Dropdown Item using the "Compact cards" layout.
+
+  Intentionally not registered in the Builder — context-scoped to the
+  Dropdown Item's accordion panel.
+
+  {% render 'tr-block-disclosure-compact-card' %}
+{% enddoc %}
+
+{% liquid
+  assign title = block.settings.title | default: 'Content item'
+  assign icon_svg = block.settings.icon_svg
+  assign layout = block.settings.layout | default: 'compact'
+  assign css_vars = ''
+
+  if block.settings.text_color != blank
+    assign css_vars = '--compact-card-text-color: ' | append: block.settings.text_color
+  endif
+  if block.settings.number_color != blank
+    assign css_vars = css_vars | append: '; --compact-card-number-color: ' | append: block.settings.number_color
+  endif
+  if block.settings.badge_color != blank
+    assign css_vars = css_vars | append: '; --compact-card-badge-color: ' | append: block.settings.badge_color
+  endif
+  if block.settings.badge_background_color != blank
+    assign css_vars = css_vars | append: '; --compact-card-badge-bg: ' | append: block.settings.badge_background_color
+  endif
+  if block.settings.badge_border_color != blank
+    assign css_vars = css_vars | append: '; --compact-card-badge-border-color: ' | append: block.settings.badge_border_color
+  endif
+  if block.settings.link_label_color != blank
+    assign css_vars = css_vars | append: '; --compact-card-link-label-color: ' | append: block.settings.link_label_color
+  endif
+
+  assign target = ''
+  if block.settings.open_in_new_tab and block.settings.link != blank
+    assign target = '_blank'
+  endif
+%}
+
+<article
+  class="<% style.Root %> {% if layout == 'column' %}<% style.Root--column %>{% endif %}"
+  {% if css_vars != blank %}style="{{ css_vars }}"{% endif %}
+  {{ block.shopify_attributes }}
+>
+  {% if block.settings.link != blank %}
+    <a
+      class="<% style.Root__layout %>"
+      href="{{ block.settings.link }}"
+      aria-label="{{ title }}{% if target != blank %} (opens in a new tab){% endif %}"
+      {% if target != blank %}target="{{ target }}" rel="noopener noreferrer"{% endif %}
+    >
+  {% else %}
+    <div class="<% style.Root__layout %>">
+  {% endif %}
+    <span class="<% style.Root__number %>" aria-hidden="true">
+      {{ block.settings.number | default: '01' }}
+    </span>
+    <div class="<% style.Root__icon %>" aria-hidden="true">
+      {% if icon_svg != blank %}
+        {{ icon_svg }}
+      {% else %}
+        <span>{{ block.settings.number | default: '01' }}</span>
+      {% endif %}
+    </div>
+    <div class="<% style.Root__content %>">
+      <div class="<% style.Root__title-row %>">
+        <{{ block.settings.heading_tag | default: 'h4' }} class="<% style.Root__title %>">{{ title }}</{{ block.settings.heading_tag | default: 'h4' }}>
+        {% if block.settings.badge_primary != blank %}
+          <span class="<% style.Root__badge %>">{{ block.settings.badge_primary }}</span>
+        {% endif %}
+        {% if block.settings.badge_secondary != blank %}
+          <span class="<% style.Root__badge %>">{{ block.settings.badge_secondary }}</span>
+        {% endif %}
+      </div>
+      {% if block.settings.description != blank %}
+        <p class="<% style.Root__description %>">{{ block.settings.description }}</p>
+      {% endif %}
+      {% if block.settings.link != blank and layout == 'column' %}
+        <span class="<% style.Root__link-label %>">
+          {{ block.settings.link_label | default: 'View details' }}
+        </span>
+      {% endif %}
+    </div>
+  {% if block.settings.link != blank %}
+    </a>
+  {% else %}
+    </div>
+  {% endif %}
+</article>
+
+{% schema %}
+{
+  "name": "Compact Card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "info": "Pick the level that fits the page outline: one below the section's heading.",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "p", "label": "Paragraph" }
+      ],
+      "default": "h4"
+    },
+    { "type": "text", "id": "number", "label": "Number", "default": "01" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "compact", "label": "Compact" },
+        { "value": "column", "label": "Megamenu column" }
+      ],
+      "default": "compact"
+    },
+    { "type": "text", "id": "title", "label": "Title", "default": "Content item" },
+    { "type": "textarea", "id": "description", "label": "Description" },
+    { "type": "color", "id": "text_color", "label": "Text color" },
+    { "type": "color", "id": "number_color", "label": "Number color" },
+    { "type": "color", "id": "badge_color", "label": "Badge color" },
+    { "type": "color", "id": "badge_background_color", "label": "Badge background color" },
+    { "type": "color", "id": "badge_border_color", "label": "Badge border color" },
+    { "type": "textarea", "id": "icon_svg", "label": "Icon SVG", "info": "Optional. Paste SVG markup for the icon tile." },
+    { "type": "text", "id": "badge_primary", "label": "First badge" },
+    { "type": "text", "id": "badge_secondary", "label": "Second badge" },
+    {"$fragment": "link", "new_tab_default": true},
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "View details", "visible_if": "{{ block.settings.link != blank and block.settings.layout == 'column' }}" },
+    { "type": "color", "id": "link_label_color", "label": "Link label color", "visible_if": "{{ block.settings.link != blank and block.settings.layout == 'column' }}" }
+  ],
+  "presets": [{ "name": "Lab Card" }]
+}
+{% endschema %}

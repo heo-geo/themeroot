@@ -1,0 +1,73 @@
+{% doc %}
+  Renders a single blog article as a card: image, category badge (first tag),
+  date, title, excerpt, and a "Read article" link.
+
+  @param {article} article - Required. The article to render.
+  @param {boolean} [show_image] - Whether to render the featured image. Default: true.
+  @param {boolean} [show_excerpt] - Whether to render the excerpt. Default: true.
+  @param {boolean} [show_link] - Whether to render the "Read article" link. Default: true.
+  @param {boolean} [featured] - Image and text side by side from tablet, with a larger title. Default: false.
+
+  @example
+  {% render 'tr-snippet-article-card', article: article, show_image: true %}
+{% enddoc %}
+
+{% liquid
+  assign show_image = show_image | default: true, allow_false: true
+  assign show_excerpt = show_excerpt | default: true, allow_false: true
+  assign show_link = show_link | default: true, allow_false: true
+  assign article_image_alt = article.image.alt | default: article.title
+%}
+
+{% if article != blank %}
+  <article class="<% style.ArticleCard %>{% if featured %} <% style.ArticleCard--featured %>{% endif %}">
+    {% if show_image %}
+      {% if article.image %}
+        <div class="<% style.ArticleCard-media %>">
+          <a href="{{ article.url }}" tabindex="-1" aria-hidden="true">
+            {% render 'tr-snippet-picture',
+              desktop: article.image,
+              alt: article_image_alt,
+              loading: 'lazy',
+              sizes: '(min-width: 1024px) 33vw, 100vw',
+              classImg: '<% style.ArticleCard-image %>'
+            %}
+          </a>
+        </div>
+      {% else %}
+        <div class="<% style.ArticleCard-media %>">
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg <% style.ArticleCard-image %>' }}
+        </div>
+      {% endif %}
+    {% endif %}
+
+    <div class="<% style.ArticleCard-body %>">
+      <p class="<% style.ArticleCard-meta %>">
+        {% if article.tags.size > 0 %}
+          <span class="<% style.ArticleCard-badge %>">{{ article.tags.first }}</span>
+        {% endif %}
+        <time class="<% style.ArticleCard-date %>" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+          {{ article.published_at | date: format: 'month_day_year' }}
+        </time>
+      </p>
+
+      <h3 class="<% style.ArticleCard-title %>">
+        <a href="{{ article.url }}" class="<% style.ArticleCard-titleLink %>">{{ article.title }}</a>
+      </h3>
+
+      {% if show_excerpt %}
+        <p class="<% style.ArticleCard-excerpt %>">
+          {{ article.excerpt_or_content | strip_html | truncate: 200 }}
+        </p>
+      {% endif %}
+
+      {% if show_link %}
+        <a href="{{ article.url }}" class="<% style.ArticleCard-link %>">
+          <span aria-hidden="true">{{ 'blogs.grid.read_article' | t }}</span>
+          <span class="visually-hidden">{{ 'blogs.grid.read_article' | t }}: {{ article.title }}</span>
+          {% render 'tr-snippet-icon-arrow', icon_class: '<% style.ArticleCard-linkIcon %>' %}
+        </a>
+      {% endif %}
+    </div>
+  </article>
+{% endif %}

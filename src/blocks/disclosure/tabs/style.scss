@@ -1,0 +1,70 @@
+@use '../../../scss/mixins/mq';
+@use '../../../scss/functions/units';
+@use '../../../scss/abstracts/theme-colors' as colors;
+
+.Root {
+  display: block;
+  padding: var(--tabs-pt-mob, 0) var(--tabs-pr-mob, 0) var(--tabs-pb-mob, 0)
+    var(--tabs-pl-mob, 0);
+
+  @include mq.media-laptop {
+    padding: var(--tabs-pt, 0) var(--tabs-pr, 0) var(--tabs-pb, 0)
+      var(--tabs-pl, 0);
+  }
+
+  &__list {
+    display: flex;
+    gap: units.rem-calc(20);
+    margin-bottom: units.rem-calc(16);
+    // Room for the focus ring, which the scroll container would clip
+    margin-inline: units.rem-calc(-4);
+    padding: units.rem-calc(4) units.rem-calc(4) 0;
+    overflow-x: auto;
+    border-bottom: 1px solid colors.$color-border-default;
+    scrollbar-width: none;
+
+    &[hidden] {
+      display: none;
+    }
+
+    @include mq.media-laptop {
+      gap: units.rem-calc(28);
+      margin-bottom: units.rem-calc(24);
+    }
+  }
+
+  // Tab buttons are created by <tr-tabs>, so they're matched by role, not class
+  &__list > [role='tab'] {
+    flex-shrink: 0;
+    min-height: units.rem-calc(44);
+    margin-bottom: -1px;
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: colors.$color-text-subdued;
+    font: inherit;
+    font-size: units.rem-calc(12);
+    font-weight: 700;
+    cursor: pointer;
+
+    @include mq.media-laptop {
+      min-height: units.rem-calc(48);
+      font-size: units.rem-calc(13);
+    }
+
+    &[aria-selected='true'] {
+      color: colors.$color-text-primary;
+      border-bottom-color: colors.$color-text-primary;
+    }
+
+    &:hover {
+      color: colors.$color-text-primary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+}

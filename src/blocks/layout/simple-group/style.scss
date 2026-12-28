@@ -1,0 +1,75 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  display: flex;
+  flex-direction: var(
+    --simple-group-direction-mobile,
+    var(--simple-group-direction, column)
+  );
+  align-items: var(
+    --simple-group-align-mobile,
+    var(--simple-group-align, flex-start)
+  );
+  justify-content: var(
+    --simple-group-justify-mobile,
+    var(--simple-group-justify, flex-start)
+  );
+  gap: var(--simple-group-gap-mobile, var(--simple-group-gap, 16px));
+  width: var(--simple-group-width-mobile, var(--simple-group-width, 100%));
+  max-width: var(
+    --simple-group-max-width-mobile,
+    var(--simple-group-max-width, initial)
+  );
+  padding-top: var(
+    --simple-group-padding-top-mobile,
+    var(--simple-group-padding-top, 0px)
+  );
+  padding-bottom: var(
+    --simple-group-padding-bottom-mobile,
+    var(--simple-group-padding-bottom, 0px)
+  );
+  padding-left: var(
+    --simple-group-padding-left-mobile,
+    var(--simple-group-padding-left, 0px)
+  );
+  padding-right: var(
+    --simple-group-padding-right-mobile,
+    var(--simple-group-padding-right, 0px)
+  );
+  margin-top: var(
+    --simple-group-margin-top-mobile,
+    var(--simple-group-margin-top, 0px)
+  );
+  margin-bottom: var(
+    --simple-group-margin-bottom-mobile,
+    var(--simple-group-margin-bottom, 0px)
+  );
+  margin-inline: var(
+    --simple-group-margin-horizontal-mobile,
+    var(--simple-group-margin-horizontal, 0px)
+  );
+
+  @include mq.media-laptop {
+    flex-direction: var(--simple-group-direction, column);
+    align-items: var(--simple-group-align, flex-start);
+    justify-content: var(--simple-group-justify, flex-start);
+    gap: var(--simple-group-gap, 16px);
+    width: var(--simple-group-width, 100%);
+    max-width: var(--simple-group-max-width, initial);
+    padding-top: var(--simple-group-padding-top, 0px);
+    padding-bottom: var(--simple-group-padding-bottom, 0px);
+    padding-left: var(--simple-group-padding-left, 0px);
+    padding-right: var(--simple-group-padding-right, 0px);
+    margin-top: var(--simple-group-margin-top, 0px);
+    margin-bottom: var(--simple-group-margin-bottom, 0px);
+    margin-inline: var(--simple-group-margin-horizontal, 0px);
+  }
+}
+
+// A group that holds a slider takes the row's remaining width instead of
+// sizing to its content: Swiper sizes slides from this width, so a
+// content-sized group grew one gap per frame as the slides widened it.
+.Root:has(> :global(tr-slider)) {
+  flex: 1 1 0%;
+  min-width: 0;
+}

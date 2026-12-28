@@ -1,0 +1,117 @@
+@use '../../scss/functions/units';
+@use '../../scss/abstracts/theme-colors' as colors;
+@use '../../scss/mixins/buttons';
+
+.Root {
+  align-items: stretch;
+  display: none;
+  inset: 0;
+  justify-content: flex-end;
+  position: fixed;
+  z-index: 11;
+
+  // Own solid-color layer fading with opacity: a background transition
+  // re-rasters with the panel and can drop out for a frame (a blink).
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: colors.$color-drawer-overlay;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    will-change: opacity;
+  }
+
+  &:global(.active) {
+    display: flex;
+  }
+
+  &:global(.animated)::before {
+    opacity: 1;
+  }
+
+  // One frame during an overlay handoff: no backdrop fade, so backdrops never
+  // double-stack.
+  &:global(.no-fade)::before {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transition: none;
+    }
+  }
+}
+
+.Drawer {
+  height: 100%;
+  max-width: units.rem-calc(560);
+  transform: translateX(110%);
+  transition: transform 0.4s ease;
+  width: 100%;
+
+  &:global(.is-open) {
+    transform: translateX(0);
+  }
+
+  &__panel {
+    background: colors.$color-drawer-background;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  &__header {
+    align-items: center;
+    border-bottom: 1px solid colors.$color-border-default;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-between;
+    padding: units.rem-calc(20) units.rem-calc(24);
+  }
+
+  &__title {
+    font-size: units.rem-calc(18);
+    margin: 0;
+  }
+
+  &__close {
+    @include buttons.close;
+  }
+
+  &__body {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  &__content {
+    min-height: 100%;
+  }
+
+  &__status,
+  &__error {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(16);
+    padding: units.rem-calc(32) units.rem-calc(24);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__error {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Root,
+  .Drawer {
+    transition: none;
+  }
+}

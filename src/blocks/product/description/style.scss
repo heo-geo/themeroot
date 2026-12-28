@@ -1,0 +1,35 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  padding: var(--description-pt-mob, 0) var(--description-pr-mob, 0)
+    var(--description-pb-mob, 0) var(--description-pl-mob, 0);
+  border: var(--description-border-width-mob, 0) solid
+    var(--description-border-color, currentColor);
+  border-radius: var(--description-radius-mob, 0);
+
+  @include mq.media-laptop {
+    padding: var(--description-pt, 0) var(--description-pr, 0)
+      var(--description-pb, 0) var(--description-pl, 0);
+    border-width: var(--description-border-width, 0);
+    border-radius: var(--description-radius, 0);
+  }
+
+  &__summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  &__content {
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__details[open] &__content {
+    margin-top: 0.75rem;
+  }
+}

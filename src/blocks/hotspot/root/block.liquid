@@ -1,0 +1,300 @@
+{% doc %}
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  HOTSPOT - Clickable image with positioned popover points
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Renders a responsive image (desktop + optional mobile) and hosts one or
+  more `_tr-block-hotspot-point` children, each an absolutely-positioned
+  trigger + popover panel. Runtime positioning/overflow-correction is owned
+  by the `tr-hotspot` custom element (src/core/custom-elements/hotspot).
+  The position locator (`.js-hotspot-locator`) only renders in the Theme
+  Editor (`request.design_mode`).
+
+  {% render 'tr-block-hotspot-root' %}
+{% enddoc %}
+
+{% liquid
+  assign image = block.settings.image
+  assign image_mobile = block.settings.image_mobile
+  assign css_vars = ''
+
+  if image.width and image.height
+    assign media_ar = image.width | append: ' / ' | append: image.height
+    assign css_vars = css_vars | append: '; --stl-media-ar: ' | append: media_ar
+  endif
+
+  if image_mobile.width and image_mobile.height
+    assign media_ar_mob = image_mobile.width | append: ' / ' | append: image_mobile.height
+  else
+    assign media_ar_mob = media_ar
+  endif
+
+  if media_ar_mob
+    assign css_vars = css_vars | append: '; --stl-media-ar-mob: ' | append: media_ar_mob
+  endif
+
+  if block.settings.max_width == 0
+    assign stl_max_width = 'initial'
+  else
+    assign stl_max_width = block.settings.max_width | append: 'px'
+  endif
+  if block.settings.max_width_mobile == 0
+    assign stl_max_width_mob = 'initial'
+  else
+    assign stl_max_width_mob = block.settings.max_width_mobile | append: 'px'
+  endif
+  assign css_vars = css_vars | append: '; --stl-max-width: ' | append: stl_max_width
+  assign css_vars = css_vars | append: '; --stl-max-width-mob: ' | append: stl_max_width_mob
+  if block.settings.max_height > 0
+    assign css_vars = css_vars | append: '; --stl-max-height: ' | append: block.settings.max_height | append: 'px'
+  endif
+  assign css_vars = css_vars | append: '; --stl-radius-mob: ' | append: block.settings.border_radius_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --stl-radius: ' | append: block.settings.border_radius | append: 'px'
+
+  if block.settings.hotspot_border_color != blank
+    assign css_vars = css_vars | append: '; --hotspot-border-color: ' | append: block.settings.hotspot_border_color
+  endif
+  if block.settings.hotspot_wave_color != blank
+    assign css_vars = css_vars | append: '; --hotspot-wave-color: ' | append: block.settings.hotspot_wave_color
+  endif
+  if block.settings.hotspot_open_bg_color != blank
+    assign css_vars = css_vars | append: '; --hotspot-open-bg-color: ' | append: block.settings.hotspot_open_bg_color
+  endif
+  if block.settings.hotspot_open_icon_color != blank
+    assign css_vars = css_vars | append: '; --hotspot-open-icon-color: ' | append: block.settings.hotspot_open_icon_color
+  endif
+  if block.settings.hotspot_arrow_color != blank
+    assign css_vars = css_vars | append: '; --hotspot-arrow-color: ' | append: block.settings.hotspot_arrow_color
+  endif
+  if block.settings.hotspot_arrow_size > 0
+    assign css_vars = css_vars | append: '; --hotspot-arrow-size: ' | append: block.settings.hotspot_arrow_size | append: 'px'
+  endif
+
+  assign image_alt = block.settings.image.alt | default: shop.name
+%}
+
+<tr-hotspot
+  class="<% style.Root %>"
+  style="{{ css_vars }}"
+  data-single-open="{{ block.settings.single_open }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="<% style.Root__media %> js-hotspot-media is-loading">
+    {% if image != blank %}
+      {% render 'tr-snippet-picture',
+        desktop: image,
+        mobile: image_mobile,
+        alt: image_alt,
+        loading: 'eager',
+        fetch_priority: 'high',
+        classImg: '<% style.Root__image %> js-hotspot-image'
+      %}
+    {% else %}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg <% style.Root__image %>' }}
+    {% endif %}
+
+    <div class="<% style.Root__points %>">
+      {% content_for 'blocks' %}
+    </div>
+
+    {% if request.design_mode %}
+      <div class="<% style.Root__locator %> js-hotspot-locator">
+        <button
+          type="button"
+          class="<% style.Root__locator-toggle %> js-hotspot-locator-toggle"
+          aria-pressed="false"
+        >
+          {{ 'general.hotspot_locator.toggle_label' | t }}
+        </button>
+        <p
+          class="<% style.Root__locator-readout %> js-hotspot-locator-readout"
+          aria-live="polite"
+          hidden
+        ></p>
+        <p
+          class="<% style.Root__locator-json %> js-hotspot-locator-json"
+          hidden
+        ></p>
+      </div>
+    {% endif %}
+  </div>
+</tr-hotspot>
+
+{% schema %}
+{
+  "name": "Hotspot",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image",
+      "info": "Optional — shown at 768px and below."
+    },
+    {
+      "type": "header",
+      "content": "Behavior"
+    },
+    {
+      "type": "checkbox",
+      "id": "single_open",
+      "label": "Only allow one hotspot open at a time",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Hotspot style"
+    },
+    {
+      "type": "color",
+      "id": "hotspot_border_color",
+      "label": "Border color",
+      "default": "#00000066"
+    },
+    {
+      "type": "color",
+      "id": "hotspot_wave_color",
+      "label": "Wave color",
+      "default": "#ffffffcc"
+    },
+    {
+      "type": "color",
+      "id": "hotspot_open_bg_color",
+      "label": "Opened state background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "hotspot_open_icon_color",
+      "label": "Opened state icon color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "hotspot_arrow_color",
+      "label": "Arrow color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "hotspot_arrow_size",
+      "label": "Arrow size",
+      "min": 28,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "header",
+      "content": "Size"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max width (desktop)",
+      "min": 0,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = full width"
+    },
+    {
+      "type": "range",
+      "id": "max_height",
+      "label": "Max height (desktop)",
+      "min": 0,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = the image's own height. A cap crops the image to fit; points keep their place in the frame."
+    },
+    {
+      "type": "range",
+      "id": "max_width_mobile",
+      "label": "Max width (mobile)",
+      "min": 0,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = full width"
+    },
+    {
+      "type": "header",
+      "content": "Corners"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius (desktop)",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "border_radius_mobile",
+      "label": "Border radius (mobile)",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    { "type": "_tr-block-hotspot-point" }
+  ],
+  "presets": [
+    {
+      "name": "Hotspot",
+      "blocks": [
+        {
+          "type": "_tr-block-hotspot-point",
+          "settings": { "pos_x": 25, "pos_y": 50, "pos_x_mobile": 25, "pos_y_mobile": 50 },
+          "blocks": [
+            {
+              "type": "_tr-block-layout-group",
+              "blocks": [
+                { "type": "_tr-block-content-text", "settings": { "text": "<p>Your content here.</p>" } }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "_tr-block-hotspot-point",
+          "settings": { "pos_x": 70, "pos_y": 50, "pos_x_mobile": 70, "pos_y_mobile": 50 },
+          "blocks": [
+            {
+              "type": "_tr-block-layout-group",
+              "blocks": [
+                {
+                  "type": "_tr-block-product-card-mini",
+                  "blocks": [
+                    { "type": "_tr-block-product-card-media" },
+                    { "type": "_tr-block-product-card-content", "settings": { "padding_vertical": 12, "padding": 12, "gap": 4, "padding_vertical_mobile": 12, "padding_mobile": 12, "gap_mobile": 4 }, "blocks": [
+                      { "type": "_tr-block-product-card-title", "settings": { "font_size": 16, "font_size_mobile": 16 } },
+                      { "type": "_tr-block-product-card-price", "settings": { "font_size": 16, "font_size_mobile": 16 } }
+                    ] },
+                    { "type": "_tr-block-product-card-action" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

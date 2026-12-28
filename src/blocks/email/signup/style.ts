@@ -1,0 +1,20 @@
+// This file is auto-generated. Do not edit manually.
+export const style = {
+  'Root': 'tr-block-email-signup-Root',
+  'Root__form': 'tr-block-email-signup-Root__form',
+  'Root__row': 'tr-block-email-signup-Root__row',
+  'Root__field': 'tr-block-email-signup-Root__field',
+  'Root__label': 'tr-block-email-signup-Root__label',
+  'Root__input-wrapper': 'tr-block-email-signup-Root__input-wrapper',
+  'Root__input': 'tr-block-email-signup-Root__input',
+  'Root__submit': 'tr-block-email-signup-Root__submit',
+  'Root__submit--styled': 'tr-block-email-signup-Root__submit--styled',
+  'Root__submit--inline': 'tr-block-email-signup-Root__submit--inline',
+  'Root__message': 'tr-block-email-signup-Root__message',
+  'Root__message--error': 'tr-block-email-signup-Root__message--error',
+  'Root__message--success': 'tr-block-email-signup-Root__message--success',
+  'Root__messages': 'tr-block-email-signup-Root__messages',
+  'Root__consent': 'tr-block-email-signup-Root__consent',
+  'Root__consent-control': 'tr-block-email-signup-Root__consent-control',
+  'Root__description': 'tr-block-email-signup-Root__description',
+} as const

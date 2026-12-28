@@ -1,0 +1,16 @@
+{% doc %}
+  Formats an amount like `| money`, adding the currency code when Theme
+  settings > Currency format > Show currency codes is on. formatMoney()
+  (src/core/utils/money) reads the same setting for prices updated in JS.
+
+  @param {number} amount - Amount in the currency's subunit
+
+  @example
+  {% render 'tr-snippet-money', amount: product.price %}
+{% enddoc %}
+
+{%- if settings.currency_code_enabled -%}
+  {{- amount | money_with_currency -}}
+{%- else -%}
+  {{- amount | money -}}
+{%- endif -%}

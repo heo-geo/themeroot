@@ -1,0 +1,52 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "title": {
+      "type": "tr-section-builder",
+      "blocks": {
+        "heading": {
+          "type": "_tr-block-content-heading",
+          "settings": {
+            "text": "{{ blog.title }}",
+            "tag": "h1",
+            "font_size": 104,
+            "font_size_mobile": 56,
+            "line_height": 0.9,
+            "line_height_mobile": 0.9
+          }
+        }
+      },
+      "block_order": [
+        "heading"
+      ],
+      "settings": {
+        "layout": "stack",
+        "padding_left": 28,
+        "padding_left_mobile": 16,
+        "padding_top": 48,
+        "padding_bottom": 8,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 4,
+        "content_align_h": "flex-start",
+        "text_align": "left",
+        "content_max_width": 1400
+      }
+    },
+    "main": {
+      "type": "tr-section-blog-grid",
+      "settings": {}
+    }
+  },
+  "order": [
+    "title",
+    "main"
+  ]
+}

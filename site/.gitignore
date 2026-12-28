@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+# Copied from README.md and docs/ by scripts/sync-docs.mjs
+src/content/docs/

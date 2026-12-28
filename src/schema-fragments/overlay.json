@@ -1,0 +1,33 @@
+{
+  "description": "Opt-in color overlay over background media. `when` is the Liquid condition (without braces) under which the overlay applies, e.g. a background image is set. No CSS: owners apply it to their own overlay element.",
+  "params": {
+    "when": null
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_overlay",
+      "label": "Enable overlay",
+      "default": false,
+      "visible_if": "{{ $when }}"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#000000",
+      "visible_if": "{{ $when and $settings.enable_overlay == true }}"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 40,
+      "visible_if": "{{ $when and $settings.enable_overlay == true }}"
+    }
+  ]
+}

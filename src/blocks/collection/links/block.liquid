@@ -1,0 +1,303 @@
+{% doc %}
+  A row of collection boxes (`_tr-block-collection-box` children): image and
+  label per collection, with the box for the page you're on outlined. Grid
+  on desktop; grid or a horizontal scroll row on mobile. Tile shape, colors,
+  label case and the active style live here and reach the boxes as `--cl-*`
+  custom properties (the boxes can't see this block's scoped classes).
+
+  {% content_for 'block', type: '_tr-block-collection-links', id: 'collection-links' %}
+{% enddoc %}
+
+{% liquid
+  assign label = 'collections.links.label' | t
+  if block.settings.accessibility_label != blank
+    assign label = block.settings.accessibility_label
+  endif
+
+  assign css_vars = '--cl-cols: ' | append: block.settings.columns
+  assign css_vars = css_vars | append: '; --cl-cols-mob: ' | append: block.settings.columns_mobile
+  assign css_vars = css_vars | append: '; --cl-gap: ' | append: block.settings.gap | append: 'px'
+  assign css_vars = css_vars | append: '; --cl-gap-mob: ' | append: block.settings.gap_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --cl-ratio: ' | append: block.settings.image_ratio
+  assign css_vars = css_vars | append: '; --cl-radius: ' | append: block.settings.tile_radius | append: 'px'
+  assign css_vars = css_vars | append: '; --cl-image-pad: ' | append: block.settings.image_padding | append: '%'
+  assign css_vars = css_vars | append: '; --cl-label-size: ' | append: block.settings.label_size | append: 'px'
+  assign css_vars = css_vars | append: '; --cl-active-width: ' | append: block.settings.active_outline_width | append: 'px'
+  if block.settings.label_uppercase
+    assign css_vars = css_vars | append: '; --cl-label-transform: uppercase'
+  endif
+  if block.settings.hover_zoom
+    assign css_vars = css_vars | append: '; --cl-hover-scale: 1.05'
+  endif
+  if block.settings.label_position == 'overlay'
+    assign css_vars = css_vars | append: '; --cl-label-pos: absolute; --cl-label-offset: 8px; --cl-label-offset-lg: 14px'
+  endif
+  if block.settings.label_style == 'pill'
+    assign css_vars = css_vars | append: '; --cl-label-bg: var(--color-text-primary); --cl-label-color: var(--color-bg-default); --cl-label-pad: 8px 12px; --cl-label-pad-lg: 12px 20px; --cl-label-radius: var(--button-primary-border-radius)'
+  endif
+  if block.settings.active_underline
+    assign css_vars = css_vars | append: '; --cl-active-decoration: underline'
+  endif
+  if block.settings.tile_background != blank
+    assign css_vars = css_vars | append: '; --cl-tile-bg: ' | append: block.settings.tile_background
+  endif
+  if block.settings.text_color != blank
+    assign css_vars = css_vars | append: '; --cl-text: ' | append: block.settings.text_color
+  endif
+  if block.settings.active_color != blank
+    assign css_vars = css_vars | append: '; --cl-active-color: ' | append: block.settings.active_color
+  endif
+  if block.settings.enable_custom_colors
+    assign color_map = 'label-color:custom_text_color,label-bg:custom_background_color,label-border:custom_border_color,label-color-hover:custom_hover_text_color,label-bg-hover:custom_hover_background_color,label-border-hover:custom_hover_border_color' | split: ','
+    for pair in color_map
+      assign parts = pair | split: ':'
+      assign value = block.settings[parts[1]]
+      if value != blank
+        assign css_vars = css_vars | append: '; --cl-' | append: parts[0] | append: ': ' | append: value
+      endif
+    endfor
+  endif
+%}
+
+<nav
+  class="<% style.Root %>{% if block.settings.mobile_layout == 'scroll' %} <% style.Root--scroll-mobile %>{% endif %}"
+  aria-label="{{ label | escape }}"
+  style="{{ css_vars }}; <% fragments.css %>"
+  data-label-style="{{ block.settings.label_style }}"
+  {{ block.shopify_attributes }}
+>
+  <ul class="<% style.Root__list %> o-list-reset" role="list">
+    {% content_for 'blocks' %}
+  </ul>
+</nav>
+
+{% schema %}
+{
+  "name": "Collection links",
+  "tag": null,
+  "blocks": [{ "type": "_tr-block-collection-box" }],
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Add a Collection box per collection. The box for the collection page you're on is outlined."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns (desktop)",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap (desktop)",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile layout",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "scroll", "label": "Scrolling row" }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns (mobile)",
+      "info": "With a scrolling row, the number of boxes in view.",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Gap (mobile)",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Tiles"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image shape",
+      "options": [
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "4 / 5", "label": "Portrait (4:5)" },
+        { "value": "3 / 4", "label": "Portrait (3:4)" },
+        { "value": "16 / 9", "label": "Landscape (16:9)" }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "range",
+      "id": "tile_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "image_padding",
+      "label": "Image padding",
+      "info": "Around images set to Fit inside on their box.",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "%",
+      "default": 10
+    },
+    {
+      "type": "color",
+      "id": "tile_background",
+      "label": "Tile background",
+      "info": "Shows around images set to Fit inside."
+    },
+    {
+      "type": "header",
+      "content": "Labels"
+    },
+    {
+      "type": "range",
+      "id": "label_size",
+      "label": "Font size",
+      "min": 11,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "checkbox",
+      "id": "label_uppercase",
+      "label": "Uppercase",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "label_position",
+      "label": "Label position",
+      "options": [
+        { "value": "below", "label": "Below the image" },
+        { "value": "overlay", "label": "Over the image, bottom left" }
+      ],
+      "default": "below"
+    },
+    {
+      "type": "select",
+      "id": "label_style",
+      "label": "Label style",
+      "options": [
+        { "value": "plain", "label": "Plain" },
+        { "value": "pill", "label": "Pill" }
+      ],
+      "default": "plain",
+      "info": "Pill fills with the text color and uses the primary button's corners."
+    },
+    {
+      "type": "checkbox",
+      "id": "hover_zoom",
+      "label": "Zoom image on hover",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "info": "Leave blank to follow the section."
+    },
+    {
+      "$fragment": "custom-colors",
+      "info": "Colors every label; a Collection box can override its own. Background and border show on the Pill style. An empty color keeps the default, and an empty hover color keeps the normal one."
+    },
+    {
+      "type": "header",
+      "content": "Current page"
+    },
+    {
+      "type": "range",
+      "id": "active_outline_width",
+      "label": "Outline width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 2
+    },
+    {
+      "type": "color",
+      "id": "active_color",
+      "label": "Outline color",
+      "info": "Leave blank to use the text color."
+    },
+    {
+      "type": "checkbox",
+      "id": "active_underline",
+      "label": "Underline the label",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Spacing (desktop)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "cl"
+    },
+    {
+      "type": "header",
+      "content": "Spacing (mobile)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "cl",
+      "breakpoint": "mobile"
+    },
+    {
+      "type": "header",
+      "content": "Accessibility"
+    },
+    {
+      "type": "text",
+      "id": "accessibility_label",
+      "label": "Navigation label",
+      "info": "Read by screen readers. Leave blank for \"Collections\"."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection links",
+      "blocks": [
+        { "type": "_tr-block-collection-box", "settings": { "label": "All", "link": "/collections/all" } },
+        { "type": "_tr-block-collection-box" },
+        { "type": "_tr-block-collection-box" },
+        { "type": "_tr-block-collection-box" }
+      ]
+    }
+  ]
+}
+{% endschema %}

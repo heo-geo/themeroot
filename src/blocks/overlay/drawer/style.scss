@@ -1,0 +1,125 @@
+@use '../../../scss/abstracts/settings';
+@use '../../../scss/abstracts/spacing';
+@use '../../../scss/abstracts/theme-colors' as colors;
+@use '../../../scss/functions/units';
+@use '../../../scss/mixins/buttons';
+@use '../../../scss/mixins/mq';
+
+.Root {
+  position: fixed;
+  inset: 0;
+  z-index: settings.$z-index-drawer;
+  display: none;
+
+  // Own solid-color layer fading with opacity: a background transition
+  // re-rasters with the panel and can drop out for a frame (a blink).
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: colors.$color-drawer-overlay;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out;
+    will-change: opacity;
+  }
+
+  &:global(.active) {
+    display: flex;
+  }
+
+  &:global(.animated)::before {
+    opacity: 1;
+  }
+
+  // One frame during an overlay handoff: no backdrop fade, so backdrops never
+  // double-stack.
+  &:global(.no-fade)::before {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transition: none;
+    }
+  }
+
+  &__panel {
+    // Height comes from flex stretch minus margins; setting it would break the
+    // margin gap.
+    margin-inline: auto var(--drawer-margin-mob, 0px);
+    margin-block: var(--drawer-margin-mob, 0px);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-block-start: var(
+      --drawer-padding-top-mob,
+      #{units.rem-calc(spacing.$mediumlarge)}
+    );
+    padding-block-end: units.rem-calc(spacing.$mediumlarge);
+    padding-inline: var(
+      --drawer-padding-x-mob,
+      #{units.rem-calc(spacing.$small)}
+    );
+    border-left: 1px solid colors.$color-border-default;
+    border-radius: var(--drawer-radius-mob, 0px);
+    background: colors.$color-bg-default;
+    overflow: hidden;
+    transform: translateX(100%);
+    transition: transform 0.5s ease-in-out;
+
+    @include mq.media-laptop {
+      width: min(var(--drawer-max-width, #{units.rem-calc(420)}), 92vw);
+      margin-inline-end: var(--drawer-margin, var(--drawer-margin-mob, 0px));
+      margin-block: var(--drawer-margin, var(--drawer-margin-mob, 0px));
+      padding-block-start: var(
+        --drawer-padding-top,
+        var(--drawer-padding-top-mob, #{units.rem-calc(spacing.$mediumlarge)})
+      );
+      padding-inline: var(
+        --drawer-padding-x,
+        var(--drawer-padding-x-mob, #{units.rem-calc(spacing.$small)})
+      );
+      border-radius: var(--drawer-radius, var(--drawer-radius-mob, 0px));
+    }
+
+    &:global(.is-open) {
+      transform: translateX(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &__close {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-left: auto;
+
+    @include buttons.close;
+  }
+
+  &__close-icon {
+    width: units.rem-calc(14);
+    height: units.rem-calc(14);
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(spacing.$regular);
+    margin-top: units.rem-calc(spacing.$small);
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: 100%;
+    padding-right: units.rem-calc(20);
+  }
+}

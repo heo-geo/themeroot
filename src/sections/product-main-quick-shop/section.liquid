@@ -1,0 +1,37 @@
+<div class="<% style.Root %>" data-quick-shop-product-main>
+  <div class="<% style.Root__media %>">
+    {% render 'tr-snippet-product-media-gallery',
+      gallery_product: product,
+      id_prefix: section.id,
+      show_thumbnails: false
+    %}
+  </div>
+
+  <div class="<% style.Root__details %>">
+    <h3 class="<% style.Root__title %>">{{ product.title }}</h3>
+    {% comment %} Same buy box choices as the product page's form defaults. {% endcomment %}
+    {% render 'tr-snippet-product-form',
+      form_product: product,
+      section_id: section.id,
+      show_quantity: false,
+      show_dynamic_checkout: false,
+      options_fill: true,
+      option_labels_caps: true,
+      button_icon: true,
+      button_price: true,
+      price_position: 'above',
+      preselect: settings.quick_shop_preselect
+    %}
+    <a class="<% style.Root__details-link %>" href="{{ product.url }}">{{ 'products.quick_shop.view_details' | t }}</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product main - Quick Shop",
+  "disabled_on": { "groups": ["*"] },
+  "tag": "section",
+  "class": "<% style.Section %>",
+  "settings": []
+}
+{% endschema %}

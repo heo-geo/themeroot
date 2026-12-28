@@ -1,0 +1,127 @@
+@use '../../../scss/mixins/mq';
+@use '../../../scss/abstracts/theme-colors' as colors;
+
+.Root {
+  --group-bg: transparent;
+  --group-shadow: none;
+  --group-link-z: -1;
+  --group-border-width-mob: 0px;
+  --group-border-width: 0px;
+  --group-border-color: #{colors.$color-border-default};
+  --group-border-offset-width-mob: 0px;
+  --group-border-offset-width: 0px;
+  --group-border-offset-distance-mob: 0px;
+  --group-border-offset-distance: 0px;
+  --group-border-offset-color: #{colors.$color-border-default};
+
+  display: flex;
+  min-width: 0;
+  position: relative;
+  flex-direction: var(--group-dir-mob, column);
+  flex-wrap: var(--group-wrap-mob, nowrap);
+  align-items: var(--group-align-mob, flex-start);
+  justify-content: var(--group-justify-mob, flex-start);
+  gap: var(--group-gap-mob, 16px);
+  width: var(--group-w-mob, 100%);
+  height: auto;
+  align-self: var(--group-self-mob, auto);
+  flex-grow: var(--group-grow-mob, 0);
+  max-width: var(--group-w-clamp-mob, var(--group-max-w-mob, initial));
+  padding-block-start: var(--group-pt-mob, 0px);
+  padding-block-end: var(--group-pb-mob, 0px);
+  padding-inline-start: var(--group-pl-mob, 0px);
+  padding-inline-end: var(--group-pr-mob, 0px);
+  background-color: var(--group-bg, transparent);
+  border: var(--group-border-width-mob, 0px) solid
+    var(--group-border-color, #{colors.$color-border-default});
+  border-radius: var(--group-radius-mob, 0px);
+  box-shadow: var(--group-shadow, none);
+  box-sizing: border-box;
+  outline: var(--group-border-offset-width-mob, 0px) solid
+    var(--group-border-offset-color, #{colors.$color-border-default});
+  outline-offset: var(--group-border-offset-distance-mob, 0px);
+
+  @include mq.media-laptop {
+    flex-direction: var(--group-dir, var(--group-dir-mob, column));
+    flex-wrap: var(--group-wrap, var(--group-wrap-mob, nowrap));
+    align-items: var(--group-align, var(--group-align-mob, flex-start));
+    justify-content: var(--group-justify, var(--group-justify-mob, flex-start));
+    gap: var(--group-gap, var(--group-gap-mob, 16px));
+    width: var(--group-w, var(--group-w-mob, 100%));
+    align-self: var(--group-self, var(--group-self-mob, auto));
+    flex-grow: var(--group-grow, var(--group-grow-mob, 0));
+    max-width: var(
+      --group-w-clamp,
+      var(
+        --group-w-clamp-mob,
+        var(--group-max-w, var(--group-max-w-mob, initial))
+      )
+    );
+    padding-block-start: var(--group-pt, var(--group-pt-mob, 0px));
+    padding-block-end: var(--group-pb, var(--group-pb-mob, 0px));
+    padding-inline-start: var(--group-pl, var(--group-pl-mob, 0px));
+    padding-inline-end: var(--group-pr, var(--group-pr-mob, 0px));
+    border-width: var(--group-border-width, var(--group-border-width-mob, 0px));
+    border-radius: var(--group-radius, var(--group-radius-mob, 0px));
+    outline-width: var(
+      --group-border-offset-width,
+      var(--group-border-offset-width-mob, 0px)
+    );
+    outline-offset: var(
+      --group-border-offset-distance,
+      var(--group-border-offset-distance-mob, 0px)
+    );
+  }
+
+  // Isolating every Group would cut adaptive slider arrows off from the image.
+  &--layered {
+    z-index: 0;
+  }
+
+  // Absolutely positioned layers don't clip to the Group's radius on their own.
+  &__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+
+    picture,
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      object-fit: cover;
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  &__link {
+    position: absolute;
+    inset: 0;
+    z-index: var(--group-link-z, -1);
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: -3px;
+    }
+  }
+
+  .shopify-block.shopify-app-block {
+    width: 100%;
+  }
+
+  // :global: js-link-escape is added by Shopify to the block wrapper; it opts a
+  // block out of the Group link.
+  :global(.js-link-escape) {
+    position: relative;
+    z-index: 2;
+  }
+}

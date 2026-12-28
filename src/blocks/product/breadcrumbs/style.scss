@@ -1,0 +1,11 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  padding: var(--breadcrumbs-pt-mob, 0) var(--breadcrumbs-pr-mob, 0)
+    var(--breadcrumbs-pb-mob, 0) var(--breadcrumbs-pl-mob, 0);
+
+  @include mq.media-laptop {
+    padding: var(--breadcrumbs-pt, 0) var(--breadcrumbs-pr, 0)
+      var(--breadcrumbs-pb, 0) var(--breadcrumbs-pl, 0);
+  }
+}

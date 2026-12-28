@@ -1,0 +1,119 @@
+{% doc %}
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  HEADER DRAWER CONTENT - Free-form content under the mobile menu links
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Static block of `tr-section-header`, rendered between the menu links and
+  the drawer footer of the mobile nav drawer. Accepts the same children as
+  the Mega menu panel (links, groups, sliders, content). Hidden from 1024px,
+  where the nav is the inline bar.
+
+  Listed in the header's `blocks` (Shopify's static-block contract), so it can
+  also be added among the nav items; there `placement` is unset and it renders
+  nothing.
+
+  Intentionally not registered in the Builder — it renders only as the
+  header's static drawer block.
+
+  @param {string} [placement] - 'drawer' when rendered by the header
+
+  @example
+  {% content_for 'block', type: '_tr-block-header-drawer-content', id: 'header-drawer-content', placement: 'drawer' %}
+{% enddoc %}
+
+{% if placement == 'drawer' %}
+  {% liquid
+    assign css_vars = '--hdc-gap: ' | append: block.settings.gap | append: 'px'
+    assign css_vars = css_vars | append: '; --hdc-pt: ' | append: block.settings.padding_top | append: 'px'
+    assign css_vars = css_vars | append: '; --hdc-pb: ' | append: block.settings.padding_bottom | append: 'px'
+  %}
+
+  <div
+    class="<% style.Root %> js-header-drawer-content js-header-drawer-extra"
+    style="{{ css_vars }}"
+    {{ block.shopify_attributes }}
+  >
+    {% content_for 'blocks' %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Mobile drawer content",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shown under the menu links in the mobile menu drawer only."
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap",
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_tr-block-header-link"
+    },
+    {
+      "type": "_tr-block-layout-simple-group"
+    },
+    {
+      "type": "_tr-block-layout-simple-grid-group"
+    },
+    {
+      "type": "_tr-block-layout-group"
+    },
+    {
+      "type": "_tr-block-layout-slider"
+    },
+    {
+      "type": "_tr-block-layout-product-slider"
+    },
+    {
+      "type": "_tr-block-content-heading"
+    },
+    {
+      "type": "_tr-block-content-text"
+    },
+    {
+      "type": "_tr-block-content-image"
+    },
+    {
+      "type": "_tr-block-content-button"
+    },
+    {
+      "type": "_tr-block-layout-divider"
+    },
+    {
+      "type": "_tr-block-layout-spacer"
+    }
+  ]
+}
+{% endschema %}

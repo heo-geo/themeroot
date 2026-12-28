@@ -1,0 +1,76 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  display: grid;
+  grid-template-columns: repeat(
+    var(
+      --simple-grid-group-columns-mobile,
+      var(--simple-grid-group-columns, 3)
+    ),
+    minmax(0, 1fr)
+  );
+  align-items: var(
+    --simple-grid-group-align-mobile,
+    var(--simple-grid-group-align, stretch)
+  );
+  justify-items: var(
+    --simple-grid-group-justify-mobile,
+    var(--simple-grid-group-justify, stretch)
+  );
+  gap: var(--simple-grid-group-gap-mobile, var(--simple-grid-group-gap, 16px));
+  width: var(
+    --simple-grid-group-width-mobile,
+    var(--simple-grid-group-width, 100%)
+  );
+  max-width: var(
+    --simple-grid-group-max-width-mobile,
+    var(--simple-grid-group-max-width, initial)
+  );
+  padding-top: var(
+    --simple-grid-group-padding-top-mobile,
+    var(--simple-grid-group-padding-top, 0px)
+  );
+  padding-bottom: var(
+    --simple-grid-group-padding-bottom-mobile,
+    var(--simple-grid-group-padding-bottom, 0px)
+  );
+  padding-left: var(
+    --simple-grid-group-padding-left-mobile,
+    var(--simple-grid-group-padding-left, 0px)
+  );
+  padding-right: var(
+    --simple-grid-group-padding-right-mobile,
+    var(--simple-grid-group-padding-right, 0px)
+  );
+  margin-top: var(
+    --simple-grid-group-margin-top-mobile,
+    var(--simple-grid-group-margin-top, 0px)
+  );
+  margin-bottom: var(
+    --simple-grid-group-margin-bottom-mobile,
+    var(--simple-grid-group-margin-bottom, 0px)
+  );
+  margin-inline: var(
+    --simple-grid-group-margin-horizontal-mobile,
+    var(--simple-grid-group-margin-horizontal, 0px)
+  );
+
+  @include mq.media-laptop {
+    grid-template-columns: repeat(
+      var(--simple-grid-group-columns, 3),
+      minmax(0, 1fr)
+    );
+    align-items: var(--simple-grid-group-align, stretch);
+    justify-items: var(--simple-grid-group-justify, stretch);
+    gap: var(--simple-grid-group-gap, 16px);
+    width: var(--simple-grid-group-width, 100%);
+    max-width: var(--simple-grid-group-max-width, initial);
+    padding-top: var(--simple-grid-group-padding-top, 0px);
+    padding-bottom: var(--simple-grid-group-padding-bottom, 0px);
+    padding-left: var(--simple-grid-group-padding-left, 0px);
+    padding-right: var(--simple-grid-group-padding-right, 0px);
+    margin-top: var(--simple-grid-group-margin-top, 0px);
+    margin-bottom: var(--simple-grid-group-margin-bottom, 0px);
+    margin-inline: var(--simple-grid-group-margin-horizontal, 0px);
+  }
+}

@@ -1,0 +1,21 @@
+@use '../../scss/abstracts/settings';
+@use '../../scss/mixins/mq';
+
+.Root {
+  padding-block: var(--ab-pb-mob, 0px);
+  background-color: var(--ab-bg, transparent);
+  color: var(--ab-text, inherit);
+
+  @include mq.media-laptop {
+    padding-block: var(--ab-pb, var(--ab-pb-mob, 0px));
+  }
+
+  &__inner {
+    max-width: settings.$container;
+    margin-inline: auto;
+  }
+
+  &--full-width &__inner {
+    max-width: none;
+  }
+}

@@ -1,0 +1,128 @@
+@use '../abstracts/settings' as s;
+@use '../functions/units' as u;
+@use 'mq';
+
+@mixin button-large {
+  font-family: s.$font-body;
+  font-size: u.rem-calc(15);
+  font-weight: 700;
+  line-height: 1.4;
+
+  @include mq.media-laptop {
+    font-size: u.rem-calc(16);
+  }
+
+  @include mq.media-desktop {
+    font-size: u.rem-calc(18);
+  }
+}
+
+@mixin button-medium {
+  font-family: s.$font-body;
+  font-size: u.rem-calc(14);
+  font-weight: 700;
+  line-height: 1.4;
+
+  @include mq.media-laptop {
+    font-size: u.rem-calc(15);
+  }
+
+  @include mq.media-desktop {
+    font-size: u.rem-calc(16);
+  }
+}
+
+@mixin button-small {
+  font-family: s.$font-body;
+  font-size: u.rem-calc(12);
+  font-weight: 700;
+  line-height: 1.4;
+
+  @include mq.media-laptop {
+    font-size: u.rem-calc(14);
+  }
+}
+
+@mixin nav-link {
+  font-family: s.$font-body;
+  font-size: u.rem-calc(15);
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+
+  @include mq.media-laptop {
+    font-size: u.rem-calc(16);
+  }
+
+  @include mq.media-desktop {
+    font-size: u.rem-calc(18);
+  }
+}
+
+@mixin link-large {
+  font-family: s.$font-body;
+  font-size: u.rem-calc(14);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-decoration: underline;
+
+  @include mq.media-laptop {
+    font-size: u.rem-calc(15);
+  }
+
+  @include mq.media-desktop {
+    font-size: u.rem-calc(16);
+  }
+}
+
+@mixin link-medium {
+  font-family: s.$font-body;
+  font-size: u.rem-calc(12);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+
+  @include mq.media-laptop {
+    font-size: u.rem-calc(14);
+  }
+}
+
+@mixin link-small {
+  font-family: s.$font-body;
+  font-size: u.rem-calc(12);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-decoration: underline;
+
+  @include mq.media-laptop {
+    font-size: u.rem-calc(14);
+  }
+}
+
+@mixin font-body {
+  font-family: s.$font-body;
+  font-weight: 400;
+}
+
+@mixin font-heading {
+  font-family: s.$font-heading;
+  font-weight: 700;
+  letter-spacing: s.$font-heading-letter-spacing;
+  text-transform: s.$font-heading-transform;
+}
+
+// Theme settings > Typography > Labels: menus, prices, badges, breadcrumbs.
+@mixin font-label {
+  font-family: s.$font-label;
+  letter-spacing: s.$font-label-letter-spacing;
+  text-transform: s.$font-label-transform;
+}
+
+@mixin font-link {
+  font-family: s.$font-heading;
+  font-weight: 400;
+  text-decoration: none;
+}

@@ -1,0 +1,615 @@
+@use '../abstracts/settings';
+@use '../functions/units';
+@use '../mixins/mq';
+@use '../abstracts/theme-colors' as colors;
+@use '../mixins/typography' as typography;
+
+tr-product-form {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--product-form-gap-mob, #{units.rem-calc(20)});
+
+  @include mq.media-laptop {
+    gap: var(
+      --product-form-gap,
+      var(--product-form-gap-mob, #{units.rem-calc(20)})
+    );
+  }
+
+  &__options {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(16);
+  }
+
+  &__option-group {
+    --option-label-gap: 10px;
+
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(8);
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+
+  &__option-label {
+    display: flex;
+    gap: units.rem-calc(4);
+    padding-bottom: var(--option-label-gap);
+    font-size: units.rem-calc(14);
+  }
+
+  &__option-value {
+    font-weight: 600;
+  }
+
+  &__option-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: units.rem-calc(8);
+  }
+
+  &__option-btn {
+    padding: units.rem-calc(8) units.rem-calc(16);
+    border: 1px solid colors.$color-option-border;
+    border-radius: settings.$option-radius;
+    background: colors.$color-option-bg;
+    color: colors.$color-option-text;
+    cursor: pointer;
+    font-size: units.rem-calc(14);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+
+    &:hover:not(:disabled):not(.product-form__option-btn--selected) {
+      background-color: colors.$color-option-bg-hover;
+      color: colors.$color-option-text-hover;
+    }
+
+    &:has(input:focus-visible) {
+      outline: 2px solid colors.$color-primary;
+      outline-offset: 2px;
+    }
+
+    &--selected {
+      background-color: colors.$color-option-bg-selected;
+      border-color: colors.$color-option-bg-selected;
+      color: colors.$color-option-text-selected;
+    }
+
+    // Still selectable, so its text keeps full contrast (no opacity).
+    &--unavailable {
+      border-style: dashed;
+      text-decoration: line-through;
+      cursor: default;
+    }
+
+    &--unavailable:not(.product-form__option-btn--selected) {
+      color: colors.$color-text-muted;
+    }
+
+    &--swatch {
+      width: var(--product-swatch-size-mob, 36px);
+      height: var(--product-swatch-size-mob, 36px);
+      padding: 0;
+      border-radius: 50%;
+      border: 0;
+      box-shadow: inset 0 0 0 1px colors.$color-swatch-edge;
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+      transition: outline-color 0.15s ease;
+      position: relative;
+      overflow: hidden;
+
+      @media screen and (min-width: 768px) {
+        width: var(--product-swatch-size, var(--product-swatch-size-mob, 36px));
+        height: var(
+          --product-swatch-size,
+          var(--product-swatch-size-mob, 36px)
+        );
+      }
+    }
+
+    // Server-rendered at its final size; <tr-product-form> adds the color.
+    &--swatch.product-form__option-btn--pending {
+      visibility: hidden;
+    }
+
+    &--swatch.product-form__option-btn--selected {
+      background-color: inherit;
+      color: inherit;
+      outline-color: colors.$color-swatch-selected-border;
+    }
+
+    &--swatch.product-form__option-btn--unavailable {
+      opacity: 1;
+      text-decoration: none;
+    }
+
+    &--swatch.product-form__option-btn--unavailable::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      // On the fill: light edges show on dark swatches, the core on light.
+      background: linear-gradient(
+        135deg,
+        transparent 40%,
+        rgb(255 255 255 / 0.9) 40% 44%,
+        rgb(0 0 0 / 0.75) 44% 56%,
+        rgb(255 255 255 / 0.9) 56% 60%,
+        transparent 60%
+      );
+    }
+  }
+
+  // Radios need the element to pick a variant; the noscript select replaces them.
+  &__options {
+    :root.no-js & {
+      display: none;
+    }
+  }
+
+  &__variant-select {
+    width: 100%;
+    min-height: units.rem-calc(44);
+    padding: units.rem-calc(10) units.rem-calc(12);
+    font: inherit;
+    background: colors.$color-input-background;
+    border: 1px solid colors.$color-input-border;
+    border-radius: settings.$input-radius;
+  }
+
+  &__price-block {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(4);
+  }
+
+  &__unit-price,
+  &__tax-note {
+    margin: 0;
+    font-size: units.rem-calc(13);
+    color: colors.$color-text-muted;
+
+    a {
+      color: inherit;
+    }
+  }
+
+  &__installments:empty {
+    display: none;
+  }
+
+  &__quantity {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(8);
+  }
+
+  &__quantity-control {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    border: 1px solid colors.$color-input-border;
+    border-radius: settings.$input-radius;
+    background: colors.$color-input-background;
+  }
+
+  &__quantity-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: units.rem-calc(44);
+    height: units.rem-calc(44);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    svg {
+      width: units.rem-calc(16);
+      height: units.rem-calc(16);
+    }
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: -3px;
+    }
+
+    :root.no-js & {
+      display: none;
+    }
+  }
+
+  &__quantity-input {
+    width: units.rem-calc(56);
+    min-height: units.rem-calc(44);
+    border: 0;
+    background: none;
+    color: var(--color-input-text, inherit);
+    font: inherit;
+    text-align: center;
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      margin: 0;
+      appearance: none;
+    }
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: -3px;
+    }
+  }
+
+  &__quantity-rules {
+    margin: 0;
+    font-size: units.rem-calc(13);
+    color: colors.$color-text-muted;
+  }
+
+  &__selling-plans {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(8);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__plan-group {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(6);
+  }
+
+  &__plan-group-name {
+    margin: units.rem-calc(4) 0 0;
+    font-size: units.rem-calc(14);
+    font-weight: 600;
+  }
+
+  &__plan-option {
+    display: flex;
+    align-items: center;
+    gap: units.rem-calc(8);
+    font-size: units.rem-calc(14);
+    cursor: pointer;
+
+    input {
+      width: units.rem-calc(20);
+      height: units.rem-calc(20);
+      margin: 0;
+      accent-color: colors.$color-primary;
+    }
+
+    &:has(input:disabled) {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__plan-description {
+    margin: 0 0 0 units.rem-calc(28);
+    font-size: units.rem-calc(13);
+    color: colors.$color-text-muted;
+  }
+
+  // Regions with nothing to show for this variant must not add a flex gap.
+  > [data-product-region]:empty {
+    display: none;
+  }
+
+  &__pickup-summary {
+    display: flex;
+    align-items: flex-start;
+    gap: units.rem-calc(10);
+    font-size: units.rem-calc(14);
+  }
+
+  &__pickup-icon {
+    flex-shrink: 0;
+    width: units.rem-calc(18);
+    height: units.rem-calc(18);
+    margin-top: units.rem-calc(2);
+
+    &--available {
+      color: colors.$color-primary;
+    }
+  }
+
+  &__pickup-text,
+  &__pickup-location {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(4);
+  }
+
+  &__pickup-title,
+  &__pickup-time,
+  &__pickup-variant {
+    margin: 0;
+  }
+
+  &__pickup-time,
+  &__pickup-variant,
+  &__pickup-address {
+    font-size: units.rem-calc(13);
+    font-style: normal;
+    color: colors.$color-text-muted;
+  }
+
+  &__pickup-open {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  &__pickup-dialog {
+    width: min(100% - #{units.rem-calc(32)}, #{units.rem-calc(480)});
+    max-height: min(80vh, #{units.rem-calc(640)});
+    padding: units.rem-calc(24);
+    border: 0;
+    border-radius: units.rem-calc(8);
+    background: colors.$color-input-background;
+    color: colors.$color-text-primary;
+
+    &::backdrop {
+      background: rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  &__pickup-header {
+    display: flex;
+    justify-content: space-between;
+    gap: units.rem-calc(16);
+    margin-bottom: units.rem-calc(16);
+  }
+
+  &__pickup-heading {
+    margin: 0;
+    font-size: units.rem-calc(18);
+  }
+
+  &__pickup-name {
+    margin: 0;
+    font-size: units.rem-calc(15);
+  }
+
+  &__pickup-close {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: units.rem-calc(44);
+    height: units.rem-calc(44);
+    margin: units.rem-calc(-10) units.rem-calc(-10) 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    svg {
+      width: units.rem-calc(18);
+      height: units.rem-calc(18);
+    }
+  }
+
+  &__pickup-list {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(16);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__payment-button {
+    margin-top: units.rem-calc(10);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__price {
+    @include typography.font-label;
+
+    display: flex;
+    align-items: baseline;
+    margin: 0;
+    gap: units.rem-calc(8);
+    font-size: units.rem-calc(20);
+    font-weight: 600;
+  }
+
+  &__price-compare {
+    font-size: units.rem-calc(16);
+    font-weight: 400;
+    color: colors.$color-text-muted;
+  }
+
+  &__recipient {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(16);
+  }
+
+  &__recipient-toggle {
+    display: flex;
+    align-items: center;
+    gap: units.rem-calc(8);
+    font-size: units.rem-calc(14);
+    cursor: pointer;
+
+    input {
+      width: units.rem-calc(20);
+      height: units.rem-calc(20);
+      margin: 0;
+      accent-color: colors.$color-primary;
+    }
+
+    input:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  // Shown by the checkbox itself, so it also works without JavaScript.
+  &__recipient-fields {
+    display: none;
+    flex-direction: column;
+    gap: units.rem-calc(16);
+  }
+
+  &__recipient:has(&__recipient-toggle input:checked) &__recipient-fields {
+    display: flex;
+  }
+
+  &__recipient-field {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(6);
+    min-width: 0;
+  }
+
+  &__recipient-label {
+    font-size: units.rem-calc(14);
+    font-weight: 600;
+  }
+
+  &__recipient-control {
+    width: 100%;
+    min-height: units.rem-calc(44);
+    padding: units.rem-calc(10) units.rem-calc(12);
+    font: inherit;
+    color: var(--color-input-text, inherit);
+    background: colors.$color-input-background;
+    border: 1px solid colors.$color-input-border;
+    border-radius: settings.$input-radius;
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--color-error, #b42318);
+    }
+
+    &--textarea {
+      min-height: units.rem-calc(110);
+      resize: vertical;
+    }
+  }
+
+  &__recipient-hint,
+  &__recipient-error {
+    margin: 0;
+    font-size: units.rem-calc(13);
+  }
+
+  &__recipient-hint {
+    color: colors.$color-text-muted;
+  }
+
+  &__recipient-error,
+  &__error {
+    color: var(--color-error, #b42318);
+  }
+
+  // The alert stays in the DOM while empty so screen readers announce it.
+  &__error {
+    margin: 0;
+    font-size: units.rem-calc(14);
+
+    &:not(:empty) {
+      margin-top: units.rem-calc(8);
+    }
+  }
+
+  // Look comes from `btn btn--primary` (Theme settings > Buttons).
+  &__buy-btn {
+    width: 100%;
+    gap: units.rem-calc(10);
+  }
+
+  &__buy-icon {
+    flex-shrink: 0;
+    width: units.rem-calc(18);
+    height: units.rem-calc(18);
+  }
+
+  &__buy-price {
+    display: inline-flex;
+    gap: units.rem-calc(10);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  // Product form block > Options. Swatch rows keep their own layout.
+  &--options-fill
+    &__option-values:not(:has(.product-form__option-btn--swatch)) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
+  }
+
+  &--options-fill &__option-btn:not(&__option-btn--swatch) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: units.rem-calc(48);
+    text-align: center;
+  }
+
+  &--labels-caps &__option-label {
+    font-size: units.rem-calc(12);
+    font-weight: 700;
+  }
+
+  &--labels-caps &__option-value {
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  &__skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(20);
+
+    // The React form never mounts without JS; the noscript price stands in.
+    :root.no-js & {
+      display: none;
+    }
+
+    &-row {
+      display: flex;
+      flex-direction: column;
+      gap: units.rem-calc(8);
+    }
+
+    &-swatches {
+      display: flex;
+      gap: units.rem-calc(8);
+    }
+  }
+}

@@ -1,0 +1,287 @@
+@use '../functions/units' as u;
+@use '../abstracts/theme-colors' as colors;
+@use '../abstracts/settings';
+@use 'typography' as t;
+
+@mixin base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  text-align: center;
+  overflow: hidden;
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    color 0.5s ease,
+    box-shadow 0.5s ease;
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 3px solid colors.$color-focus;
+    outline-offset: 2px;
+  }
+}
+
+@mixin primary {
+  @include base;
+  background-color: colors.$color-primary;
+  color: colors.$color-primary-text;
+  border: 1.5px solid var(--color-primary-border);
+
+  @include t.button-large;
+  padding: u.rem-calc(30) u.rem-calc(40);
+
+  font-family: var(--button-primary-font-family, #{settings.$font-body});
+  letter-spacing: var(--button-primary-letter-spacing, normal);
+  text-transform: var(--button-primary-text-transform, none);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: colors.$color-primary-hover-bg;
+    border-color: var(--color-primary-border-hover);
+    color: colors.$color-primary-hover-text;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    background-color: color-mix(
+      in srgb,
+      colors.$color-primary 20%,
+      transparent
+    );
+    border-color: transparent;
+    color: colors.$color-text-muted;
+  }
+}
+
+@mixin secondary {
+  @include base;
+  background-color: var(--color-secondary-background);
+  border: 1.5px solid colors.$color-secondary-border;
+  color: colors.$color-secondary-text;
+
+  @include t.button-large;
+  padding: u.rem-calc(30) u.rem-calc(40);
+
+  font-family: var(--button-secondary-font-family, #{settings.$font-body});
+  letter-spacing: var(--button-secondary-letter-spacing, normal);
+  text-transform: var(--button-secondary-text-transform, none);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--color-secondary-background-hover);
+    border-color: colors.$color-secondary-border-hover;
+    color: colors.$color-secondary-text-hover;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    border-color: color-mix(
+      in srgb,
+      colors.$color-secondary-border 40%,
+      transparent
+    );
+    color: color-mix(in srgb, colors.$color-secondary-text 40%, transparent);
+  }
+}
+
+@mixin text {
+  @include base;
+  background-color: transparent;
+  border-style: solid;
+  border-color: currentColor;
+  border-width: 0;
+  color: colors.$color-link;
+  text-decoration: underline;
+  text-underline-position: from-font;
+  text-decoration-thickness: 6%;
+
+  @include t.link-large;
+  padding: u.rem-calc(10) 0;
+
+  font-family: var(--button-text-font-family, #{settings.$font-body});
+  letter-spacing: var(--button-text-letter-spacing, normal);
+  text-transform: var(--button-text-text-transform, none);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    color: colors.$color-link-hover;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    color: color-mix(in srgb, colors.$color-link 40%, transparent);
+  }
+}
+
+@mixin bracket {
+  @include base;
+  @include t.nav-link;
+  background-color: transparent;
+  border-style: solid;
+  border-color: currentColor;
+  border-width: 0;
+  color: colors.$color-special-text;
+
+  padding: 0 u.rem-calc(20);
+
+  font-family: var(--button-special-font-family, #{settings.$font-body});
+  letter-spacing: var(--button-special-letter-spacing, normal);
+  text-transform: var(--button-special-text-transform, none);
+
+  // The gap is static; only the bracket's relative offset animates, so the
+  // label never reflows.
+  &::before,
+  &::after {
+    display: inline-block;
+    position: relative;
+    transition:
+      left 0.25s ease,
+      right 0.25s ease,
+      color 0.25s ease;
+  }
+
+  // Glyph and gap come from --button-special-bracket-*, so the Show brackets
+  // setting needs no override rule.
+  &::before {
+    content: var(--button-special-bracket-open, '[');
+    margin-right: calc(
+      var(--button-special-bracket-gap, 1) * #{u.rem-calc(10)}
+    );
+    left: 0;
+  }
+
+  &::after {
+    content: var(--button-special-bracket-close, ']');
+    margin-left: calc(var(--button-special-bracket-gap, 1) * #{u.rem-calc(10)});
+    right: 0;
+  }
+
+  &:hover:not(:disabled, [aria-disabled='true']),
+  &:focus-visible {
+    color: colors.$color-special-text-hover;
+
+    &::before {
+      left: u.rem-calc(6);
+    }
+
+    &::after {
+      right: u.rem-calc(6);
+    }
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    color: color-mix(in srgb, colors.$color-text-primary 40%, transparent);
+  }
+}
+
+@mixin text-with-icon {
+  @include base;
+  background-color: transparent;
+  border: none;
+  color: colors.$color-text-primary;
+
+  @include t.button-medium;
+  gap: u.rem-calc(10);
+  padding: u.rem-calc(10) 0;
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    color: color-mix(in srgb, colors.$color-text-primary 60%, transparent);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    color: color-mix(in srgb, colors.$color-text-primary 40%, transparent);
+  }
+}
+
+@mixin round-icon {
+  @include base;
+  background-color: colors.$color-bg-default;
+  border: none;
+  border-radius: 9999px;
+
+  padding: u.rem-calc(20);
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    box-shadow: 1px 1px 8px
+      color-mix(in srgb, colors.$color-text-primary 20%, transparent);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.4;
+  }
+}
+
+// Every overlay's close button (drawers, modals, cart, quick shop).
+@mixin close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: u.rem-calc(44);
+  height: u.rem-calc(44);
+  padding: 0;
+  background: none;
+  border: 1px solid colors.$color-border-default;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: u.rem-calc(16);
+  color: colors.$color-text-primary;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: colors.$color-text-primary;
+  }
+
+  &:focus-visible {
+    outline: 3px solid colors.$color-focus;
+    outline-offset: 2px;
+  }
+}
+
+@mixin tab {
+  @include t.font-label;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0 u.rem-calc(8);
+  font-size: u.rem-calc(13);
+  font-weight: 500;
+  line-height: 1.3;
+  border: none;
+  border-bottom: 3px solid colors.$color-border-default;
+  background-color: transparent;
+  color: colors.$color-text-primary;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  &[aria-selected='true'],
+  &--active {
+    border-bottom-color: colors.$color-link;
+  }
+
+  &:hover:not([aria-disabled='true']) {
+    border-bottom-color: colors.$color-link;
+  }
+
+  &:focus-visible {
+    outline: 3px solid colors.$color-focus;
+    outline-offset: 2px;
+  }
+
+  &[aria-disabled='true'],
+  &:disabled {
+    color: color-mix(in srgb, colors.$color-border-default 40%, transparent);
+    cursor: not-allowed;
+    border-bottom-color: colors.$color-border-default;
+  }
+}

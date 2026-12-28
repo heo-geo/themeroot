@@ -1,0 +1,145 @@
+{%- liquid
+  assign pw_vars = ''
+  if section.settings.background_color != blank
+    assign pw_vars = pw_vars | append: '--pw-bg: ' | append: section.settings.background_color | append: '; '
+  endif
+  if section.settings.text_color != blank
+    assign pw_vars = pw_vars | append: '--pw-text: ' | append: section.settings.text_color | append: '; '
+    assign pw_vars = pw_vars | append: '--pw-text-muted: color-mix(in srgb, ' | append: section.settings.text_color | append: ' 80%, transparent); '
+  endif
+-%}
+<div class="<% style.Root %>" style="{{ pw_vars }}<% fragments.css %>">
+  <div class="<% style.Root__inner %>">
+    <div class="<% style.Root__brand %>">
+      {% if settings.logo != blank %}
+        {% assign logo_alt = settings.logo.alt | default: shop.name %}
+        {% render 'tr-snippet-picture',
+          desktop: settings.logo,
+          alt: logo_alt,
+          widths: '400,240',
+          loading: 'eager',
+          classImg: '<% style.Root__logo %>'
+        %}
+      {% else %}
+        <p class="<% style.Root__shop-name %>">{{ settings.logo_text | default: shop.name | escape }}</p>
+      {% endif %}
+    </div>
+
+    {% if section.settings.label != blank %}
+      <p class="<% style.Root__label-text %>">{{ section.settings.label }}</p>
+    {% endif %}
+
+    {% if section.settings.heading != blank %}
+      <h1 class="<% style.Root__heading %>">{{ section.settings.heading }}</h1>
+    {% endif %}
+
+    {% if section.settings.show_message and shop.password_message != blank %}
+      <p class="<% style.Root__message %>">{{ shop.password_message }}</p>
+    {% endif %}
+
+    <div class="<% style.Root__blocks %>">
+      {% content_for 'blocks' %}
+    </div>
+
+    {% form 'storefront_password', class: '<% style.Root__form %>' %}
+      <details class="<% style.Root__disclosure %>" {% if form.errors %}open{% endif %}>
+        <summary class="<% style.Root__summary %>">
+          {{ 'general.password_page.enter_using_password' | t }}
+        </summary>
+        <div class="<% style.Root__panel %>">
+          <label class="<% style.Root__label %>" for="PasswordInput-{{ section.id }}">
+            {{ 'general.password_page.login_form_password_label' | t }}
+          </label>
+          <div class="<% style.Root__row %>">
+            <input
+              id="PasswordInput-{{ section.id }}"
+              class="<% style.Root__input %>"
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              placeholder="{{ 'general.password_page.login_form_password_placeholder' | t }}"
+              required
+              {% if form.errors %}
+                aria-invalid="true" aria-describedby="PasswordError-{{ section.id }}"
+              {% endif %}
+            >
+            <button type="submit" class="btn btn--primary">
+              {{ 'general.password_page.login_form_submit' | t }}
+            </button>
+          </div>
+          {% if form.errors %}
+            <p id="PasswordError-{{ section.id }}" class="<% style.Root__error %>" role="alert">
+              {{ 'general.password_page.login_form_error' | t }}
+            </p>
+          {% endif %}
+          <p class="<% style.Root__admin %>">
+            {{ 'general.password_page.admin_link_html' | t }}
+          </p>
+        </div>
+      </details>
+    {% endform %}
+
+    <p class="<% style.Root__powered %>">{{ powered_by_link }}</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Password page",
+  "enabled_on": { "templates": ["password"] },
+  "tag": "section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "label",
+      "label": "Label",
+      "info": "Small text above the heading, e.g. the date of the next drop."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Opening soon"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_message",
+      "label": "Show password page message",
+      "info": "Set the message in Online Store › Preferences.",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "info": "Leave empty to follow Theme settings › Colors."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "info": "Leave empty to follow Theme settings › Colors."
+    },
+    {
+      "$fragment": "section-padding",
+      "var": "password-main",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    { "type": "_tr-block-email-signup" },
+    { "type": "_tr-block-content-text" }
+  ],
+  "presets": [
+    {
+      "name": "Password page",
+      "blocks": [
+        {
+          "type": "_tr-block-email-signup",
+          "settings": { "customer_tags": "password page" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

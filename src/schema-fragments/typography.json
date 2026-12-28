@@ -1,0 +1,49 @@
+{
+  "description": "Font size, line height and text alignment for one breakpoint. CSS: --<var>-size, --<var>-line-height, --<var>-align, with -mob for mobile.",
+  "params": {
+    "var": null,
+    "breakpoint": "desktop",
+    "size_min": 12,
+    "size_max": 120,
+    "size_step": 2,
+    "size_default": 16,
+    "line_height_default": 1.4
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "font_size$id_suffix",
+      "label": "Font size",
+      "min": "$size_min",
+      "max": "$size_max",
+      "step": "$size_step",
+      "unit": "px",
+      "default": "$size_default"
+    },
+    {
+      "type": "range",
+      "id": "line_height$id_suffix",
+      "label": "Line height",
+      "min": 0.8,
+      "max": 3,
+      "step": 0.1,
+      "default": "$line_height_default"
+    },
+    {
+      "type": "select",
+      "id": "alignment$id_suffix",
+      "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    }
+  ],
+  "css": [
+    "--$var-size$css_suffix: {{ $settings.font_size$id_suffix }}px;",
+    "--$var-line-height$css_suffix: {{ $settings.line_height$id_suffix }};",
+    "--$var-align$css_suffix: {{ $settings.alignment$id_suffix }};"
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Update Intelligence"
+  short_description: "Record recent project decisions and patterns"
+  default_prompt: "Use $update-intelligence to update project intelligence from recent changes."

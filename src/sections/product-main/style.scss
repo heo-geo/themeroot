@@ -1,0 +1,91 @@
+@use '../../scss/mixins/mq';
+@use '../../scss/functions/units';
+
+.root {
+  max-width: 100%;
+  overflow-x: clip;
+  padding-top: var(--section-pt-mob, 0px);
+  padding-bottom: var(--section-pb-mob, 0px);
+  padding-left: var(--section-pl-mob, 16px);
+  padding-right: var(--section-pr-mob, 16px);
+  background-color: var(--section-bg, transparent);
+
+  @media screen and (min-width: 768px) {
+    padding-top: var(--section-pt, 0px);
+    padding-bottom: var(--section-pb, 0px);
+    padding-left: var(--section-pl, 16px);
+    padding-right: var(--section-pr, 16px);
+  }
+
+  &[data-contain-background='true'] {
+    padding: 0;
+
+    > .layout {
+      padding-top: var(--section-pt-mob, 0px);
+      padding-bottom: var(--section-pb-mob, 0px);
+      padding-left: var(--section-pl-mob, 16px);
+      padding-right: var(--section-pr-mob, 16px);
+
+      @media screen and (min-width: 768px) {
+        padding-top: var(--section-pt, 0px);
+        padding-bottom: var(--section-pb, 0px);
+        padding-left: var(--section-pl, 16px);
+        padding-right: var(--section-pr, 16px);
+      }
+    }
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--col-gap-mob, 24px);
+  width: 100%;
+  min-width: 0;
+  max-width: var(--section-container, none);
+  margin-inline: auto;
+  background-color: var(--section-content-bg, transparent);
+
+  @media screen and (min-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--col-gap, 40px);
+  }
+}
+
+.media {
+  min-width: 0;
+
+  @include mq.media-tablet {
+    .root[data-sticky-media='true'] & {
+      position: sticky;
+      top: calc(var(--header-visible-height, 0px) + #{units.rem-calc(16)});
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: top 0.2s ease;
+      }
+    }
+  }
+}
+
+// Explicit width: a grid item with auto margins shrinks to its content, so
+// the column resized (and, centred, shifted) with each tab panel.
+.blocks {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 auto;
+  gap: var(--blocks-gap-mob, 0px);
+
+  > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  @include mq.media-laptop {
+    max-width: units.rem-calc(480);
+    gap: var(--blocks-gap, 0px);
+  }
+}

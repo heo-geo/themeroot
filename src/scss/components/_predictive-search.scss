@@ -1,0 +1,230 @@
+@use '../mixins/mq';
+@use '../mixins/typography';
+
+// Global classes: the server-rendered form and the React app share them, so
+// nothing shifts on hydration.
+tr-predictive-search {
+  display: block;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.predictive-search {
+  &__form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 16px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+
+    &:focus-within {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+
+    &:focus {
+      outline: none;
+    }
+
+    // Follows the header's text color, so it reads on light and dark headers.
+    &::placeholder {
+      color: currentColor;
+      opacity: 0.7;
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  &__submit,
+  &__close {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  &__submit {
+    display: none;
+    padding: 0 8px;
+
+    @include mq.media-tablet {
+      display: inline;
+    }
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -4px;
+    }
+  }
+
+  &__results {
+    display: grid;
+    align-content: start;
+    gap: 24px;
+    min-height: 360px;
+    padding-top: 24px;
+    transition: opacity 0.2s ease;
+
+    &[hidden] {
+      display: none;
+    }
+
+    &.is-fetching {
+      opacity: 0.6;
+    }
+
+    @include mq.media-laptop {
+      grid-template-columns: minmax(180px, 260px) 1fr;
+      gap: 48px;
+    }
+  }
+
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__heading {
+    @include typography.font-label;
+
+    margin: 0 0 8px;
+    font-size: 12px;
+    opacity: 0.6;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: block;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  &__products {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+
+    @include mq.media-laptop {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+
+  &__product {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: inherit;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+  }
+
+  &__media {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: rgb(0 0 0 / 0.04);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__title {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  &__price {
+    @include typography.font-label;
+
+    font-size: 14px;
+    opacity: 0.7;
+  }
+
+  &__view-all {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+
+    .btn {
+      width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+
+      @include mq.media-tablet {
+        width: auto;
+        max-width: 100%;
+      }
+    }
+  }
+
+  &__empty {
+    margin: 0;
+    opacity: 0.7;
+  }
+}

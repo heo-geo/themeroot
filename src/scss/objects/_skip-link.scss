@@ -1,0 +1,14 @@
+@use '../functions/units';
+@use '../abstracts/settings';
+
+.skip-to-content {
+  position: fixed;
+  inset-block-start: units.rem-calc(16);
+  inset-inline-start: units.rem-calc(16);
+  z-index: settings.$z-index-nav-drawer + 1;
+  transform: translateY(calc(-100% - #{units.rem-calc(32)}));
+
+  &:focus-visible {
+    transform: translateY(0);
+  }
+}

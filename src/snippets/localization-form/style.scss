@@ -1,0 +1,73 @@
+@use '../../scss/functions/units';
+@use '../../scss/abstracts/theme-colors' as colors;
+
+.Localization {
+  display: flex;
+  flex-direction: column;
+  gap: units.rem-calc(24);
+
+  &__group {
+    padding-top: units.rem-calc(16);
+    border-top: 1px solid currentColor;
+  }
+
+  &__heading {
+    margin: 0 0 units.rem-calc(4);
+    font-size: units.rem-calc(13);
+    font-weight: 600;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: units.rem-calc(12);
+    width: 100%;
+    min-height: units.rem-calc(44);
+    padding: units.rem-calc(8) 0;
+    color: inherit;
+    font: inherit;
+    font-size: units.rem-calc(15);
+    text-align: start;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &[aria-current='true'] {
+      font-weight: 600;
+    }
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &__option:hover &__name,
+  &__option[aria-current='true'] &__name {
+    text-decoration: underline;
+    text-underline-offset: units.rem-calc(3);
+  }
+
+  &__flag {
+    flex-shrink: 0;
+    width: units.rem-calc(20);
+    height: units.rem-calc(15);
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  &__name {
+    flex: 1;
+  }
+
+  &__meta {
+    flex-shrink: 0;
+    font-size: units.rem-calc(14);
+  }
+}

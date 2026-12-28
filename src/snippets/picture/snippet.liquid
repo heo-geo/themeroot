@@ -1,0 +1,97 @@
+{% doc %}
+  Renders a responsive <picture>: the browser picks a width from `widths`
+  using `sizes` (the image's rendered width) and the screen's pixel density.
+
+  @param {image} desktop - Main image
+  @param {image} [mobile] - Image for screens up to `mobile_trigger`
+  @param {string} [widths] - Comma-separated candidate widths in px (default: '320,480,640,800,1024,1280,1600,1920,2560')
+  @param {string} [sizes] - The image's rendered width, as the `sizes` attribute (default: '100vw'). A lazy image that is never cropped (no `object-fit: cover`) can lead with `auto, `: browsers that support it use the laid-out width, the rest skip it
+  @param {number} [mobile_trigger] - Widest screen, in px, that gets `mobile` (default: 767)
+  @param {string} [loading] - 'lazy' or 'eager' (default: 'lazy')
+  @param {string} [fetch_priority] - 'high', 'low' or 'auto' (default: 'auto')
+  @param {string} [class] - Class for the <picture>
+  @param {string} [classImg] - Class for the <img>
+  @param {string} [alt] - Alt text; pass '' for a decorative image (default: the images' own alt)
+
+  @example
+  {% render 'tr-snippet-picture', desktop: product.featured_image, sizes: '(min-width: 1024px) 25vw, 50vw' %}
+{% enddoc %}
+
+{%- liquid
+  assign widths_list = widths | default: '320,480,640,800,1024,1280,1600,1920,2560' | split: ','
+  assign sizes_attr = sizes | default: '100vw'
+  assign mobile_trigger = mobile_trigger | default: 767
+  assign loading = loading | default: 'lazy'
+  assign fetch_priority = fetch_priority | default: 'auto'
+  assign position = desktop.presentation.focal_point | default: '50% 50%'
+
+  if alt == nil
+    assign alt = desktop.alt
+    if mobile.alt != blank and mobile.alt != desktop.alt
+      assign alt = alt | append: ' & ' | append: mobile.alt
+    endif
+  endif
+
+  assign largest = 0
+  for width in widths_list
+    assign w = width | strip | times: 1
+    if w > largest
+      assign largest = w
+    endif
+  endfor
+
+  # The original joins only when narrower than `widths`' largest, so that stays a cap.
+  assign desktop_srcset = ''
+  for width in widths_list
+    assign w = width | strip | times: 1
+    if w <= desktop.width
+      assign candidate = desktop | image_url: width: w | append: ' ' | append: w | append: 'w, '
+      assign desktop_srcset = desktop_srcset | append: candidate
+    endif
+  endfor
+  if desktop.width < largest
+    assign candidate = desktop | image_url | append: ' ' | append: desktop.width | append: 'w, '
+    assign desktop_srcset = desktop_srcset | append: candidate
+  endif
+  assign desktop_srcset = desktop_srcset | remove_last: ', '
+
+  if mobile != blank
+    assign mobile_srcset = ''
+    for width in widths_list
+      assign w = width | strip | times: 1
+      if w <= mobile.width
+        assign candidate = mobile | image_url: width: w | append: ' ' | append: w | append: 'w, '
+        assign mobile_srcset = mobile_srcset | append: candidate
+      endif
+    endfor
+    if mobile.width < largest
+      assign candidate = mobile | image_url | append: ' ' | append: mobile.width | append: 'w, '
+      assign mobile_srcset = mobile_srcset | append: candidate
+    endif
+    assign mobile_srcset = mobile_srcset | remove_last: ', '
+  endif
+-%}
+
+<picture{% if class != blank %} class="{{ class }}"{% endif %}>
+  {%- if mobile != blank -%}
+    <source
+      media="(max-width: {{ mobile_trigger }}px)"
+      srcset="{{ mobile_srcset }}"
+      sizes="{{ sizes_attr }}"
+      width="{{ mobile.width }}"
+      height="{{ mobile.height }}"
+    >
+  {%- endif -%}
+  <img
+    src="{{ desktop | image_url: width: 800 }}"
+    srcset="{{ desktop_srcset }}"
+    sizes="{{ sizes_attr }}"
+    width="{{ desktop.width }}"
+    height="{{ desktop.height }}"
+    alt="{{ alt | strip | escape }}"
+    loading="{{ loading }}"
+    fetchpriority="{{ fetch_priority }}"
+    style="object-position: {{ position }}"
+    class="picture__image{% if classImg != blank %} {{ classImg }}{% endif %}"
+  >
+</picture>

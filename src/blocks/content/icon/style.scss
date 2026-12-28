@@ -1,0 +1,40 @@
+@use '../../../scss/mixins/mq';
+@use '../../../scss/abstracts/theme-colors' as colors;
+
+.Root {
+  --icon-border-width-mob: 0px;
+  --icon-border-width: 0px;
+  --icon-border-color: #{colors.$color-border-default};
+
+  align-items: center;
+  color: var(--icon-color, currentColor);
+  background-color: var(--icon-bg, transparent);
+  display: flex;
+  justify-content: var(--icon-align-mob, flex-start);
+  width: fit-content;
+  box-sizing: border-box;
+  padding-block: var(--icon-pv-mob, 0px);
+  padding-inline: var(--icon-ph-mob, 0px);
+  border: var(--icon-border-width-mob, 0px) solid
+    var(--icon-border-color, #{colors.$color-border-default});
+  border-radius: var(--icon-radius-mob, 0px);
+
+  svg {
+    display: block;
+    height: var(--icon-height-mob, 24px);
+    width: var(--icon-width-mob, 24px);
+  }
+
+  @include mq.media-laptop {
+    justify-content: var(--icon-align, var(--icon-align-mob, flex-start));
+    padding-block: var(--icon-pv, var(--icon-pv-mob, 0px));
+    padding-inline: var(--icon-ph, var(--icon-ph-mob, 0px));
+    border-width: var(--icon-border-width, var(--icon-border-width-mob, 0px));
+    border-radius: var(--icon-radius, var(--icon-radius-mob, 0px));
+
+    svg {
+      height: var(--icon-height, var(--icon-height-mob, 24px));
+      width: var(--icon-width, var(--icon-width-mob, 24px));
+    }
+  }
+}

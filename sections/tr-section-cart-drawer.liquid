@@ -1,0 +1,562 @@
+{%- comment -%}
+  The cart drawer's settings and blocks are the one source for cart extras:
+  the spend threshold, the upsell lists and the empty-cart content. Everywhere
+  but /cart this renders the drawer; on /cart (no drawer) it renders the same
+  extras in .js-cart-page-extras, which the Cart section adopts below its
+  cart, so nothing is configured twice.
+{%- endcomment -%}
+{%- capture threshold_blocks -%}
+  {% content_for 'blocks' %}
+{%- endcapture -%}
+{%- assign threshold_blocks = threshold_blocks | strip -%}
+{%- liquid
+  assign upsell_on = false
+  if section.settings.enable_upsell_recommendations or section.settings.enable_upsell_recently_viewed
+    assign upsell_on = true
+  endif
+  if section.settings.enable_upsell_best_sellers and section.settings.upsell_best_sellers_collection != blank
+    assign upsell_on = true
+  endif
+  # Blank colors fall back to the theme colors, so style presets restyle the panel.
+  assign upsell_vars = ''
+  assign upsell_color_map = 'upsell-bg:upsell_background,upsell-text:upsell_text_color,upsell-bg-mob:upsell_mobile_background,upsell-text-mob:upsell_mobile_text_color,upsell-card-bg:upsell_card_background,upsell-card-text:upsell_card_text_color,upsell-action-bg:upsell_button_background,upsell-action-text:upsell_button_text_color' | split: ','
+  for pair in upsell_color_map
+    assign parts = pair | split: ':'
+    assign value = section.settings[parts[1]]
+    if value != blank
+      assign upsell_vars = upsell_vars | append: '--' | append: parts[0] | append: ': ' | append: value | append: '; '
+    endif
+  endfor
+  if section.settings.upsell_title_font == 'heading'
+    assign upsell_vars = upsell_vars | append: '--upsell-card-title-font: var(--font-heading); --upsell-card-title-spacing: var(--font-heading-letter-spacing); '
+  endif
+  if section.settings.upsell_title_uppercase
+    assign upsell_vars = upsell_vars | append: '--upsell-card-title-transform: uppercase; '
+  endif
+-%}
+{%- if section.settings.discount_text_color != blank or section.settings.discount_background != blank or section.settings.discount_amount_color != blank -%}
+  {%- comment -%} On :root, so the Cart section's lines and totals get them on /cart. {%- endcomment -%}
+  {%- style -%}
+    :root {
+      {%- if section.settings.discount_text_color != blank %}
+        --cart-discount-text: {{ section.settings.discount_text_color }};
+      {%- endif -%}
+      {%- if section.settings.discount_background != blank %}
+        --cart-discount-background: {{ section.settings.discount_background }};
+      {%- endif -%}
+      {%- if section.settings.discount_amount_color != blank %}
+        --cart-discount-amount: {{ section.settings.discount_amount_color }};
+      {%- endif %}
+    }
+  {%- endstyle -%}
+{%- endif -%}
+{%- capture upsell_placeholder -%}
+  <ul class="scroll-rail__track cart-upsell__placeholder" aria-hidden="true" hidden>
+    {%- for i in (1..2) -%}
+      <li class="scroll-rail__item">
+        <div class="upsell-card">
+          <div class="upsell-card__media skeleton"></div>
+          <div class="upsell-card__body">
+            <span class="skeleton cart-upsell__placeholder-line"></span>
+            <span class="skeleton skeleton--line"></span>
+          </div>
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endcapture -%}
+{%- capture upsell_markup -%}
+  <div
+    class="cart-upsell js-cart-upsell"
+    style="{{ upsell_vars }}"
+    data-limit="{{ section.settings.upsell_products_limit }}"
+    data-intent="{{ section.settings.upsell_recommendations_intent }}"
+    hidden
+  >
+  {%- if section.settings.enable_upsell_best_sellers and section.settings.upsell_best_sellers_collection != blank -%}
+    <div class="cart-upsell__list" data-upsell-list="best-sellers" hidden>
+      <tr-scroll-rail class="scroll-rail cart-upsell__rail" data-label="{{ section.settings.upsell_best_sellers_heading | escape }}">
+        <div class="cart-upsell__header">
+          <h3 class="cart-upsell__heading">{{ section.settings.upsell_best_sellers_heading }}</h3>
+          <div class="cart-upsell__arrows">
+            <button type="button" class="cart-upsell__arrow" data-rail-prev aria-label="{{ 'accessibility.carousel.previous_slide' | t }}">
+              {%- render 'tr-snippet-icon-chevron', icon_class: 'cart-upsell__arrow-icon cart-upsell__arrow-icon--prev' -%}
+            </button>
+            <button type="button" class="cart-upsell__arrow" data-rail-next aria-label="{{ 'accessibility.carousel.next_slide' | t }}">
+              {%- render 'tr-snippet-icon-chevron', icon_class: 'cart-upsell__arrow-icon' -%}
+            </button>
+          </div>
+        </div>
+        <ul class="scroll-rail__track" data-rail-track>
+          {%- for best_seller in section.settings.upsell_best_sellers_collection.products limit: 12 -%}
+            <li class="scroll-rail__item" data-product-id="{{ best_seller.id }}">
+              {%- render 'tr-snippet-upsell-card', card_product: best_seller -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </tr-scroll-rail>
+    </div>
+  {%- endif -%}
+  {%- if section.settings.enable_upsell_recommendations -%}
+    <div class="cart-upsell__list" data-upsell-list="recommendations" hidden>
+      <tr-scroll-rail class="scroll-rail cart-upsell__rail cart-upsell__rail--featured" data-label="{{ section.settings.upsell_recommendations_heading | escape }}">
+        <div class="cart-upsell__header">
+          <h3 class="cart-upsell__heading">{{ section.settings.upsell_recommendations_heading }}</h3>
+          <div class="cart-upsell__arrows">
+            <button type="button" class="cart-upsell__arrow" data-rail-prev aria-label="{{ 'accessibility.carousel.previous_slide' | t }}">
+              {%- render 'tr-snippet-icon-chevron', icon_class: 'cart-upsell__arrow-icon cart-upsell__arrow-icon--prev' -%}
+            </button>
+            <button type="button" class="cart-upsell__arrow" data-rail-next aria-label="{{ 'accessibility.carousel.next_slide' | t }}">
+              {%- render 'tr-snippet-icon-chevron', icon_class: 'cart-upsell__arrow-icon' -%}
+            </button>
+          </div>
+        </div>
+        <ul class="scroll-rail__track" data-rail-track></ul>
+        {{ upsell_placeholder }}
+      </tr-scroll-rail>
+    </div>
+  {%- endif -%}
+  {%- if section.settings.enable_upsell_recently_viewed -%}
+    <div class="cart-upsell__list" data-upsell-list="recently-viewed" hidden>
+      <tr-scroll-rail class="scroll-rail cart-upsell__rail" data-label="{{ section.settings.upsell_recently_viewed_heading | escape }}">
+        <div class="cart-upsell__header">
+          <h3 class="cart-upsell__heading">{{ section.settings.upsell_recently_viewed_heading }}</h3>
+          <div class="cart-upsell__arrows">
+            <button type="button" class="cart-upsell__arrow" data-rail-prev aria-label="{{ 'accessibility.carousel.previous_slide' | t }}">
+              {%- render 'tr-snippet-icon-chevron', icon_class: 'cart-upsell__arrow-icon cart-upsell__arrow-icon--prev' -%}
+            </button>
+            <button type="button" class="cart-upsell__arrow" data-rail-next aria-label="{{ 'accessibility.carousel.next_slide' | t }}">
+              {%- render 'tr-snippet-icon-chevron', icon_class: 'cart-upsell__arrow-icon' -%}
+            </button>
+          </div>
+        </div>
+        <ul class="scroll-rail__track" data-rail-track></ul>
+        {{ upsell_placeholder }}
+      </tr-scroll-rail>
+    </div>
+  {%- endif -%}
+  </div>
+{%- endcapture -%}
+{%- capture empty_markup -%}
+{%- liquid
+  assign empty_products = blank
+  if section.settings.empty_show_best_sellers
+    assign empty_products = section.settings.upsell_best_sellers_collection
+  endif
+  assign has_empty_extra = false
+  if section.settings.empty_text != blank or section.settings.empty_link != blank or empty_products != blank
+    assign has_empty_extra = true
+  endif
+-%}
+{%- if has_empty_extra -%}
+  <div class="cart-empty-extra js-cart-empty-extra" hidden>
+    {%- if section.settings.empty_text != blank -%}
+      <p class="cart-empty-extra__text">{{ section.settings.empty_text }}</p>
+    {%- endif -%}
+    {%- if section.settings.empty_link != blank -%}
+      <a class="btn btn--primary cart-empty-extra__link" href="{{ section.settings.empty_link }}">{{ section.settings.empty_link_label | escape }}</a>
+    {%- endif -%}
+    {%- if empty_products != blank -%}
+      <h3 class="cart-empty-extra__heading">{{ section.settings.empty_collection_heading | escape }}</h3>
+      <ul class="cart-empty-extra__list" role="list">
+        {%- for empty_product in empty_products.products limit: section.settings.empty_products_limit -%}
+          <li>{%- render 'tr-snippet-upsell-card', card_product: empty_product -%}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+{%- endcapture -%}
+
+{%- if request.page_type == 'cart' -%}
+  <div
+    class="cart-page-extras js-cart-page-extras"
+    data-show-discount-input="{{ section.settings.show_discount_input }}"
+    data-show-note="{{ section.settings.show_note }}"
+    {% if section.settings.note_label != blank %}data-note-label="{{ section.settings.note_label | escape }}"{% endif %}
+    data-checkout-show-total="{{ section.settings.checkout_show_total }}"
+    hidden
+  >
+    {%- if threshold_blocks != blank -%}
+      <div class="cart-page-extras__threshold js-cart-summary-top" hidden>
+        {{ threshold_blocks }}
+      </div>
+    {%- endif -%}
+    {%- if upsell_on -%}
+      {{ upsell_markup }}
+    {%- endif -%}
+    {{ empty_markup }}
+  </div>
+{%- else -%}
+<div
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cart-drawer-title"
+  class="js-cart-drawer cart-drawer__dialog"
+>
+  {%- if upsell_on -%}
+  <div class="cart-drawer__upsell-panel js-cart-upsell-panel" style="{{ upsell_vars }}">
+    {{ upsell_markup }}
+  </div>
+  {%- endif -%}
+  {{ empty_markup }}
+  <div class="cart-drawer__panel">
+    <div class="cart-drawer__header">
+      <h2 id="cart-drawer-title" class="cart-drawer__title">
+        {{- 'cart.header.title' | t }}
+        <span class="js-cart-drawer-count">{% if cart.item_count > 0 %}({{ cart.item_count }}){% endif %}</span>
+      </h2>
+      <button
+        class="cart-drawer__close-button js-cart-drawer-close"
+        aria-label="{{ 'cart.header.close' | t | escape }}"
+        type="button"
+      >&#x2715;</button>
+    </div>
+    {%- if threshold_blocks != blank -%}
+      <div class="cart-drawer__blocks">
+        {{ threshold_blocks }}
+      </div>
+    {%- endif -%}
+    <div
+      data-show-discount-input="{{ section.settings.show_discount_input }}"
+      data-show-note="{{ section.settings.show_note }}"
+      {% if section.settings.note_label != blank %}data-note-label="{{ section.settings.note_label | escape }}"{% endif %}
+      data-checkout-show-total="{{ section.settings.checkout_show_total }}"
+      data-show-view-cart="{{ section.settings.show_view_cart }}"
+      data-show-share-cart="{{ section.settings.show_share_cart }}"
+      data-upsell-position="{{ section.settings.upsell_position }}"
+      data-taxes-included="{{ cart.taxes_included }}"
+      data-type="cart-drawer"
+      class="js-cart-drawer-app"
+    >
+      <div class="cart-app" aria-hidden="true">
+        <ul class="cart-app__list">
+          {%- for i in (1..3) -%}
+            <li class="cart-app__item">
+              <div class="cart-app__item-image">
+                <div class="cart-app__item-image-placeholder skeleton"></div>
+              </div>
+              <div class="cart-app__item-details">
+                <div class="skeleton cart-app__skeleton-line-lg"></div>
+                <div class="skeleton skeleton--line"></div>
+                <div class="skeleton skeleton--price"></div>
+              </div>
+              <div class="cart-app__item-controls">
+                <div class="skeleton cart-app__skeleton-qty"></div>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+    {%- if additional_checkout_buttons -%}
+      <div class="cart-app__additional-checkout js-cart-additional-checkout" hidden>
+        {{ content_for_additional_checkout_buttons }}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+{%- endif -%}
+
+<script class="json-section-asset" type="application/json">
+{
+  "scriptAsset": "{{ 'tr-section-cart-drawer-scripts.min.js' | asset_url }}"
+}
+</script>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "enabled_on": { "groups": ["footer"] },
+  "limit": 1,
+  "class": "js-cart-drawer-section js-hp-section cart-drawer",
+  "tag": "aside",
+  "blocks": [{ "type": "_tr-block-cart-threshold" }, { "type": "@app" }],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "Show order note",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "note_label",
+      "label": "Order note label",
+      "info": "Leave blank to use the translated \"Order note\".",
+      "visible_if": "{{ section.settings.show_note }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_discount_input",
+      "label": "Show discount code field",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "checkout_show_total",
+      "label": "Show the total on the checkout button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_cart",
+      "label": "Show a link to the cart page",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share_cart",
+      "label": "Show a share cart button",
+      "info": "Shares a link that opens checkout with the products and quantities in the cart. Subscriptions and line item properties aren't included.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Empty cart"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "empty_text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "empty_link_label",
+      "label": "Button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "empty_link",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "empty_show_best_sellers",
+      "label": "Show best sellers",
+      "info": "Products from the best sellers collection below, as compact cards.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "empty_collection_heading",
+      "label": "Products heading",
+      "default": "Best sellers",
+      "visible_if": "{{ section.settings.empty_show_best_sellers }}"
+    },
+    {
+      "type": "range",
+      "id": "empty_products_limit",
+      "label": "Products to show",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 3,
+      "visible_if": "{{ section.settings.empty_show_best_sellers }}"
+    },
+    {
+      "type": "header",
+      "content": "Upsell",
+      "info": "Three product sliders, shown between the line items and the totals, or in a column beside the cart on desktop."
+    },
+    {
+      "type": "select",
+      "id": "upsell_position",
+      "label": "Position on desktop",
+      "options": [
+        { "value": "inline", "label": "Under the line items" },
+        { "value": "side", "label": "Column beside the cart" }
+      ],
+      "default": "side"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_upsell_best_sellers",
+      "label": "Show best sellers",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "upsell_best_sellers_heading",
+      "label": "Best sellers heading",
+      "default": "You may also like",
+      "visible_if": "{{ section.settings.enable_upsell_best_sellers }}"
+    },
+    {
+      "type": "collection",
+      "id": "upsell_best_sellers_collection",
+      "label": "Best sellers collection",
+      "info": "Sort the collection by best selling in the admin to show best sellers first."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_upsell_recommendations",
+      "label": "Show recommendations",
+      "info": "Products recommended for the last product added to the cart.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "upsell_recommendations_heading",
+      "label": "Recommendations heading",
+      "default": "Frequently bought together",
+      "visible_if": "{{ section.settings.enable_upsell_recommendations }}"
+    },
+    {
+      "type": "select",
+      "id": "upsell_recommendations_intent",
+      "label": "Recommendation type",
+      "options": [
+        { "value": "complementary", "label": "Complementary" },
+        { "value": "related", "label": "Related" }
+      ],
+      "default": "complementary",
+      "info": "Complementary products are chosen in the Search & Discovery app.",
+      "visible_if": "{{ section.settings.enable_upsell_recommendations }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_upsell_recently_viewed",
+      "label": "Show recently viewed",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "upsell_recently_viewed_heading",
+      "label": "Recently viewed heading",
+      "default": "Recently viewed",
+      "visible_if": "{{ section.settings.enable_upsell_recently_viewed }}"
+    },
+    {
+      "type": "range",
+      "id": "upsell_products_limit",
+      "label": "Products per list",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "color",
+      "id": "upsell_background",
+      "label": "Desktop upsell background",
+      "default": "#f2f2f2"
+    },
+    {
+      "type": "color",
+      "id": "upsell_text_color",
+      "label": "Desktop upsell text",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "upsell_mobile_background",
+      "label": "Mobile upsell background",
+      "info": "Below 1024px the upsell sits inside the drawer",
+      "default": "#f2f2f2"
+    },
+    {
+      "type": "color",
+      "id": "upsell_mobile_text_color",
+      "label": "Mobile upsell text",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "upsell_card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "upsell_card_text_color",
+      "label": "Card text",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "upsell_button_background",
+      "label": "Button background",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "upsell_button_text_color",
+      "label": "Button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "upsell_title_font",
+      "label": "Card title font",
+      "options": [
+        { "value": "body", "label": "Body" },
+        { "value": "heading", "label": "Heading" }
+      ],
+      "default": "body"
+    },
+    {
+      "type": "checkbox",
+      "id": "upsell_title_uppercase",
+      "label": "Uppercase card titles",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Discounts",
+      "info": "Discount tags on cart lines and codes, and the discount amounts in the totals. Also used on the cart page."
+    },
+    {
+      "type": "color",
+      "id": "discount_text_color",
+      "label": "Discount tag text",
+      "info": "Leave blank to use the theme's Success color."
+    },
+    {
+      "type": "color",
+      "id": "discount_background",
+      "label": "Discount tag background",
+      "info": "Leave blank for a light tint of the discount tag text color."
+    },
+    {
+      "type": "color",
+      "id": "discount_amount_color",
+      "label": "Discount amount text",
+      "info": "The discount lines in the totals. Leave blank to use the theme's Success color."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cart drawer",
+      "blocks": [
+        {
+          "type": "_tr-block-cart-threshold",
+          "blocks": [
+            {
+              "type": "_tr-block-cart-threshold-tier",
+              "settings": {
+                "threshold": 75,
+                "label": "Free shipping",
+                "before_text": "[remaining] away from free shipping",
+                "goal_text": "Free shipping from [threshold]",
+                "after_text": "You've unlocked free shipping!"
+              }
+            },
+            {
+              "type": "_tr-block-cart-threshold-tier",
+              "settings": {
+                "threshold": 150,
+                "label": "Free gift",
+                "before_text": "[remaining] away from a free gift",
+                "goal_text": "A free gift from [threshold]",
+                "after_text": "You've unlocked a free gift!"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

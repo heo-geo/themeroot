@@ -1,0 +1,267 @@
+{% doc %}
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  HEADER LINK - Plain nav link, no dropdown
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  A single nav link for a header row, or any other Group composition.
+
+  Renders as a bare inherited-style link until a merchant opts into "Custom
+  sizing"/"Custom colors" — the same opt-in shape as `_tr-block-content-button`
+  (`src/blocks/content/button/block.liquid`), just with block-local CSS vars
+  instead of the global `--button-<style>-*` Design Tokens (this block has no
+  underlying "style" to key off). "Show brackets" mirrors the Special
+  button's `button_special_show_brackets` mechanism (Theme Settings > Design
+  tokens > Buttons > Special button).
+
+  Group is general-purpose, so this block may appear in other compositions as
+  well, not only in a header.
+
+  Intentionally not registered in the Builder — a header navigation link;
+  the Header and its Groups accept it.
+
+  {% render 'tr-block-header-link' %}
+{% enddoc %}
+
+{% liquid
+  assign label = block.settings.label | default: 'Menu item'
+  assign link = block.settings.link
+  assign target = ''
+  if block.settings.open_in_new_tab and link != blank
+    assign target = '_blank'
+  endif
+
+  assign css_vars = ''
+
+  if block.settings.font_family == 'label'
+    assign css_vars = css_vars | append: '--hl-font-family: var(--font-label); --hl-text-transform: var(--font-label-transform); --hl-letter-spacing: var(--font-label-letter-spacing)'
+  elsif block.settings.font_family == 'body'
+    assign css_vars = css_vars | append: '--hl-font-family: var(--font-body)'
+  else
+    assign css_vars = css_vars | append: '--hl-font-family: var(--font-heading)'
+  endif
+
+  if block.settings.enable_custom_sizing
+    assign css_vars = css_vars | append: '--hl-font-size-mob: ' | append: block.settings.custom_font_size_mobile | append: 'px'
+    assign css_vars = css_vars | append: '; --hl-font-size: ' | append: block.settings.custom_font_size | append: 'px'
+    assign css_vars = css_vars | append: '; --hl-line-height-mob: ' | append: block.settings.custom_line_height_mobile
+    assign css_vars = css_vars | append: '; --hl-line-height: ' | append: block.settings.custom_line_height
+    assign css_vars = css_vars | append: '; --hl-padding-block-mob: ' | append: block.settings.custom_padding_block_mobile | append: 'px'
+    assign css_vars = css_vars | append: '; --hl-padding-block: ' | append: block.settings.custom_padding_block | append: 'px'
+    assign css_vars = css_vars | append: '; --hl-padding-inline-mob: ' | append: block.settings.custom_padding_inline_mobile | append: 'px'
+    assign css_vars = css_vars | append: '; --hl-padding-inline: ' | append: block.settings.custom_padding_inline | append: 'px'
+    assign css_vars = css_vars | append: '; --hl-border-width: ' | append: block.settings.custom_border_width | append: 'px'
+    assign css_vars = css_vars | append: '; --hl-border-radius: ' | append: block.settings.custom_border_radius | append: 'px'
+  endif
+
+  if block.settings.enable_custom_colors
+    if block.settings.custom_text_color != blank
+      assign css_vars = css_vars | append: '; --hl-custom-text: ' | append: block.settings.custom_text_color
+    endif
+    if block.settings.custom_background_color != blank
+      assign css_vars = css_vars | append: '; --hl-custom-bg: ' | append: block.settings.custom_background_color
+    endif
+    if block.settings.custom_border_color != blank
+      assign css_vars = css_vars | append: '; --hl-custom-border: ' | append: block.settings.custom_border_color
+    endif
+    if block.settings.custom_hover_text_color != blank
+      assign css_vars = css_vars | append: '; --hl-custom-hover-text: ' | append: block.settings.custom_hover_text_color
+    endif
+    if block.settings.custom_hover_background_color != blank
+      assign css_vars = css_vars | append: '; --hl-custom-hover-bg: ' | append: block.settings.custom_hover_background_color
+    endif
+    if block.settings.custom_hover_border_color != blank
+      assign css_vars = css_vars | append: '; --hl-custom-hover-border: ' | append: block.settings.custom_hover_border_color
+    endif
+  endif
+
+  if block.settings.show_brackets
+    assign css_vars = css_vars | append: "; --hl-bracket-open: '['"
+    assign css_vars = css_vars | append: "; --hl-bracket-close: ']'"
+    assign css_vars = css_vars | append: '; --hl-bracket-gap: 10px'
+    assign css_vars = css_vars | append: '; --hl-bracket-hover-offset: 6px'
+  endif
+%}
+
+{% if link != blank %}
+  <a
+    href="{{ link }}"
+    class="<% style.Root %>{% if block.settings.enable_custom_colors %} <% style.Root--custom-colors %>{% endif %}"
+    style="{{ css_vars }}; <% fragments.css %>"
+    {% if target != blank %}target="{{ target }}" rel="noopener noreferrer"{% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {{ label }}
+  </a>
+{% else %}
+  <span
+    class="<% style.Root %>{% if block.settings.enable_custom_colors %} <% style.Root--custom-colors %>{% endif %}"
+    style="{{ css_vars }}; <% fragments.css %>"
+    {{ block.shopify_attributes }}
+  >
+    {{ label }}
+  </span>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Link",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Menu item"
+    },
+    {"$fragment": "link"},
+    {
+      "type": "header",
+      "content": "Brackets"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_brackets",
+      "label": "Show brackets",
+      "default": false,
+      "info": "Shows [ ] around the label."
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Font family",
+      "options": [
+        { "value": "heading", "label": "Heading" },
+        { "value": "body", "label": "Body" },
+        { "value": "label", "label": "Label (Theme settings › Typography)" }
+      ],
+      "default": "heading"
+    },
+    {
+      "type": "header",
+      "content": "Custom sizing"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_custom_sizing",
+      "label": "Use custom sizing",
+      "default": false,
+      "info": "Overrides this link's typography, padding, and border sizing. Off by default — the link inherits surrounding text styles."
+    },
+    {
+      "type": "range",
+      "id": "custom_font_size",
+      "label": "Font size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 15,
+      "visible_if": "{{ block.settings.enable_custom_sizing }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_font_size_mobile",
+      "label": "Font size (mobile)",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 15,
+      "visible_if": "{{ block.settings.enable_custom_sizing }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_line_height",
+      "label": "Line height",
+      "min": 1,
+      "max": 2,
+      "step": 0.1,
+      "default": 1.4,
+      "visible_if": "{{ block.settings.enable_custom_sizing }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_line_height_mobile",
+      "label": "Line height (mobile)",
+      "min": 1,
+      "max": 2,
+      "step": 0.1,
+      "default": 1.4,
+      "visible_if": "{{ block.settings.enable_custom_sizing }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_padding_block",
+      "label": "Vertical padding",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.enable_custom_sizing }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_padding_block_mobile",
+      "label": "Vertical padding (mobile)",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.enable_custom_sizing }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_padding_inline",
+      "label": "Horizontal padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.enable_custom_sizing }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_padding_inline_mobile",
+      "label": "Horizontal padding (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.enable_custom_sizing }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_border_width",
+      "label": "Border width",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.enable_custom_sizing }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.enable_custom_sizing }}"
+    },
+    {"$fragment": "custom-colors", "info": "Overrides this link's text, background, and border colors."},
+    {"$fragment": "visibility", "var": "hl", "display": "inline-flex"}
+  ],
+  "presets": [{ "name": "Link" }]
+}
+{% endschema %}

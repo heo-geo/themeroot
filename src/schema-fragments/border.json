@@ -1,0 +1,76 @@
+{
+  "description": "Opt-in border with per-breakpoint width and radius. CSS (only when the border is on): --<var>-border-width(-mob), --<var>-radius(-mob), --<var>-border-color.",
+  "params": {
+    "var": null,
+    "heading": "Border",
+    "radius_max": 48
+  },
+  "settings": [
+    { "type": "header", "content": "$heading" },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "visible_if": "{{ $settings.show_border }}"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Border width (desktop)",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ $settings.show_border }}"
+    },
+    {
+      "type": "range",
+      "id": "border_width_mobile",
+      "label": "Border width (mobile)",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ $settings.show_border }}"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius (desktop)",
+      "min": 0,
+      "max": "$radius_max",
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ $settings.show_border }}"
+    },
+    {
+      "type": "range",
+      "id": "border_radius_mobile",
+      "label": "Border radius (mobile)",
+      "min": 0,
+      "max": "$radius_max",
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ $settings.show_border }}"
+    }
+  ],
+  "css": [
+    "{% if $settings.show_border %}",
+    "--$var-border-width-mob: {{ $settings.border_width_mobile }}px;",
+    "--$var-border-width: {{ $settings.border_width }}px;",
+    "--$var-radius-mob: {{ $settings.border_radius_mobile }}px;",
+    "--$var-radius: {{ $settings.border_radius }}px;",
+    "{% if $settings.border_color != blank %}--$var-border-color: {{ $settings.border_color }};{% endif %}",
+    "{% endif %}"
+  ]
+}

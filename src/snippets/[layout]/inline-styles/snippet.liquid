@@ -1,0 +1,203 @@
+{% doc %}
+  The only place Design Tokens are emitted: Theme settings → `:root` custom
+  properties (--theme-*, --font-*, --color-*, --button-*). `pnpm check:tokens`
+  verifies every token here is consumed somewhere.
+
+  @example
+  {% render 'tr-snippet-layout-inline-styles' %}
+{% enddoc %}
+
+<style>
+  {{ settings.heading_font | font_face: font_display: 'swap' }}
+  {{ settings.body_font | font_face: font_display: 'swap' }}
+  {{ settings.body_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {{ settings.button_primary_font_family | font_face: font_display: 'swap' }}
+  {{ settings.button_secondary_font_family | font_face: font_display: 'swap' }}
+  {{ settings.button_text_font_family | font_face: font_display: 'swap' }}
+  {{ settings.button_special_font_family | font_face: font_display: 'swap' }}
+  {%- if settings.label_font_source == 'custom' %}
+  {{ settings.label_font | font_face: font_display: 'swap' }}
+  {%- endif %}
+
+  :root {
+    /* Layout */
+    --theme-container: {{ settings.container_width }}px;
+    --theme-gutter: {{ settings.page_margin }}px;
+    --theme-gutter-mob: {{ settings.page_margin_mobile }}px;
+    --theme-card-image-ratio: {{ settings.card_image_ratio }};
+    --theme-card-radius: {{ settings.card_corner_radius }}px;
+    --theme-badge-radius: {{ settings.badge_corner_radius }}px;
+    --theme-card-image-fit: {{ settings.card_image_fit | default: 'cover' }};
+    --theme-card-action-rest: {% if settings.card_action_reveal == 'always' %}1{% else %}0{% endif %};
+    --theme-card-image-padding: {% if settings.card_image_fit == 'contain' %}{{ settings.card_image_padding }}%{% else %}0px{% endif %};
+    --theme-input-radius: {{ settings.input_border_radius }}px;
+    --theme-option-radius: {{ settings.option_corner_radius }}px;
+
+    /* Fonts */
+    --font-heading: {{ settings.heading_font.family }}, {{ settings.heading_font.fallback_families }};
+    --font-heading-transform: {{ settings.heading_text_transform }};
+    --font-heading-letter-spacing: {{ settings.heading_letter_spacing | divided_by: 100.0 }}em;
+    --font-heading-line-height: {{ settings.heading_line_height }};
+    --font-body: {{ settings.body_font.family }}, {{ settings.body_font.fallback_families }};
+    {%- if settings.label_font_source == 'custom' %}
+    --font-label: {{ settings.label_font.family }}, {{ settings.label_font.fallback_families }};
+    {%- else %}
+    --font-label: var(--font-body);
+    {%- endif %}
+    --font-label-transform: {{ settings.label_text_transform }};
+    --font-label-letter-spacing: {{ settings.label_letter_spacing | divided_by: 100.0 }}em;
+    --button-primary-font-family: {{ settings.button_primary_font_family.family }}, {{ settings.button_primary_font_family.fallback_families }};
+    --button-secondary-font-family: {{ settings.button_secondary_font_family.family }}, {{ settings.button_secondary_font_family.fallback_families }};
+    --button-text-font-family: {{ settings.button_text_font_family.family }}, {{ settings.button_text_font_family.fallback_families }};
+    --button-special-font-family: {{ settings.button_special_font_family.family }}, {{ settings.button_special_font_family.fallback_families }};
+
+    /* Colors:General */
+    --color-bg-default: {{ settings.color_background }};
+    --color-text-primary: {{ settings.color_foreground }};
+    --color-border-default: {{ settings.color_border }};
+    --color-focus: {{ settings.color_focus }};
+
+    /* Colors:Primary button */
+    --color-primary: {{ settings.color_primary_background }};
+    --color-primary-text: {{ settings.color_primary_text }};
+    --color-primary-hover-bg: {{ settings.color_primary_background_hover }};
+    --color-primary-hover-text: {{ settings.color_primary_text_hover }};
+    --color-primary-border: {{ settings.color_primary_border }};
+    --color-primary-border-hover: {{ settings.color_primary_border_hover }};
+    --color-button-text: {{ settings.color_primary_text }};
+
+    /* Colors:Secondary button */
+    --color-secondary-border: {{ settings.color_secondary_border }};
+    --color-secondary-text: {{ settings.color_secondary_text }};
+    --color-secondary-border-hover: {{ settings.color_secondary_border_hover }};
+    --color-secondary-text-hover: {{ settings.color_secondary_text_hover }};
+    --color-secondary-background: {{ settings.color_secondary_background }};
+    --color-secondary-background-hover: {{ settings.color_secondary_background_hover }};
+
+    /* Colors:Text link */
+    --color-link: {{ settings.color_link }};
+    --color-link-hover: {{ settings.color_link_hover }};
+
+    /* Colors:Special button */
+    --color-special-text: {{ settings.color_special_text }};
+    --color-special-text-hover: {{ settings.color_special_text_hover }};
+
+    /* Buttons */
+    --button-primary-font-size: {{ settings.button_primary_font_size }}px;
+    --button-primary-font-size-mobile: {{ settings.button_primary_font_size_mobile }}px;
+    --button-primary-line-height: {{ settings.button_primary_line_height }};
+    --button-primary-line-height-mobile: {{ settings.button_primary_line_height_mobile }};
+    --button-primary-padding-block: {{ settings.button_primary_padding_block }}px;
+    --button-primary-padding-block-mobile: {{ settings.button_primary_padding_block_mobile }}px;
+    --button-primary-padding-inline: {{ settings.button_primary_padding_inline }}px;
+    --button-primary-padding-inline-mobile: {{ settings.button_primary_padding_inline_mobile }}px;
+    --button-primary-border-width: {{ settings.button_primary_border_width }}px;
+    --button-primary-border-radius: {{ settings.button_primary_border_radius }}px;
+    --button-secondary-font-size: {{ settings.button_secondary_font_size }}px;
+    --button-secondary-font-size-mobile: {{ settings.button_secondary_font_size_mobile }}px;
+    --button-secondary-line-height: {{ settings.button_secondary_line_height }};
+    --button-secondary-line-height-mobile: {{ settings.button_secondary_line_height_mobile }};
+    --button-secondary-padding-block: {{ settings.button_secondary_padding_block }}px;
+    --button-secondary-padding-block-mobile: {{ settings.button_secondary_padding_block_mobile }}px;
+    --button-secondary-padding-inline: {{ settings.button_secondary_padding_inline }}px;
+    --button-secondary-padding-inline-mobile: {{ settings.button_secondary_padding_inline_mobile }}px;
+    --button-secondary-border-width: {{ settings.button_secondary_border_width }}px;
+    --button-secondary-border-radius: {{ settings.button_secondary_border_radius }}px;
+    --button-text-font-size: {{ settings.button_text_font_size }}px;
+    --button-text-font-size-mobile: {{ settings.button_text_font_size_mobile }}px;
+    --button-text-line-height: {{ settings.button_text_line_height }};
+    --button-text-line-height-mobile: {{ settings.button_text_line_height_mobile }};
+    --button-text-padding-block: {{ settings.button_text_padding_block }}px;
+    --button-text-padding-block-mobile: {{ settings.button_text_padding_block_mobile }}px;
+    --button-text-padding-inline: {{ settings.button_text_padding_inline }}px;
+    --button-text-padding-inline-mobile: {{ settings.button_text_padding_inline_mobile }}px;
+    --button-text-border-width: {{ settings.button_text_border_width }}px;
+    --button-text-border-radius: {{ settings.button_text_border_radius }}px;
+    --button-special-font-size: {{ settings.button_special_font_size }}px;
+    --button-special-font-size-mobile: {{ settings.button_special_font_size_mobile }}px;
+    --button-special-line-height: {{ settings.button_special_line_height }};
+    --button-special-line-height-mobile: {{ settings.button_special_line_height_mobile }};
+    --button-special-padding-block: {{ settings.button_special_padding_block }}px;
+    --button-special-padding-block-mobile: {{ settings.button_special_padding_block_mobile }}px;
+    --button-special-padding-inline: {{ settings.button_special_padding_inline }}px;
+    --button-special-padding-inline-mobile: {{ settings.button_special_padding_inline_mobile }}px;
+    --button-special-border-width: {{ settings.button_special_border_width }}px;
+    --button-special-border-radius: {{ settings.button_special_border_radius }}px;
+    --button-primary-text-transform: {{ settings.button_primary_text_transform }};
+    --button-primary-letter-spacing: {{ settings.button_primary_letter_spacing | divided_by: 100.0 }}em;
+    --button-secondary-text-transform: {{ settings.button_secondary_text_transform }};
+    --button-secondary-letter-spacing: {{ settings.button_secondary_letter_spacing | divided_by: 100.0 }}em;
+    --button-text-text-transform: {{ settings.button_text_text_transform }};
+    --button-text-letter-spacing: {{ settings.button_text_letter_spacing | divided_by: 100.0 }}em;
+    --button-special-text-transform: {{ settings.button_special_text_transform }};
+    --button-special-letter-spacing: {{ settings.button_special_letter_spacing | divided_by: 100.0 }}em;
+    --button-accelerated-height: {{ settings.accelerated_checkout_height }}px;
+    --button-accelerated-radius: {{ settings.accelerated_checkout_radius }}px;
+    {% if settings.button_special_show_brackets %}
+      --button-special-bracket-open: '[';
+      --button-special-bracket-close: ']';
+      --button-special-bracket-gap: 1;
+    {% else %}
+      --button-special-bracket-open: '';
+      --button-special-bracket-close: '';
+      --button-special-bracket-gap: 0;
+    {% endif %}
+
+    /* Colors:Product form */
+    --color-swatch-selected-border: {{ settings.color_swatch_selected_border }};
+    --color-option-bg: {{ settings.color_option_background }};
+    --color-option-text: {{ settings.color_option_text }};
+    --color-option-bg-hover: {{ settings.color_option_background_hover }};
+    --color-option-text-hover: {{ settings.color_option_text_hover }};
+    --color-option-border: {{ settings.color_option_border }};
+    --color-option-bg-selected: {{ settings.color_option_background_selected }};
+    --color-option-text-selected: {{ settings.color_option_text_selected }};
+
+    /* Colors:Product Card */
+    --color-card-background: {{ settings.color_card_background }};
+    --color-card-image-background: {{ settings.color_card_image_background }};
+    --color-card-text: {{ settings.color_card_text }};
+    --color-card-action-bg: {{ settings.color_card_action_background }};
+    --color-card-action-text: {{ settings.color_card_action_text }};
+    --color-card-action-bg-hover: {{ settings.color_card_action_background_hover }};
+    --color-card-action-text-hover: {{ settings.color_card_action_text_hover }};
+
+    /* Colors:Image placeholders */
+    --color-placeholder-bg: {{ settings.color_placeholder_background }};
+    --color-placeholder-fill: {{ settings.color_placeholder_illustration }};
+
+    /* Colors:Badges */
+    --color-badge-sale-bg: {{ settings.color_badge_sale_background }};
+    --color-badge-sale-text: {{ settings.color_badge_sale_text }};
+    --color-badge-sold-out-bg: {{ settings.color_badge_sold_out_background }};
+    --color-badge-sold-out-text: {{ settings.color_badge_sold_out_text }};
+    --color-badge-low-stock-bg: {{ settings.color_badge_low_stock_background }};
+    --color-badge-low-stock-text: {{ settings.color_badge_low_stock_text }};
+
+    /* Colors:Pagination */
+    --color-pagination-active-bg: {{ settings.color_pagination_active_background }};
+    --color-pagination-active-text: {{ settings.color_pagination_active_text }};
+
+    /* Colors:Inputs */
+    --color-input-border: {{ settings.color_input_border }};
+    --color-input-background: {{ settings.color_input_background }};
+    --color-input-placeholder: {{ settings.color_input_placeholder }};
+    --color-input-text: {{ settings.color_input_text }};
+    --color-text-subdued: {{ settings.color_text_subdued }};
+    --color-error: {{ settings.color_error }};
+    --color-success: {{ settings.color_success }};
+
+    /* Colors:Drawers */
+    --color-drawer-background: {{ settings.color_drawer_background }};
+    --color-drawer-overlay: color-mix(in srgb, {{ settings.color_drawer_overlay }} {{ settings.color_drawer_overlay_opacity }}%, transparent);
+
+    /* Colors:Sliders */
+    {%- if settings.color_slider_arrow_icon != blank %}
+    --color-slider-arrow-icon: {{ settings.color_slider_arrow_icon }};
+    {%- endif %}
+    --color-slider-arrow-bg: {{ settings.color_slider_arrow_background }};
+    --color-slider-arrow-border: {{ settings.color_slider_arrow_border }};
+    --color-slider-scrollbar-track: {{ settings.color_slider_scrollbar_track }};
+    --color-slider-scrollbar-drag: {{ settings.color_slider_scrollbar_drag }};
+  }
+</style>

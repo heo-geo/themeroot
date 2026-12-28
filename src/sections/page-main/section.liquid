@@ -1,0 +1,48 @@
+<div class="<% style.Root %>" style="<% fragments.css %> --page-main-max-w: {{ section.settings.max_width }}px;">
+  <div class="<% style.Root__container %>">
+    {% if section.settings.show_title %}
+      <h1 class="<% style.Root__title %>">{{ page.title }}</h1>
+    {% endif %}
+
+    {% if page.content != blank %}
+      <div class="<% style.Root__content %> o-rte">
+        {{ page.content }}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page content",
+  "enabled_on": { "templates": ["page"] },
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show page title",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Content width",
+      "min": 480,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "default": 760
+    },
+    {
+      "$fragment": "section-padding",
+      "var": "page-main"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page content"
+    }
+  ]
+}
+{% endschema %}

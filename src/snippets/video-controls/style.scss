@@ -1,0 +1,54 @@
+@use '../../scss/abstracts/spacing';
+@use '../../scss/abstracts/theme-colors' as colors;
+@use '../../scss/functions/units';
+
+.Controls {
+  display: flex;
+  gap: spacing.$xxsmall;
+  z-index: 1;
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: units.rem-calc(28);
+    height: units.rem-calc(28);
+    background-color: colors.$color-bg-default;
+    border-radius: units.rem-calc(8);
+    border: none;
+    cursor: pointer;
+
+    svg {
+      width: units.rem-calc(16);
+      height: units.rem-calc(16);
+    }
+
+    &[data-mute-status='muted'] {
+    }
+
+    &[data-mute-status='muted'] :global(.icon__sound_on) {
+      display: none;
+    }
+
+    &[data-mute-status='unmuted'] {
+    }
+
+    &[data-mute-status='unmuted'] :global(.icon__sound_off) {
+      display: none;
+    }
+
+    &[data-playback-status='playing'] {
+    }
+
+    &[data-playback-status='playing'] :global(.icon__play) {
+      display: none;
+    }
+
+    &[data-playback-status='paused'] {
+    }
+
+    &[data-playback-status='paused'] :global(.icon__pause) {
+      display: none;
+    }
+  }
+}

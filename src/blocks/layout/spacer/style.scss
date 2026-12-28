@@ -1,0 +1,12 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  height: var(--spacer-mob, 24px);
+
+  @include mq.media-laptop {
+    height: var(--spacer, var(--spacer-mob, 24px));
+  }
+}

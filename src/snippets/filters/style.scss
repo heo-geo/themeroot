@@ -1,0 +1,410 @@
+@use '../../scss/abstracts/settings';
+@use '../../scss/abstracts/spacing';
+@use '../../scss/abstracts/theme-colors' as colors;
+@use '../../scss/functions/units';
+
+.Filters {
+  width: 100%;
+
+  &__active {
+    --cluster-gap: #{spacing.$xxsmall};
+  }
+
+  &__list {
+    --stack-gap: #{spacing.$xxsmall};
+  }
+
+  &__list-item {
+    display: block;
+  }
+
+  &__swatches {
+    --stack-gap: #{spacing.$xsmall};
+  }
+
+  &__price-range {
+    --stack-gap: #{spacing.$xsmall};
+  }
+
+  &__active-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: spacing.$xxsmall;
+    text-decoration: none;
+    padding: units.rem-calc(4) units.rem-calc(10);
+    border: 1px solid colors.$color-border-default;
+    border-radius: units.rem-calc(16);
+    font-size: units.rem-calc(13);
+    color: inherit;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+
+    &:hover {
+      border-color: colors.$color-primary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid colors.$color-primary;
+      outline-offset: 2px;
+    }
+  }
+
+  &__active-remove {
+    font-size: units.rem-calc(16);
+    line-height: 1;
+  }
+
+  &__option {
+    --row-gap: #{spacing.$xxsmall};
+
+    cursor: pointer;
+    font-size: units.rem-calc(14);
+    line-height: 1.4;
+
+    &:has(input:disabled) {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__checkbox {
+    width: units.rem-calc(16);
+    height: units.rem-calc(16);
+    cursor: pointer;
+    accent-color: colors.$color-primary;
+  }
+
+  &__option-label {
+    flex: 1;
+  }
+
+  &__option-count {
+    font-size: units.rem-calc(12);
+  }
+
+  &__price-input {
+    --row-gap: #{spacing.$xxsmall};
+
+    input {
+      flex: 1;
+      padding: spacing.$xxsmall spacing.$xsmall;
+      background: colors.$color-input-background;
+      border: 1px solid colors.$color-input-border;
+      border-radius: settings.$input-radius;
+      font-size: units.rem-calc(14);
+      min-width: 0;
+    }
+
+    input::placeholder {
+      color: colors.$color-input-placeholder;
+    }
+
+    input:focus-visible {
+      outline: 2px solid colors.$color-primary;
+      outline-offset: 1px;
+    }
+  }
+
+  &__price-label {
+    font-size: units.rem-calc(13);
+    min-width: units.rem-calc(40);
+  }
+
+  &__price-hint {
+    margin: 0;
+    font-size: units.rem-calc(12);
+  }
+
+  &__swatch-group {
+    display: block;
+  }
+
+  // A row: colour dot, name, count.
+  &__swatch {
+    display: flex;
+    align-items: center;
+    gap: units.rem-calc(10);
+    position: relative;
+    min-height: units.rem-calc(28);
+    font-size: units.rem-calc(14);
+    cursor: pointer;
+
+    &:has(input:disabled) {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__swatch-input {
+    padding: 0;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  &__swatch-visual {
+    display: block;
+    flex: none;
+    width: units.rem-calc(20);
+    height: units.rem-calc(20);
+    border-radius: 50%;
+    border: 2px solid colors.$color-border-default;
+    background-size: cover;
+    background-position: center;
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  &__swatch-input:checked + &__swatch-visual {
+    border-color: colors.$color-swatch-selected-border;
+    transform: scale(1.1);
+  }
+
+  &__swatch-input:focus-visible + &__swatch-visual {
+    outline: 2px solid colors.$color-primary;
+    outline-offset: 2px;
+  }
+
+  &__swatch-input:disabled + &__swatch-visual {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  &__form {
+    flex: 1;
+  }
+
+  &__header {
+    --cluster-gap: #{spacing.$xsmall};
+
+    align-items: center;
+    padding-bottom: spacing.$small;
+  }
+
+  &__clear-all {
+    font-size: units.rem-calc(14);
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  &__group {
+    border-top: 1px solid colors.$color-border-default;
+  }
+
+  &__group-heading {
+    margin: 0;
+    font: inherit;
+  }
+
+  &__group-toggle {
+    width: 100%;
+    justify-content: space-between;
+    gap: spacing.$xsmall;
+    padding-block: spacing.$small;
+    padding-inline: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: units.rem-calc(16);
+    text-align: start;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid colors.$color-focus;
+      outline-offset: -2px;
+    }
+
+    &[aria-expanded='true'] :global(.vertical-line) {
+      transform: rotate(90deg);
+    }
+  }
+
+  &__group-icon {
+    flex-shrink: 0;
+    width: units.rem-calc(20);
+    height: units.rem-calc(20);
+
+    :global(.vertical-line) {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.25s ease;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+  }
+
+  // Padding lives on the content so the panel's height can animate to 0
+  // (filter-groups.ts).
+  &__group-content {
+    padding-bottom: spacing.$small;
+  }
+
+  // Sticky inside the drawer body (the scroll container) so the actions stay
+  // reachable below long filter lists.
+  &__footer {
+    --row-gap: #{spacing.$small};
+
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    padding-block: spacing.$small;
+    border-top: 1px solid colors.$color-border-default;
+    background: colors.$color-drawer-background;
+  }
+
+  &__reset {
+    flex-shrink: 0;
+    font-size: units.rem-calc(14);
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  &__view {
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  &__apply {
+    flex: 1;
+    min-width: 0;
+  }
+
+  // Without JS the accordions can't toggle, so every group stays open; Apply
+  // (a real submit) replaces the live-count button.
+  :global(.no-js) &__group-panel[hidden] {
+    display: block;
+  }
+
+  :global(.no-js) &__group-icon,
+  :global(.no-js) &__view {
+    display: none;
+  }
+
+  :global(.no-js) &__group-toggle {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  &__buttons {
+    --cluster-gap: #{spacing.$xsmall};
+  }
+
+  &__button {
+    position: relative;
+    display: block;
+    cursor: pointer;
+
+    &:has(input:disabled) {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  &__button-input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  &__button-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: units.rem-calc(52);
+    min-height: units.rem-calc(44);
+    padding: 0 units.rem-calc(14);
+    border: 1px solid colors.$color-option-border;
+    border-radius: units.rem-calc(4);
+    background: colors.$color-option-bg;
+    color: colors.$color-option-text;
+    font-size: units.rem-calc(14);
+    font-weight: 600;
+  }
+
+  &__button-input:checked + &__button-label {
+    border-color: colors.$color-option-bg-selected;
+    background: colors.$color-option-bg-selected;
+    color: colors.$color-option-text-selected;
+  }
+
+  &__button-input:focus-visible + &__button-label {
+    outline: 3px solid colors.$color-focus;
+    outline-offset: 2px;
+  }
+
+  // "In stock only": a native checkbox with role="switch" (docs/a11y/switch.md).
+  &__switch {
+    justify-content: space-between;
+    position: relative;
+    min-height: units.rem-calc(44);
+    font-size: units.rem-calc(14);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &__switch-input {
+    position: absolute;
+    right: 0;
+    width: units.rem-calc(40);
+    height: units.rem-calc(24);
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  &__switch-track {
+    position: relative;
+    flex: none;
+    width: units.rem-calc(40);
+    height: units.rem-calc(24);
+    border-radius: units.rem-calc(24);
+    // Graphite, not Line: an off switch still needs 3:1 against the page.
+    background: colors.$color-text-subdued;
+    transition: background-color 0.15s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: units.rem-calc(3);
+      left: units.rem-calc(3);
+      width: units.rem-calc(18);
+      height: units.rem-calc(18);
+      border-radius: 50%;
+      background: colors.$color-bg-default;
+      transition: transform 0.15s ease;
+    }
+  }
+
+  &__switch-input:checked + &__switch-track {
+    background: colors.$color-text-primary;
+
+    &::after {
+      transform: translateX(#{units.rem-calc(16)});
+    }
+  }
+
+  &__switch-input:focus-visible + &__switch-track {
+    outline: 3px solid colors.$color-focus;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__switch-track,
+    &__switch-track::after {
+      transition: none;
+    }
+  }
+}

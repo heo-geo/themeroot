@@ -1,0 +1,133 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  min-width: 0;
+  scroll-snap-align: start;
+
+  &__link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: var(--cl-ratio, 1 / 1);
+    border-radius: var(--cl-radius, 4px);
+    background: var(--cl-tile-bg, transparent);
+    // Outline, not border, so the active box doesn't change size.
+    outline: 0 solid transparent;
+    outline-offset: 3px;
+
+    :global(picture) {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  &--contain &__image {
+    box-sizing: border-box;
+    padding: var(--cl-image-pad, 10%);
+    object-fit: contain;
+  }
+
+  &__label {
+    position: var(--cl-label-pos, static);
+    bottom: var(--cl-label-offset, auto);
+    left: var(--cl-label-offset, auto);
+    align-self: flex-start;
+    max-width: calc(100% - 2 * var(--cl-label-offset, 0px));
+    overflow: hidden;
+    padding: var(--cl-label-pad, 0);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @include mq.media-laptop {
+      bottom: var(--cl-label-offset-lg, var(--cl-label-offset, auto));
+      left: var(--cl-label-offset-lg, var(--cl-label-offset, auto));
+      max-width: calc(
+        100% - 2 * var(--cl-label-offset-lg, var(--cl-label-offset, 0px))
+      );
+      padding: var(--cl-label-pad-lg, var(--cl-label-pad, 0));
+    }
+    border-radius: var(--cl-label-radius, 0);
+    background: var(--cl-label-bg, transparent);
+    // An inset ring, so a border doesn't change the pill's size.
+    box-shadow: inset 0 0 0 1px var(--cl-label-border, transparent);
+    color: var(--cl-label-color, inherit);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+    font-size: var(--cl-label-size, 14px);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: var(--cl-label-transform, none);
+  }
+
+  &--active &__media {
+    outline-width: var(--cl-active-width, 2px);
+    outline-color: var(--cl-active-color, currentColor);
+  }
+
+  &--active &__label {
+    text-decoration: var(--cl-active-decoration, none);
+    text-underline-offset: 4px;
+  }
+
+  &__link:focus-visible &__media {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  // Collection links › Zoom image on hover (scale 1 when off).
+  &__link:hover &__image {
+    transform: scale(var(--cl-hover-scale, 1));
+  }
+
+  &__link:hover &__label {
+    background: var(--cl-label-bg-hover, var(--cl-label-bg, transparent));
+    box-shadow: inset 0 0 0 1px
+      var(--cl-label-border-hover, var(--cl-label-border, transparent));
+    color: var(--cl-label-color-hover, var(--cl-label-color, inherit));
+  }
+}
+
+// A plain label has no padding, so only its text takes custom colors.
+[data-label-style='plain'] .Root__label,
+[data-label-style='plain'] .Root__link:hover .Root__label {
+  background: transparent;
+  box-shadow: none;
+}
+
+.Root {
+  @media (prefers-reduced-motion: reduce) {
+    &__image,
+    &__label {
+      transition: none;
+    }
+
+    &__link:hover &__image {
+      transform: none;
+    }
+  }
+}

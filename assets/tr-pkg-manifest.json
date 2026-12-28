@@ -1,0 +1,8 @@
+{
+  "@formkit/auto-animate": "tr-pkg--formkit-auto-animate.esm.js",
+  "@tanstack/query-core": "tr-pkg--tanstack-query-core.esm.js",
+  "focus-trap": "tr-pkg-focus-trap.esm.js",
+  "swiper": "tr-pkg-swiper.esm.js",
+  "swiper/modules": "tr-pkg-swiper-modules.esm.js",
+  "zod": "tr-pkg-zod.esm.js"
+}

@@ -1,0 +1,343 @@
+{% liquid
+  assign columns_mobile = 1
+  if section.settings.mobile_two_columns
+    assign columns_mobile = 2
+  endif
+
+  assign container_style = '--columns-desktop: ' | append: section.settings.columns_desktop | append: '; --columns-mobile: ' | append: columns_mobile | append: '; padding-bottom: ' | append: section.settings.padding_bottom | append: 'px;'
+  assign container_style = container_style | append: ' --results-gutter: ' | append: section.settings.padding_horizontal | append: 'px; --results-gutter-mob: ' | append: section.settings.padding_horizontal_mobile | append: 'px;'
+  assign terms = search.terms | escape
+  assign encoded_terms = search.terms | url_encode
+  assign reset_url = routes.search_url | append: '?q=' | append: encoded_terms
+  assign count_text = 'general.search.results_count' | t: count: search.results_count, terms: search.terms
+  assign empty_text = 'general.search.no_results_html' | t: terms: terms
+%}
+
+{% render 'tr-snippet-results-layout-styles' %}
+{% render 'tr-snippet-filters-styles' %}
+{% render 'tr-snippet-pagination-styles' %}
+{% render 'tr-snippet-search-result-card-styles' %}
+{% render 'tr-snippet-article-card-styles' %}
+
+<div class="<% style.Root %>" style="--results-gutter: {{ section.settings.padding_horizontal }}px; --results-gutter-mob: {{ section.settings.padding_horizontal_mobile }}px; <% fragments.css %>">
+  <div class="<% style.Root__header %>">
+    <h1 class="<% style.Root__title %>">{{ 'general.search.title' | t }}</h1>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" class="<% style.Root__form %>">
+      <label for="SearchInput-{{ section.id }}" class="visually-hidden">{{ 'general.search.placeholder' | t }}</label>
+      <input
+        id="SearchInput-{{ section.id }}"
+        class="<% style.Root__input %>"
+        type="search"
+        name="q"
+        value="{{ terms }}"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+      >
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="submit" class="btn btn--primary">{{ 'general.search.search' | t }}</button>
+    </form>
+  </div>
+
+  {% if search.performed %}
+    {% paginate search.results by section.settings.results_per_page %}
+      {%- liquid
+        assign articles_in_row = false
+        if section.settings.articles_layout == 'row'
+          assign articles_in_row = true
+        endif
+      -%}
+      {% capture article_items %}
+        {% if articles_in_row %}
+          {% for item in search.results %}
+            {% if item.object_type == 'article' %}
+              <li>{% render 'tr-snippet-article-card', article: item, show_image: section.settings.show_article_images, show_excerpt: false, show_link: false %}</li>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      {% endcapture %}
+      {% capture items %}
+        {% for item in search.results %}
+          {% if articles_in_row and item.object_type == 'article' %}{% continue %}{% endif %}
+          <li class="<% style.Root__item %>" data-result-key="{{ item.object_type }}-{{ item.id }}">
+            {% case item.object_type %}
+              {% when 'product' %}
+                {% content_for 'block',
+                  type: '_tr-block-product-card-root',
+                  id: 'product-card',
+                  closest.product: item,
+                  product: item
+                %}
+              {% when 'article' %}
+                {% render 'tr-snippet-article-card', article: item, show_image: section.settings.show_article_images %}
+              {% else %}
+                {% render 'tr-snippet-search-result-card', item: item, terms: search.terms %}
+            {% endcase %}
+          </li>
+        {% endfor %}
+      {% endcapture %}
+
+      {%- liquid
+        # Nothing to sort when the search found nothing.
+        assign show_sorting = section.settings.show_sorting
+        if search.results_count == 0
+          assign show_sorting = false
+        endif
+      -%}
+      {% render 'tr-snippet-results-layout',
+        section_id: section.id,
+        results: search,
+        paginate: paginate,
+        items: items,
+        results_total: search.results_count,
+        count_text: count_text,
+        empty_text: empty_text,
+        style: container_style,
+        pagination_type: section.settings.pagination_type,
+        show_filters: section.settings.show_filters,
+        show_sorting: show_sorting,
+        toolbar_layout: section.settings.toolbar_layout,
+        show_toolbar_chips: section.settings.toolbar_chips,
+        show_active_count: section.settings.filters_show_active_count,
+        show_filter_labels: section.settings.filters_applied_labels,
+        reset_url: reset_url,
+        search_terms: search.terms
+      %}
+
+      {%- if article_items != blank -%}
+        <section class="<% style.Root__extra %>" aria-labelledby="SearchArticles-{{ section.id }}">
+          <h2 id="SearchArticles-{{ section.id }}" class="<% style.Root__extra-title %>">{{ 'general.search.from_blog' | t }}</h2>
+          <ul class="<% style.Root__articles %>" role="list">{{ article_items }}</ul>
+        </section>
+      {%- endif -%}
+    {% endpaginate %}
+
+    {%- if search.results_count == 0 -%}
+      {%- liquid
+        assign suggestion_terms = section.settings.no_results_suggestions | split: ','
+        assign fallback_products = section.settings.no_results_collection
+      -%}
+      {%- if section.settings.no_results_suggestions != blank -%}
+        <section class="<% style.Root__extra %>" aria-labelledby="SearchTry-{{ section.id }}">
+          <h2 id="SearchTry-{{ section.id }}" class="<% style.Root__extra-title %>">{{ 'general.search.try_instead' | t }}</h2>
+          <ul class="<% style.Root__suggestions %>" role="list">
+            {%- for suggestion in suggestion_terms -%}
+              {%- assign suggestion_text = suggestion | strip -%}
+              {%- if suggestion_text != blank -%}
+                <li><a class="<% style.Root__suggestion %>" href="{{ routes.search_url }}?q={{ suggestion_text | url_encode }}">{{ suggestion_text | escape }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </section>
+      {%- endif -%}
+      {%- if fallback_products != blank and fallback_products.products_count > 0 -%}
+        <section class="<% style.Root__extra %>" aria-labelledby="SearchFallback-{{ section.id }}">
+          <h2 id="SearchFallback-{{ section.id }}" class="<% style.Root__extra-title %>">{{ section.settings.no_results_heading | escape }}</h2>
+          <ul class="<% style.Root__fallback %>" role="list">
+            {%- for fallback in fallback_products.products limit: 5 -%}
+              <li>
+                {% content_for 'block',
+                  type: '_tr-block-product-card-root',
+                  id: 'product-card',
+                  closest.product: fallback,
+                  product: fallback
+                %}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </section>
+      {%- endif -%}
+    {%- endif -%}
+  {% else %}
+    <p class="<% style.Root__hint %>">{{ 'general.search.hint' | t }}</p>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Search results",
+  "tag": "section",
+  "class": "js-search-main-section",
+  "enabled_on": { "templates": ["search"] },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_two_columns",
+      "label": "Two columns on mobile",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "results_per_page",
+      "label": "Results per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "pagination_type",
+      "label": "Pagination",
+      "options": [
+        { "value": "paged", "label": "Numbered pages" },
+        { "value": "load_more", "label": "Load more button" },
+        { "value": "infinite", "label": "Infinite scroll" }
+      ],
+      "default": "paged"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_article_images",
+      "label": "Show article images",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "articles_layout",
+      "label": "Articles",
+      "options": [
+        { "value": "grid", "label": "In the results grid" },
+        { "value": "row", "label": "In a \"From the blog\" row under the results" }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "header",
+      "content": "No results"
+    },
+    {
+      "type": "text",
+      "id": "no_results_suggestions",
+      "label": "Suggested searches",
+      "info": "Comma-separated, e.g. Outerwear, Knitwear."
+    },
+    {
+      "type": "collection",
+      "id": "no_results_collection",
+      "label": "Products",
+      "info": "Shown when a search finds nothing, e.g. best sellers."
+    },
+    {
+      "type": "text",
+      "id": "no_results_heading",
+      "label": "Products heading",
+      "default": "Best sellers"
+    },
+    {
+      "$fragment": "section-padding",
+      "var": "search-main"
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "label": "Side padding (desktop)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal_mobile",
+      "label": "Side padding (mobile)",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Filters"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show filters",
+      "default": true,
+      "info": "Filters apply to products. Customize them with the [Search & Discovery app](https://help.shopify.com/manual/online-store/search-and-discovery/filters)"
+    },
+    {
+      "type": "checkbox",
+      "id": "filters_show_active_count",
+      "label": "Show selected filters",
+      "default": true,
+      "visible_if": "{{ section.settings.show_filters }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "filters_applied_labels",
+      "label": "Text labels for applied filters",
+      "default": false,
+      "visible_if": "{{ section.settings.show_filters and section.settings.filters_show_active_count }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sorting",
+      "label": "Show sorting",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "toolbar_layout",
+      "label": "Toolbar layout",
+      "options": [
+        { "value": "compact", "label": "Compact (icon filter button)" },
+        { "value": "labelled", "label": "Labelled (Filters button and Sort label)" }
+      ],
+      "default": "compact"
+    },
+    {
+      "type": "checkbox",
+      "id": "toolbar_chips",
+      "label": "Show applied filters under the toolbar",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_tr-block-product-card-root"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Search results",
+      "blocks": [
+        {
+          "type": "_tr-block-product-card-root",
+          "id": "product-card",
+          "static": true,
+          "blocks": [
+            { "type": "_tr-block-product-card-media" },
+            {
+              "type": "_tr-block-product-card-content",
+              "blocks": [
+                { "type": "_tr-block-product-card-title" },
+                { "type": "_tr-block-product-card-form" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

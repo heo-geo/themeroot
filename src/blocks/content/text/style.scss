@@ -1,0 +1,40 @@
+@use '../../../scss/mixins/mq';
+@use '../../../scss/abstracts/settings';
+
+.Root {
+  font-family: settings.$font-body;
+  font-size: var(--text-font-size-mob, 16px);
+  line-height: var(--text-line-height-mob, 1.6);
+  max-width: var(--text-max-width-mob, none);
+  text-align: var(--text-align-mob, left);
+  color: var(--text-color, inherit);
+  padding-block-start: var(--text-pt-mob, 0px);
+  padding-block-end: var(--text-pb-mob, 0px);
+  padding-inline-start: var(--text-pl-mob, 0px);
+  padding-inline-end: var(--text-pr-mob, 0px);
+
+  p,
+  li {
+    line-height: inherit;
+  }
+
+  strong,
+  b {
+    font-weight: 700;
+  }
+
+  @include mq.media-laptop {
+    font-size: var(--text-font-size, var(--text-font-size-mob, 16px));
+    line-height: var(--text-line-height, var(--text-line-height-mob, 1.6));
+    max-width: var(--text-max-width, var(--text-max-width-mob, none));
+    text-align: var(--text-align, var(--text-align-mob, left));
+    padding-block-start: var(--text-pt, var(--text-pt-mob, 0px));
+    padding-block-end: var(--text-pb, var(--text-pb-mob, 0px));
+    padding-inline-start: var(--text-pl, var(--text-pl-mob, 0px));
+    padding-inline-end: var(--text-pr, var(--text-pr-mob, 0px));
+  }
+
+  a & {
+    text-decoration: none;
+  }
+}

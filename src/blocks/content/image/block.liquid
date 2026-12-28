@@ -1,0 +1,250 @@
+{% doc %}
+Renders a responsive image (with an optional mobile override and link),
+configurable aspect ratio, object-fit, and border radius.
+
+{% render 'tr-block-content-image' %}
+{% enddoc %}
+
+{% liquid
+  assign image = block.settings.image
+  assign alt = block.settings.alt
+  assign link = block.settings.link
+
+  case block.settings.ratio
+    when 'square'
+      assign ratio = '1 / 1'
+    when 'portrait'
+      assign ratio = '4 / 5'
+    when 'landscape'
+      assign ratio = '16 / 9'
+    else
+      assign ratio = 'auto'
+  endcase
+
+  case block.settings.ratio_mobile
+    when 'square'
+      assign ratio_mob = '1 / 1'
+    when 'portrait'
+      assign ratio_mob = '4 / 5'
+    when 'landscape'
+      assign ratio_mob = '16 / 9'
+    else
+      assign ratio_mob = 'auto'
+  endcase
+
+  assign css_vars = '--image-ratio: ' | append: ratio
+  assign css_vars = css_vars | append: '; --image-ratio-mob: ' | append: ratio_mob
+  assign css_vars = css_vars | append: '; --image-radius: '    | append: block.settings.border_radius         | append: 'px'
+  assign css_vars = css_vars | append: '; --image-radius-mob: '| append: block.settings.border_radius_mobile  | append: 'px'
+  assign css_vars = css_vars | append: '; --image-fit: '       | append: block.settings.object_fit
+  if block.settings.height > 0
+    assign css_vars = css_vars | append: '; --image-height: '    | append: block.settings.height         | append: 'px'
+  endif
+  if block.settings.height_mobile > 0
+    assign css_vars = css_vars | append: '; --image-height-mob: '| append: block.settings.height_mobile  | append: 'px'
+  endif
+  assign image_width = '100%'
+  if block.settings.max_width > 0
+    assign image_width = block.settings.max_width | append: 'px'
+  endif
+  assign css_vars = css_vars | append: '; --image-max-width: ' | append: image_width
+
+  assign image_width_mob = '100%'
+  if block.settings.max_width_mobile > 0
+    assign image_width_mob = block.settings.max_width_mobile | append: 'px'
+  endif
+  assign css_vars = css_vars | append: '; --image-max-width-mob: ' | append: image_width_mob
+
+  assign tag = 'div'
+  if link != blank
+    assign tag = 'a'
+  endif
+%}
+
+<{{ tag }}
+  class="<% style.Root %>"
+  style="{{ css_vars }}"
+  {% if link != blank %}href="{{ link }}"{% endif %}
+  {{ block.shopify_attributes }}
+>
+  {%- if image != blank -%}
+    {%- render 'tr-snippet-picture',
+      desktop: image,
+      mobile: block.settings.image_mobile,
+      alt: alt,
+      loading: block.settings.loading,
+      fetch_priority: block.settings.fetch_priority
+    -%}
+  {%- else -%}
+    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+  {%- endif -%}
+</{{ tag }}>
+
+{% schema %}
+{
+  "name": "Image",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image",
+      "info": "Optional. Shown on screens 768px and below."
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Alt text"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Desktop"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max width",
+      "min": 0,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = no limit"
+    },
+    {
+      "type": "select",
+      "id": "object_fit",
+      "label": "Object fit",
+      "options": [
+        { "value": "cover",   "label": "Cover (crop to fill)" },
+        { "value": "contain", "label": "Contain (fit inside)" }
+      ],
+      "default": "cover",
+      "info": "Use Contain for logos and images that must not be cropped"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Fixed height (desktop)",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = auto (uses aspect ratio)"
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Aspect ratio",
+      "options": [
+        { "value": "adapt",     "label": "Adapt to image" },
+        { "value": "square",    "label": "Square (1:1)" },
+        { "value": "portrait",  "label": "Portrait (4:5)" },
+        { "value": "landscape", "label": "Landscape (16:9)" }
+      ],
+      "default": "adapt"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "range",
+      "id": "max_width_mobile",
+      "label": "Max width",
+      "min": 0,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = no limit"
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "Fixed height (mobile)",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = auto (uses aspect ratio)"
+    },
+    {
+      "type": "select",
+      "id": "ratio_mobile",
+      "label": "Aspect ratio",
+      "options": [
+        { "value": "adapt",     "label": "Adapt to image" },
+        { "value": "square",    "label": "Square (1:1)" },
+        { "value": "portrait",  "label": "Portrait (4:5)" },
+        { "value": "landscape", "label": "Landscape (16:9)" }
+      ],
+      "default": "adapt"
+    },
+    {
+      "type": "range",
+      "id": "border_radius_mobile",
+      "label": "Border radius",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Performance"
+    },
+    {
+      "type": "select",
+      "id": "loading",
+      "label": "Loading",
+      "options": [
+        { "value": "lazy",  "label": "Lazy (default)" },
+        { "value": "eager", "label": "Eager (above the fold)" }
+      ],
+      "default": "lazy",
+      "info": "Use eager for images visible on page load without scrolling."
+    },
+    {
+      "type": "select",
+      "id": "fetch_priority",
+      "label": "Fetch priority",
+      "options": [
+        { "value": "auto", "label": "Auto" },
+        { "value": "high", "label": "High" },
+        { "value": "low",  "label": "Low" }
+      ],
+      "default": "auto",
+      "visible_if": "{{ block.settings.loading == 'eager' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image"
+    }
+  ]
+}
+{% endschema %}

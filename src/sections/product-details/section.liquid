@@ -1,0 +1,278 @@
+{% comment %}
+  Tabs (file name product-details): content blocks, usually Tabs, beside a
+  lifestyle image with an optional caption pill. The image is the product's last image, an
+  image at a chosen position, or a custom one (also the fallback on pages
+  without a product); a tab with its own image shows that one while open.
+  Stacks on mobile, image after the text by default.
+{% endcomment %}
+
+{% liquid
+  assign details_product = product
+  assign image = blank
+  case section.settings.image_source
+    when 'product_last'
+      assign image = details_product.images | last
+    when 'product_position'
+      assign image_index = section.settings.image_position | minus: 1
+      assign image = details_product.images[image_index]
+  endcase
+  if image == blank
+    assign image = section.settings.image
+  endif
+  if section.settings.image_source == 'none'
+    assign image = blank
+  endif
+  assign image_alt = image.alt | default: details_product.title
+
+  assign css_vars = '--pd-gap: ' | append: section.settings.column_gap | append: 'px'
+  assign css_vars = css_vars | append: '; --pd-gap-mob: ' | append: section.settings.column_gap_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --pd-media-h: ' | append: section.settings.image_min_height | append: 'px'
+  assign css_vars = css_vars | append: '; --pd-media-h-mob: ' | append: section.settings.image_min_height_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --pd-media-radius: ' | append: section.settings.image_radius | append: 'px'
+  if section.settings.background_color != blank
+    assign css_vars = css_vars | append: '; --pd-bg: ' | append: section.settings.background_color
+  endif
+  if section.settings.text_color != blank
+    assign css_vars = css_vars | append: '; --pd-text: ' | append: section.settings.text_color
+  endif
+  if section.settings.caption_background != blank
+    assign css_vars = css_vars | append: '; --pd-caption-bg: ' | append: section.settings.caption_background
+  endif
+  if section.settings.caption_text_color != blank
+    assign css_vars = css_vars | append: '; --pd-caption-text: ' | append: section.settings.caption_text_color
+  endif
+
+  assign root_class = ''
+  if section.settings.image_first
+    assign root_class = root_class | append: ' <% style.Root--image-first %>'
+  endif
+  if section.settings.image_first_mobile
+    assign root_class = root_class | append: ' <% style.Root--image-first-mobile %>'
+  endif
+%}
+
+<div class="<% style.Root %>{{ root_class }}" style="{{ css_vars }}; <% fragments.css %>">
+  <div class="<% style.Root__inner %>">
+    <div class="<% style.Root__content %>">
+      {% content_for 'blocks', closest.product: details_product %}
+    </div>
+
+    {%- comment -%} <tr-tab-media> swaps in the open tab's own image (Tab block > Image) and hides itself when neither has one. {%- endcomment -%}
+    <tr-tab-media class="<% style.Root__media %>"{% if image == blank %} data-empty hidden{% endif %}>
+      <figure class="<% style.Root__figure %>" data-tab-media-default>
+        {%- if image != blank -%}
+          {% render 'tr-snippet-picture',
+            desktop: image,
+            widths: '1440,1200,960,720,480',
+            alt: image_alt,
+            class: '<% style.Root__picture %>',
+            classImg: '<% style.Root__image %>'
+          %}
+          {%- if section.settings.caption != blank -%}
+            <figcaption class="<% style.Root__caption %>">{{ section.settings.caption }}</figcaption>
+          {%- endif -%}
+        {%- endif -%}
+      </figure>
+      <figure class="<% style.Root__figure %> <% style.Root__figure--tab %>" data-tab-media-slot hidden></figure>
+    </tr-tab-media>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Tabs",
+  "tag": "section",
+  "blocks": [
+    { "type": "_tr-block-disclosure-tabs" },
+    { "type": "_tr-block-disclosure-dropdown" },
+    { "type": "_tr-block-content-heading" },
+    { "type": "_tr-block-content-text" },
+    { "type": "_tr-block-content-button" },
+    { "type": "_tr-block-product-description" },
+    { "type": "_tr-block-layout-simple-group" },
+    { "type": "_tr-block-layout-group" },
+    { "type": "@app" }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "select",
+      "id": "image_source",
+      "label": "Image",
+      "options": [
+        { "value": "product_last", "label": "Product's last image" },
+        { "value": "product_position", "label": "Product image at a position" },
+        { "value": "custom", "label": "Custom image" },
+        { "value": "none", "label": "No image" }
+      ],
+      "default": "product_last"
+    },
+    {
+      "type": "range",
+      "id": "image_position",
+      "label": "Image position",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 2,
+      "visible_if": "{{ section.settings.image_source == 'product_position' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Custom image",
+      "info": "Also used when the product has no image to show.",
+      "visible_if": "{{ section.settings.image_source != 'none' }}"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Caption",
+      "info": "A pill over the image's bottom left corner.",
+      "visible_if": "{{ section.settings.image_source != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "image_min_height",
+      "label": "Image height (desktop)",
+      "min": 240,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "default": 440,
+      "visible_if": "{{ section.settings.image_source != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "image_min_height_mobile",
+      "label": "Image height (mobile)",
+      "min": 160,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "default": 260,
+      "visible_if": "{{ section.settings.image_source != 'none' }}"
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 4,
+      "visible_if": "{{ section.settings.image_source != 'none' }}"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_first",
+      "label": "Image on the left (desktop)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "image_first_mobile",
+      "label": "Image above the text (mobile)",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Column gap (desktop)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "column_gap_mobile",
+      "label": "Gap (mobile)",
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "caption_background",
+      "label": "Caption background",
+      "info": "Leave blank for the theme background."
+    },
+    {
+      "type": "color",
+      "id": "caption_text_color",
+      "label": "Caption text",
+      "info": "Leave blank for the theme text color."
+    },
+    {
+      "type": "header",
+      "content": "Padding (desktop)"
+    },
+    { "$fragment": "padding", "var": "pd", "max": 120, "default_vertical": 0, "default_horizontal": 56 },
+    {
+      "type": "header",
+      "content": "Padding (mobile)"
+    },
+    { "$fragment": "padding", "var": "pd", "breakpoint": "mobile", "max": 120, "default_vertical": 0, "default_horizontal": 16 }
+  ],
+  "presets": [
+    {
+      "name": "Tabs",
+      "category": "Product",
+      "blocks": [
+        {
+          "type": "_tr-block-disclosure-tabs",
+          "settings": { "label": "Product information" },
+          "blocks": [
+            {
+              "type": "_tr-block-disclosure-tab",
+              "settings": { "title": "Details" },
+              "blocks": [
+                {
+                  "type": "_tr-block-content-text",
+                  "settings": { "text": "{{ closest.product.description }}" }
+                }
+              ]
+            },
+            {
+              "type": "_tr-block-disclosure-tab",
+              "settings": { "title": "Shipping" },
+              "blocks": [
+                {
+                  "type": "_tr-block-content-text",
+                  "settings": { "text": "<p>Add your shipping and returns details.</p>" }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

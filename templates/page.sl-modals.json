@@ -1,0 +1,1594 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "tr-section-builder",
+      "blocks": {
+        "heading_15": {
+          "type": "_tr-block-content-heading",
+          "settings": {
+            "text": "Library · Modals",
+            "tag": "p",
+            "text_style": "label",
+            "show_desktop": true,
+            "show_mobile": true,
+            "color": "",
+            "highlight_color": "",
+            "background_color": "",
+            "padding_vertical": 0,
+            "padding_horizontal": 0,
+            "padding_vertical_mobile": 0,
+            "padding_horizontal_mobile": 0,
+            "show_border": false,
+            "border_color": "",
+            "border_width": 1,
+            "border_width_mobile": 1,
+            "border_radius": 0,
+            "border_radius_mobile": 0,
+            "font_size": 12,
+            "line_height": 1.4,
+            "alignment": "left",
+            "width": "100%",
+            "font_size_mobile": 12,
+            "line_height_mobile": 1.4,
+            "alignment_mobile": "left",
+            "width_mobile": "100%"
+          },
+          "blocks": {}
+        },
+        "heading_16": {
+          "type": "_tr-block-content-heading",
+          "settings": {
+            "text": "Modals",
+            "tag": "h1",
+            "text_style": "heading",
+            "show_desktop": true,
+            "show_mobile": true,
+            "color": "",
+            "highlight_color": "",
+            "background_color": "",
+            "padding_vertical": 0,
+            "padding_horizontal": 0,
+            "padding_vertical_mobile": 0,
+            "padding_horizontal_mobile": 0,
+            "show_border": false,
+            "border_color": "",
+            "border_width": 1,
+            "border_width_mobile": 1,
+            "border_radius": 0,
+            "border_radius_mobile": 0,
+            "font_size": 104,
+            "line_height": 0.9,
+            "alignment": "left",
+            "width": "100%",
+            "font_size_mobile": 48,
+            "line_height_mobile": 0.9,
+            "alignment_mobile": "left",
+            "width_mobile": "100%"
+          },
+          "blocks": {}
+        },
+        "text_17": {
+          "type": "_tr-block-content-text",
+          "settings": {
+            "text": "<p>Pop-ups for a sign-up, a size guide, a shop-the-look edit or a contact form, built from the same blocks as the rest of the theme. Any link to <strong>#theme-modal-</strong> followed by a modal’s ID opens it, on any page.</p>",
+            "color": "",
+            "font_size": 20,
+            "line_height": 1.5,
+            "alignment": "left",
+            "max_width": 760,
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0,
+            "font_size_mobile": 17,
+            "line_height_mobile": 1.5,
+            "alignment_mobile": "left",
+            "max_width_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_15",
+        "heading_16",
+        "text_17"
+      ],
+      "name": "Intro",
+      "settings": {
+        "layout": "stack",
+        "columns_direction": "row",
+        "columns_direction_mobile": "column",
+        "media_type": "image",
+        "image_alt_text": "",
+        "video_autoplay": true,
+        "video_loop": true,
+        "show_video_controls": true,
+        "section_height": 825,
+        "section_height_mobile": 600,
+        "hero_border_radius": 0,
+        "hero_border_radius_mobile": 0,
+        "content_max_width": 760,
+        "content_max_width_mobile": 760,
+        "content_align_h": "center",
+        "content_align_v": "center",
+        "text_align": "center",
+        "content_entrance": "none",
+        "content_entrance_duration": 0.5,
+        "content_entrance_stagger": true,
+        "enable_overlay": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 40,
+        "overlay_style": "solid",
+        "enable_container": true,
+        "background_color": "",
+        "contain_background": false,
+        "container_border_radius": 0,
+        "container_border_radius_mobile": 0,
+        "gap": 20,
+        "gap_mobile": 16,
+        "align_items": "stretch",
+        "align_items_mobile": "stretch",
+        "justify_content": "flex-start",
+        "justify_content_mobile": "flex-start",
+        "min_height": 0,
+        "min_height_unit": "px",
+        "min_height_mobile": 0,
+        "min_height_unit_mobile": "px",
+        "padding_top": 72,
+        "padding_bottom": 16,
+        "padding_left": 28,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 8,
+        "padding_left_mobile": 16,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_horizontal_mobile": 0
+      }
+    },
+    "try_caption": {
+      "type": "tr-section-builder",
+      "blocks": {
+        "heading_18": {
+          "type": "_tr-block-content-heading",
+          "settings": {
+            "text": "01",
+            "tag": "p",
+            "text_style": "label",
+            "show_desktop": true,
+            "show_mobile": true,
+            "color": "",
+            "highlight_color": "",
+            "background_color": "",
+            "padding_vertical": 0,
+            "padding_horizontal": 0,
+            "padding_vertical_mobile": 0,
+            "padding_horizontal_mobile": 0,
+            "show_border": false,
+            "border_color": "",
+            "border_width": 1,
+            "border_width_mobile": 1,
+            "border_radius": 0,
+            "border_radius_mobile": 0,
+            "font_size": 12,
+            "line_height": 1.4,
+            "alignment": "left",
+            "width": "100%",
+            "font_size_mobile": 12,
+            "line_height_mobile": 1.4,
+            "alignment_mobile": "left",
+            "width_mobile": "100%"
+          },
+          "blocks": {}
+        },
+        "heading_19": {
+          "type": "_tr-block-content-heading",
+          "settings": {
+            "text": "Open one",
+            "tag": "h2",
+            "text_style": "heading",
+            "show_desktop": true,
+            "show_mobile": true,
+            "color": "",
+            "highlight_color": "",
+            "background_color": "",
+            "padding_vertical": 0,
+            "padding_horizontal": 0,
+            "padding_vertical_mobile": 0,
+            "padding_horizontal_mobile": 0,
+            "show_border": false,
+            "border_color": "",
+            "border_width": 1,
+            "border_width_mobile": 1,
+            "border_radius": 0,
+            "border_radius_mobile": 0,
+            "font_size": 40,
+            "line_height": 1,
+            "alignment": "left",
+            "width": "100%",
+            "font_size_mobile": 28,
+            "line_height_mobile": 1,
+            "alignment_mobile": "left",
+            "width_mobile": "100%"
+          },
+          "blocks": {}
+        },
+        "text_20": {
+          "type": "_tr-block-content-text",
+          "settings": {
+            "text": "<p>The tiles and buttons below are ordinary links, each pointing at one modal in the footer’s Modals section. A link inside text works too: open the <a href=\"#theme-modal-size-guide\">size guide</a> from this sentence.</p>",
+            "color": "",
+            "font_size": 16,
+            "line_height": 1.5,
+            "alignment": "left",
+            "max_width": 720,
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0,
+            "font_size_mobile": 15,
+            "line_height_mobile": 1.5,
+            "alignment_mobile": "left",
+            "max_width_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_18",
+        "heading_19",
+        "text_20"
+      ],
+      "name": "Caption: Open one",
+      "settings": {
+        "layout": "stack",
+        "columns_direction": "row",
+        "columns_direction_mobile": "column",
+        "media_type": "image",
+        "image_alt_text": "",
+        "video_autoplay": true,
+        "video_loop": true,
+        "show_video_controls": true,
+        "section_height": 825,
+        "section_height_mobile": 600,
+        "hero_border_radius": 0,
+        "hero_border_radius_mobile": 0,
+        "content_max_width": 760,
+        "content_max_width_mobile": 760,
+        "content_align_h": "center",
+        "content_align_v": "center",
+        "text_align": "center",
+        "content_entrance": "none",
+        "content_entrance_duration": 0.5,
+        "content_entrance_stagger": true,
+        "enable_overlay": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 40,
+        "overlay_style": "solid",
+        "enable_container": true,
+        "background_color": "",
+        "contain_background": false,
+        "container_border_radius": 0,
+        "container_border_radius_mobile": 0,
+        "gap": 12,
+        "gap_mobile": 8,
+        "align_items": "stretch",
+        "align_items_mobile": "stretch",
+        "justify_content": "flex-start",
+        "justify_content_mobile": "flex-start",
+        "min_height": 0,
+        "min_height_unit": "px",
+        "min_height_mobile": 0,
+        "min_height_unit_mobile": "px",
+        "padding_top": 88,
+        "padding_bottom": 24,
+        "padding_left": 28,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 16,
+        "padding_left_mobile": 16,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_horizontal_mobile": 0
+      }
+    },
+    "try": {
+      "type": "tr-section-builder",
+      "blocks": {
+        "tiles": {
+          "type": "_tr-block-collection-links",
+          "settings": {
+            "columns": 4,
+            "gap": 12,
+            "mobile_layout": "grid",
+            "columns_mobile": 2,
+            "gap_mobile": 8,
+            "image_ratio": "4 / 5",
+            "tile_radius": 0,
+            "image_padding": 10,
+            "tile_background": "",
+            "label_size": 15,
+            "label_uppercase": false,
+            "label_position": "overlay",
+            "label_style": "pill",
+            "hover_zoom": true,
+            "text_color": "",
+            "enable_custom_colors": false,
+            "custom_text_color": "",
+            "custom_background_color": "",
+            "custom_border_color": "",
+            "custom_hover_text_color": "",
+            "custom_hover_background_color": "",
+            "custom_hover_border_color": "",
+            "active_outline_width": 2,
+            "active_color": "",
+            "active_underline": false,
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "accessibility_label": "Example modals"
+          },
+          "blocks": {
+            "newsletter": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "image": "shopify://shop_images/photo-1556821840-3a63f95609a7.jpg",
+                "image_fit": "cover",
+                "label": "Newsletter",
+                "link": "#theme-modal-newsletter"
+              },
+              "blocks": {}
+            },
+            "size_guide": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "image": "shopify://shop_images/photo-1602293589930-45aad59ba3ab.jpg",
+                "image_fit": "cover",
+                "label": "Size guide",
+                "link": "#theme-modal-size-guide"
+              },
+              "blocks": {}
+            },
+            "shop_look": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "image": "shopify://shop_images/photo-1785336472737-78291368800d.jpg",
+                "image_fit": "cover",
+                "label": "Shop the look",
+                "link": "#theme-modal-shop-the-look"
+              },
+              "blocks": {}
+            },
+            "contact": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "image": "shopify://shop_images/photo-1677538537484-324385aff147.jpg",
+                "image_fit": "cover",
+                "label": "Ask a question",
+                "link": "#theme-modal-contact"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "newsletter",
+            "size_guide",
+            "shop_look",
+            "contact"
+          ]
+        },
+        "buttons": {
+          "type": "_tr-block-layout-simple-group",
+          "settings": {
+            "direction": "row",
+            "align_items": "flex-start",
+            "justify_content": "flex-start",
+            "gap": 12,
+            "width": "100%",
+            "max_width": 0,
+            "enable_mobile_layout": true,
+            "direction_mobile": "column",
+            "align_items_mobile": "flex-start",
+            "justify_content_mobile": "flex-start",
+            "gap_mobile": 8,
+            "width_mobile": "100%"
+          },
+          "blocks": {
+            "newsletter": {
+              "type": "_tr-block-content-button",
+              "settings": {
+                "label": "Newsletter",
+                "link": "#theme-modal-newsletter",
+                "open_in_new_tab": false,
+                "style": "primary",
+                "enable_custom_colors": false
+              },
+              "blocks": {}
+            },
+            "size_guide": {
+              "type": "_tr-block-content-button",
+              "settings": {
+                "label": "Size guide",
+                "link": "#theme-modal-size-guide",
+                "open_in_new_tab": false,
+                "style": "secondary",
+                "enable_custom_colors": false
+              },
+              "blocks": {}
+            },
+            "shop_look": {
+              "type": "_tr-block-content-button",
+              "settings": {
+                "label": "Shop the look",
+                "link": "#theme-modal-shop-the-look",
+                "open_in_new_tab": false,
+                "style": "secondary",
+                "enable_custom_colors": false
+              },
+              "blocks": {}
+            },
+            "contact": {
+              "type": "_tr-block-content-button",
+              "settings": {
+                "label": "Ask a question",
+                "link": "#theme-modal-contact",
+                "open_in_new_tab": false,
+                "style": "secondary",
+                "enable_custom_colors": false
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "newsletter",
+            "size_guide",
+            "shop_look",
+            "contact"
+          ]
+        }
+      },
+      "block_order": [
+        "tiles",
+        "buttons"
+      ],
+      "name": "Examples",
+      "settings": {
+        "layout": "stack",
+        "columns_direction": "row",
+        "columns_direction_mobile": "column",
+        "media_type": "image",
+        "image_alt_text": "",
+        "video_autoplay": true,
+        "video_loop": true,
+        "show_video_controls": true,
+        "section_height": 825,
+        "section_height_mobile": 600,
+        "hero_border_radius": 0,
+        "hero_border_radius_mobile": 0,
+        "content_max_width": 760,
+        "content_max_width_mobile": 760,
+        "content_align_h": "center",
+        "content_align_v": "center",
+        "text_align": "center",
+        "content_entrance": "none",
+        "content_entrance_duration": 0.5,
+        "content_entrance_stagger": true,
+        "enable_overlay": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 40,
+        "overlay_style": "solid",
+        "enable_container": true,
+        "background_color": "",
+        "contain_background": false,
+        "container_border_radius": 0,
+        "container_border_radius_mobile": 0,
+        "gap": 32,
+        "gap_mobile": 20,
+        "align_items": "stretch",
+        "align_items_mobile": "stretch",
+        "justify_content": "flex-start",
+        "justify_content_mobile": "flex-start",
+        "min_height": 0,
+        "min_height_unit": "px",
+        "min_height_mobile": 0,
+        "min_height_unit_mobile": "px",
+        "padding_top": 24,
+        "padding_bottom": 0,
+        "padding_left": 28,
+        "padding_top_mobile": 16,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 16,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_horizontal_mobile": 0
+      }
+    },
+    "steps_caption": {
+      "type": "tr-section-builder",
+      "blocks": {
+        "heading_18": {
+          "type": "_tr-block-content-heading",
+          "settings": {
+            "text": "02",
+            "tag": "p",
+            "text_style": "label",
+            "show_desktop": true,
+            "show_mobile": true,
+            "color": "",
+            "highlight_color": "",
+            "background_color": "",
+            "padding_vertical": 0,
+            "padding_horizontal": 0,
+            "padding_vertical_mobile": 0,
+            "padding_horizontal_mobile": 0,
+            "show_border": false,
+            "border_color": "",
+            "border_width": 1,
+            "border_width_mobile": 1,
+            "border_radius": 0,
+            "border_radius_mobile": 0,
+            "font_size": 12,
+            "line_height": 1.4,
+            "alignment": "left",
+            "width": "100%",
+            "font_size_mobile": 12,
+            "line_height_mobile": 1.4,
+            "alignment_mobile": "left",
+            "width_mobile": "100%"
+          },
+          "blocks": {}
+        },
+        "heading_19": {
+          "type": "_tr-block-content-heading",
+          "settings": {
+            "text": "Add one in three steps",
+            "tag": "h2",
+            "text_style": "heading",
+            "show_desktop": true,
+            "show_mobile": true,
+            "color": "",
+            "highlight_color": "",
+            "background_color": "",
+            "padding_vertical": 0,
+            "padding_horizontal": 0,
+            "padding_vertical_mobile": 0,
+            "padding_horizontal_mobile": 0,
+            "show_border": false,
+            "border_color": "",
+            "border_width": 1,
+            "border_width_mobile": 1,
+            "border_radius": 0,
+            "border_radius_mobile": 0,
+            "font_size": 40,
+            "line_height": 1,
+            "alignment": "left",
+            "width": "100%",
+            "font_size_mobile": 28,
+            "line_height_mobile": 1,
+            "alignment_mobile": "left",
+            "width_mobile": "100%"
+          },
+          "blocks": {}
+        },
+        "text_20": {
+          "type": "_tr-block-content-text",
+          "settings": {
+            "text": "<p>No code: a modal is a block, and a link opens it.</p>",
+            "color": "",
+            "font_size": 16,
+            "line_height": 1.5,
+            "alignment": "left",
+            "max_width": 720,
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0,
+            "font_size_mobile": 15,
+            "line_height_mobile": 1.5,
+            "alignment_mobile": "left",
+            "max_width_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_18",
+        "heading_19",
+        "text_20"
+      ],
+      "name": "Caption: Add one",
+      "settings": {
+        "layout": "stack",
+        "columns_direction": "row",
+        "columns_direction_mobile": "column",
+        "media_type": "image",
+        "image_alt_text": "",
+        "video_autoplay": true,
+        "video_loop": true,
+        "show_video_controls": true,
+        "section_height": 825,
+        "section_height_mobile": 600,
+        "hero_border_radius": 0,
+        "hero_border_radius_mobile": 0,
+        "content_max_width": 760,
+        "content_max_width_mobile": 760,
+        "content_align_h": "center",
+        "content_align_v": "center",
+        "text_align": "center",
+        "content_entrance": "none",
+        "content_entrance_duration": 0.5,
+        "content_entrance_stagger": true,
+        "enable_overlay": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 40,
+        "overlay_style": "solid",
+        "enable_container": true,
+        "background_color": "",
+        "contain_background": false,
+        "container_border_radius": 0,
+        "container_border_radius_mobile": 0,
+        "gap": 12,
+        "gap_mobile": 8,
+        "align_items": "stretch",
+        "align_items_mobile": "stretch",
+        "justify_content": "flex-start",
+        "justify_content_mobile": "flex-start",
+        "min_height": 0,
+        "min_height_unit": "px",
+        "min_height_mobile": 0,
+        "min_height_unit_mobile": "px",
+        "padding_top": 88,
+        "padding_bottom": 24,
+        "padding_left": 28,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 16,
+        "padding_left_mobile": 16,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_horizontal_mobile": 0
+      }
+    },
+    "steps": {
+      "type": "tr-section-builder",
+      "blocks": {
+        "steps": {
+          "type": "_tr-block-layout-simple-grid-group",
+          "settings": {
+            "columns": 3,
+            "align_items": "stretch",
+            "justify_items": "stretch",
+            "gap": 32,
+            "width": "100%",
+            "max_width": 0,
+            "enable_mobile_layout": true,
+            "columns_mobile": 1,
+            "align_items_mobile": "stretch",
+            "justify_items_mobile": "stretch",
+            "gap_mobile": 28,
+            "width_mobile": "100%"
+          },
+          "blocks": {
+            "step_1": {
+              "type": "_tr-block-layout-simple-group",
+              "settings": {
+                "direction": "column",
+                "align_items": "flex-start",
+                "justify_content": "flex-start",
+                "gap": 12,
+                "width": "100%",
+                "max_width": 0,
+                "enable_mobile_layout": true,
+                "direction_mobile": "column",
+                "align_items_mobile": "flex-start",
+                "justify_content_mobile": "flex-start",
+                "gap_mobile": 12,
+                "width_mobile": "100%"
+              },
+              "blocks": {
+                "step_1_label": {
+                  "type": "_tr-block-content-heading",
+                  "settings": {
+                    "text": "Step 1",
+                    "tag": "p",
+                    "text_style": "label",
+                    "color": "",
+                    "font_size": 12,
+                    "line_height": 1.4,
+                    "alignment": "left",
+                    "width": "100%",
+                    "font_size_mobile": 12,
+                    "line_height_mobile": 1.4,
+                    "alignment_mobile": "left",
+                    "width_mobile": "100%"
+                  },
+                  "blocks": {}
+                },
+                "step_1_title": {
+                  "type": "_tr-block-content-heading",
+                  "settings": {
+                    "text": "Add a Modal block",
+                    "tag": "h3",
+                    "text_style": "heading",
+                    "color": "",
+                    "font_size": 28,
+                    "line_height": 1.1,
+                    "alignment": "left",
+                    "width": "100%",
+                    "font_size_mobile": 24,
+                    "line_height_mobile": 1.1,
+                    "alignment_mobile": "left",
+                    "width_mobile": "100%"
+                  },
+                  "blocks": {}
+                },
+                "step_1_text": {
+                  "type": "_tr-block-content-text",
+                  "settings": {
+                    "text": "<p>In the Theme Editor, open the footer’s <strong>Modals</strong> section and add a Modal. Give it an ID such as <strong>size-guide</strong>, a width and a title for screen readers.</p>",
+                    "color": "",
+                    "font_size": 16,
+                    "line_height": 1.5,
+                    "alignment": "left",
+                    "max_width": 0,
+                    "font_size_mobile": 15,
+                    "line_height_mobile": 1.5,
+                    "alignment_mobile": "left",
+                    "max_width_mobile": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "step_1_label",
+                "step_1_title",
+                "step_1_text"
+              ]
+            },
+            "step_2": {
+              "type": "_tr-block-layout-simple-group",
+              "settings": {
+                "direction": "column",
+                "align_items": "flex-start",
+                "justify_content": "flex-start",
+                "gap": 12,
+                "width": "100%",
+                "max_width": 0,
+                "enable_mobile_layout": true,
+                "direction_mobile": "column",
+                "align_items_mobile": "flex-start",
+                "justify_content_mobile": "flex-start",
+                "gap_mobile": 12,
+                "width_mobile": "100%"
+              },
+              "blocks": {
+                "step_2_label": {
+                  "type": "_tr-block-content-heading",
+                  "settings": {
+                    "text": "Step 2",
+                    "tag": "p",
+                    "text_style": "label",
+                    "color": "",
+                    "font_size": 12,
+                    "line_height": 1.4,
+                    "alignment": "left",
+                    "width": "100%",
+                    "font_size_mobile": 12,
+                    "line_height_mobile": 1.4,
+                    "alignment_mobile": "left",
+                    "width_mobile": "100%"
+                  },
+                  "blocks": {}
+                },
+                "step_2_title": {
+                  "type": "_tr-block-content-heading",
+                  "settings": {
+                    "text": "Fill it with blocks",
+                    "tag": "h3",
+                    "text_style": "heading",
+                    "color": "",
+                    "font_size": 28,
+                    "line_height": 1.1,
+                    "alignment": "left",
+                    "width": "100%",
+                    "font_size_mobile": 24,
+                    "line_height_mobile": 1.1,
+                    "alignment_mobile": "left",
+                    "width_mobile": "100%"
+                  },
+                  "blocks": {}
+                },
+                "step_2_text": {
+                  "type": "_tr-block-content-text",
+                  "settings": {
+                    "text": "<p>Headings, text, images, buttons, product cards and sliders, contact and email sign-up forms, dropdowns, hotspots and app blocks.</p>",
+                    "color": "",
+                    "font_size": 16,
+                    "line_height": 1.5,
+                    "alignment": "left",
+                    "max_width": 0,
+                    "font_size_mobile": 15,
+                    "line_height_mobile": 1.5,
+                    "alignment_mobile": "left",
+                    "max_width_mobile": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "step_2_label",
+                "step_2_title",
+                "step_2_text"
+              ]
+            },
+            "step_3": {
+              "type": "_tr-block-layout-simple-group",
+              "settings": {
+                "direction": "column",
+                "align_items": "flex-start",
+                "justify_content": "flex-start",
+                "gap": 12,
+                "width": "100%",
+                "max_width": 0,
+                "enable_mobile_layout": true,
+                "direction_mobile": "column",
+                "align_items_mobile": "flex-start",
+                "justify_content_mobile": "flex-start",
+                "gap_mobile": 12,
+                "width_mobile": "100%"
+              },
+              "blocks": {
+                "step_3_label": {
+                  "type": "_tr-block-content-heading",
+                  "settings": {
+                    "text": "Step 3",
+                    "tag": "p",
+                    "text_style": "label",
+                    "color": "",
+                    "font_size": 12,
+                    "line_height": 1.4,
+                    "alignment": "left",
+                    "width": "100%",
+                    "font_size_mobile": 12,
+                    "line_height_mobile": 1.4,
+                    "alignment_mobile": "left",
+                    "width_mobile": "100%"
+                  },
+                  "blocks": {}
+                },
+                "step_3_title": {
+                  "type": "_tr-block-content-heading",
+                  "settings": {
+                    "text": "Link to it",
+                    "tag": "h3",
+                    "text_style": "heading",
+                    "color": "",
+                    "font_size": 28,
+                    "line_height": 1.1,
+                    "alignment": "left",
+                    "width": "100%",
+                    "font_size_mobile": 24,
+                    "line_height_mobile": 1.1,
+                    "alignment_mobile": "left",
+                    "width_mobile": "100%"
+                  },
+                  "blocks": {}
+                },
+                "step_3_text": {
+                  "type": "_tr-block-content-text",
+                  "settings": {
+                    "text": "<p>Point any link at <strong>#theme-modal-size-guide</strong>: a button, a tile, an image or a link in rich text. The modal lives in the footer, so the link works on every page.</p>",
+                    "color": "",
+                    "font_size": 16,
+                    "line_height": 1.5,
+                    "alignment": "left",
+                    "max_width": 0,
+                    "font_size_mobile": 15,
+                    "line_height_mobile": 1.5,
+                    "alignment_mobile": "left",
+                    "max_width_mobile": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "step_3_label",
+                "step_3_title",
+                "step_3_text"
+              ]
+            }
+          },
+          "block_order": [
+            "step_1",
+            "step_2",
+            "step_3"
+          ]
+        }
+      },
+      "block_order": [
+        "steps"
+      ],
+      "name": "Steps",
+      "settings": {
+        "layout": "stack",
+        "columns_direction": "row",
+        "columns_direction_mobile": "column",
+        "media_type": "image",
+        "image_alt_text": "",
+        "video_autoplay": true,
+        "video_loop": true,
+        "show_video_controls": true,
+        "section_height": 825,
+        "section_height_mobile": 600,
+        "hero_border_radius": 0,
+        "hero_border_radius_mobile": 0,
+        "content_max_width": 760,
+        "content_max_width_mobile": 760,
+        "content_align_h": "center",
+        "content_align_v": "center",
+        "text_align": "center",
+        "content_entrance": "none",
+        "content_entrance_duration": 0.5,
+        "content_entrance_stagger": true,
+        "enable_overlay": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 40,
+        "overlay_style": "solid",
+        "enable_container": true,
+        "background_color": "",
+        "contain_background": false,
+        "container_border_radius": 0,
+        "container_border_radius_mobile": 0,
+        "gap": 32,
+        "gap_mobile": 20,
+        "align_items": "stretch",
+        "align_items_mobile": "stretch",
+        "justify_content": "flex-start",
+        "justify_content_mobile": "flex-start",
+        "min_height": 0,
+        "min_height_unit": "px",
+        "min_height_mobile": 0,
+        "min_height_unit_mobile": "px",
+        "padding_top": 24,
+        "padding_bottom": 0,
+        "padding_left": 28,
+        "padding_top_mobile": 16,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 16,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_horizontal_mobile": 0
+      }
+    },
+    "built_caption": {
+      "type": "tr-section-builder",
+      "blocks": {
+        "heading_18": {
+          "type": "_tr-block-content-heading",
+          "settings": {
+            "text": "03",
+            "tag": "p",
+            "text_style": "label",
+            "show_desktop": true,
+            "show_mobile": true,
+            "color": "",
+            "highlight_color": "",
+            "background_color": "",
+            "padding_vertical": 0,
+            "padding_horizontal": 0,
+            "padding_vertical_mobile": 0,
+            "padding_horizontal_mobile": 0,
+            "show_border": false,
+            "border_color": "",
+            "border_width": 1,
+            "border_width_mobile": 1,
+            "border_radius": 0,
+            "border_radius_mobile": 0,
+            "font_size": 12,
+            "line_height": 1.4,
+            "alignment": "left",
+            "width": "100%",
+            "font_size_mobile": 12,
+            "line_height_mobile": 1.4,
+            "alignment_mobile": "left",
+            "width_mobile": "100%"
+          },
+          "blocks": {}
+        },
+        "heading_19": {
+          "type": "_tr-block-content-heading",
+          "settings": {
+            "text": "Built in",
+            "tag": "h2",
+            "text_style": "heading",
+            "show_desktop": true,
+            "show_mobile": true,
+            "color": "",
+            "highlight_color": "",
+            "background_color": "",
+            "padding_vertical": 0,
+            "padding_horizontal": 0,
+            "padding_vertical_mobile": 0,
+            "padding_horizontal_mobile": 0,
+            "show_border": false,
+            "border_color": "",
+            "border_width": 1,
+            "border_width_mobile": 1,
+            "border_radius": 0,
+            "border_radius_mobile": 0,
+            "font_size": 40,
+            "line_height": 1,
+            "alignment": "left",
+            "width": "100%",
+            "font_size_mobile": 28,
+            "line_height_mobile": 1,
+            "alignment_mobile": "left",
+            "width_mobile": "100%"
+          },
+          "blocks": {}
+        },
+        "text_20": {
+          "type": "_tr-block-content-text",
+          "settings": {
+            "text": "<p>Every modal gets the same behaviour from the theme, so a new one is accessible from the start.</p>",
+            "color": "",
+            "font_size": 16,
+            "line_height": 1.5,
+            "alignment": "left",
+            "max_width": 720,
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0,
+            "font_size_mobile": 15,
+            "line_height_mobile": 1.5,
+            "alignment_mobile": "left",
+            "max_width_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_18",
+        "heading_19",
+        "text_20"
+      ],
+      "name": "Caption: Built in",
+      "settings": {
+        "layout": "stack",
+        "columns_direction": "row",
+        "columns_direction_mobile": "column",
+        "media_type": "image",
+        "image_alt_text": "",
+        "video_autoplay": true,
+        "video_loop": true,
+        "show_video_controls": true,
+        "section_height": 825,
+        "section_height_mobile": 600,
+        "hero_border_radius": 0,
+        "hero_border_radius_mobile": 0,
+        "content_max_width": 760,
+        "content_max_width_mobile": 760,
+        "content_align_h": "center",
+        "content_align_v": "center",
+        "text_align": "center",
+        "content_entrance": "none",
+        "content_entrance_duration": 0.5,
+        "content_entrance_stagger": true,
+        "enable_overlay": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 40,
+        "overlay_style": "solid",
+        "enable_container": true,
+        "background_color": "",
+        "contain_background": false,
+        "container_border_radius": 0,
+        "container_border_radius_mobile": 0,
+        "gap": 12,
+        "gap_mobile": 8,
+        "align_items": "stretch",
+        "align_items_mobile": "stretch",
+        "justify_content": "flex-start",
+        "justify_content_mobile": "flex-start",
+        "min_height": 0,
+        "min_height_unit": "px",
+        "min_height_mobile": 0,
+        "min_height_unit_mobile": "px",
+        "padding_top": 88,
+        "padding_bottom": 24,
+        "padding_left": 28,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 16,
+        "padding_left_mobile": 16,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_horizontal_mobile": 0
+      }
+    },
+    "built": {
+      "type": "tr-section-builder",
+      "blocks": {
+        "facts": {
+          "type": "_tr-block-layout-simple-grid-group",
+          "settings": {
+            "columns": 3,
+            "align_items": "stretch",
+            "justify_items": "stretch",
+            "gap": 32,
+            "width": "100%",
+            "max_width": 0,
+            "enable_mobile_layout": true,
+            "columns_mobile": 1,
+            "align_items_mobile": "stretch",
+            "justify_items_mobile": "stretch",
+            "gap_mobile": 28,
+            "width_mobile": "100%"
+          },
+          "blocks": {
+            "fact_1": {
+              "type": "_tr-block-layout-simple-group",
+              "settings": {
+                "direction": "column",
+                "align_items": "flex-start",
+                "justify_content": "flex-start",
+                "gap": 8,
+                "width": "100%",
+                "max_width": 0,
+                "enable_mobile_layout": true,
+                "direction_mobile": "column",
+                "align_items_mobile": "flex-start",
+                "justify_content_mobile": "flex-start",
+                "gap_mobile": 8,
+                "width_mobile": "100%"
+              },
+              "blocks": {
+                "fact_1_title": {
+                  "type": "_tr-block-content-heading",
+                  "settings": {
+                    "text": "Keyboard and focus",
+                    "tag": "h3",
+                    "text_style": "heading",
+                    "color": "",
+                    "font_size": 22,
+                    "line_height": 1.1,
+                    "alignment": "left",
+                    "width": "100%",
+                    "font_size_mobile": 20,
+                    "line_height_mobile": 1.1,
+                    "alignment_mobile": "left",
+                    "width_mobile": "100%"
+                  },
+                  "blocks": {}
+                },
+                "fact_1_text": {
+                  "type": "_tr-block-content-text",
+                  "settings": {
+                    "text": "<p>Focus moves to the close button and stays inside the modal. When it closes, focus returns to the link that opened it.</p>",
+                    "color": "",
+                    "font_size": 15,
+                    "line_height": 1.5,
+                    "alignment": "left",
+                    "max_width": 0,
+                    "font_size_mobile": 15,
+                    "line_height_mobile": 1.5,
+                    "alignment_mobile": "left",
+                    "max_width_mobile": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "fact_1_title",
+                "fact_1_text"
+              ]
+            },
+            "fact_2": {
+              "type": "_tr-block-layout-simple-group",
+              "settings": {
+                "direction": "column",
+                "align_items": "flex-start",
+                "justify_content": "flex-start",
+                "gap": 8,
+                "width": "100%",
+                "max_width": 0,
+                "enable_mobile_layout": true,
+                "direction_mobile": "column",
+                "align_items_mobile": "flex-start",
+                "justify_content_mobile": "flex-start",
+                "gap_mobile": 8,
+                "width_mobile": "100%"
+              },
+              "blocks": {
+                "fact_2_title": {
+                  "type": "_tr-block-content-heading",
+                  "settings": {
+                    "text": "Every way out",
+                    "tag": "h3",
+                    "text_style": "heading",
+                    "color": "",
+                    "font_size": 22,
+                    "line_height": 1.1,
+                    "alignment": "left",
+                    "width": "100%",
+                    "font_size_mobile": 20,
+                    "line_height_mobile": 1.1,
+                    "alignment_mobile": "left",
+                    "width_mobile": "100%"
+                  },
+                  "blocks": {}
+                },
+                "fact_2_text": {
+                  "type": "_tr-block-content-text",
+                  "settings": {
+                    "text": "<p>The close button, a click on the backdrop, Esc and the browser’s Back button all close it.</p>",
+                    "color": "",
+                    "font_size": 15,
+                    "line_height": 1.5,
+                    "alignment": "left",
+                    "max_width": 0,
+                    "font_size_mobile": 15,
+                    "line_height_mobile": 1.5,
+                    "alignment_mobile": "left",
+                    "max_width_mobile": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "fact_2_title",
+                "fact_2_text"
+              ]
+            },
+            "fact_3": {
+              "type": "_tr-block-layout-simple-group",
+              "settings": {
+                "direction": "column",
+                "align_items": "flex-start",
+                "justify_content": "flex-start",
+                "gap": 8,
+                "width": "100%",
+                "max_width": 0,
+                "enable_mobile_layout": true,
+                "direction_mobile": "column",
+                "align_items_mobile": "flex-start",
+                "justify_content_mobile": "flex-start",
+                "gap_mobile": 8,
+                "width_mobile": "100%"
+              },
+              "blocks": {
+                "fact_3_title": {
+                  "type": "_tr-block-content-heading",
+                  "settings": {
+                    "text": "Deep links",
+                    "tag": "h3",
+                    "text_style": "heading",
+                    "color": "",
+                    "font_size": 22,
+                    "line_height": 1.1,
+                    "alignment": "left",
+                    "width": "100%",
+                    "font_size_mobile": 20,
+                    "line_height_mobile": 1.1,
+                    "alignment_mobile": "left",
+                    "width_mobile": "100%"
+                  },
+                  "blocks": {}
+                },
+                "fact_3_text": {
+                  "type": "_tr-block-content-text",
+                  "settings": {
+                    "text": "<p>The address carries the modal’s hash, so a link to <strong>/pages/library?view=sl-modals#theme-modal-newsletter</strong> opens the page with the modal already open.</p>",
+                    "color": "",
+                    "font_size": 15,
+                    "line_height": 1.5,
+                    "alignment": "left",
+                    "max_width": 0,
+                    "font_size_mobile": 15,
+                    "line_height_mobile": 1.5,
+                    "alignment_mobile": "left",
+                    "max_width_mobile": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "fact_3_title",
+                "fact_3_text"
+              ]
+            },
+            "fact_4": {
+              "type": "_tr-block-layout-simple-group",
+              "settings": {
+                "direction": "column",
+                "align_items": "flex-start",
+                "justify_content": "flex-start",
+                "gap": 8,
+                "width": "100%",
+                "max_width": 0,
+                "enable_mobile_layout": true,
+                "direction_mobile": "column",
+                "align_items_mobile": "flex-start",
+                "justify_content_mobile": "flex-start",
+                "gap_mobile": 8,
+                "width_mobile": "100%"
+              },
+              "blocks": {
+                "fact_4_title": {
+                  "type": "_tr-block-content-heading",
+                  "settings": {
+                    "text": "One at a time",
+                    "tag": "h3",
+                    "text_style": "heading",
+                    "color": "",
+                    "font_size": 22,
+                    "line_height": 1.1,
+                    "alignment": "left",
+                    "width": "100%",
+                    "font_size_mobile": 20,
+                    "line_height_mobile": 1.1,
+                    "alignment_mobile": "left",
+                    "width_mobile": "100%"
+                  },
+                  "blocks": {}
+                },
+                "fact_4_text": {
+                  "type": "_tr-block-content-text",
+                  "settings": {
+                    "text": "<p>A link inside one modal opens the next in its place: try “Ask about fit” in the size guide.</p>",
+                    "color": "",
+                    "font_size": 15,
+                    "line_height": 1.5,
+                    "alignment": "left",
+                    "max_width": 0,
+                    "font_size_mobile": 15,
+                    "line_height_mobile": 1.5,
+                    "alignment_mobile": "left",
+                    "max_width_mobile": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "fact_4_title",
+                "fact_4_text"
+              ]
+            },
+            "fact_5": {
+              "type": "_tr-block-layout-simple-group",
+              "settings": {
+                "direction": "column",
+                "align_items": "flex-start",
+                "justify_content": "flex-start",
+                "gap": 8,
+                "width": "100%",
+                "max_width": 0,
+                "enable_mobile_layout": true,
+                "direction_mobile": "column",
+                "align_items_mobile": "flex-start",
+                "justify_content_mobile": "flex-start",
+                "gap_mobile": 8,
+                "width_mobile": "100%"
+              },
+              "blocks": {
+                "fact_5_title": {
+                  "type": "_tr-block-content-heading",
+                  "settings": {
+                    "text": "The page stays put",
+                    "tag": "h3",
+                    "text_style": "heading",
+                    "color": "",
+                    "font_size": 22,
+                    "line_height": 1.1,
+                    "alignment": "left",
+                    "width": "100%",
+                    "font_size_mobile": 20,
+                    "line_height_mobile": 1.1,
+                    "alignment_mobile": "left",
+                    "width_mobile": "100%"
+                  },
+                  "blocks": {}
+                },
+                "fact_5_text": {
+                  "type": "_tr-block-content-text",
+                  "settings": {
+                    "text": "<p>The page behind doesn’t scroll, and the keyboard and screen readers can’t reach it while a modal is open.</p>",
+                    "color": "",
+                    "font_size": 15,
+                    "line_height": 1.5,
+                    "alignment": "left",
+                    "max_width": 0,
+                    "font_size_mobile": 15,
+                    "line_height_mobile": 1.5,
+                    "alignment_mobile": "left",
+                    "max_width_mobile": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "fact_5_title",
+                "fact_5_text"
+              ]
+            },
+            "fact_6": {
+              "type": "_tr-block-layout-simple-group",
+              "settings": {
+                "direction": "column",
+                "align_items": "flex-start",
+                "justify_content": "flex-start",
+                "gap": 8,
+                "width": "100%",
+                "max_width": 0,
+                "enable_mobile_layout": true,
+                "direction_mobile": "column",
+                "align_items_mobile": "flex-start",
+                "justify_content_mobile": "flex-start",
+                "gap_mobile": 8,
+                "width_mobile": "100%"
+              },
+              "blocks": {
+                "fact_6_title": {
+                  "type": "_tr-block-content-heading",
+                  "settings": {
+                    "text": "Any size",
+                    "tag": "h3",
+                    "text_style": "heading",
+                    "color": "",
+                    "font_size": 22,
+                    "line_height": 1.1,
+                    "alignment": "left",
+                    "width": "100%",
+                    "font_size_mobile": 20,
+                    "line_height_mobile": 1.1,
+                    "alignment_mobile": "left",
+                    "width_mobile": "100%"
+                  },
+                  "blocks": {}
+                },
+                "fact_6_text": {
+                  "type": "_tr-block-content-text",
+                  "settings": {
+                    "text": "<p>Each modal sets its own desktop width and corner radius. On a phone it fills most of the screen.</p>",
+                    "color": "",
+                    "font_size": 15,
+                    "line_height": 1.5,
+                    "alignment": "left",
+                    "max_width": 0,
+                    "font_size_mobile": 15,
+                    "line_height_mobile": 1.5,
+                    "alignment_mobile": "left",
+                    "max_width_mobile": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "fact_6_title",
+                "fact_6_text"
+              ]
+            }
+          },
+          "block_order": [
+            "fact_1",
+            "fact_2",
+            "fact_3",
+            "fact_4",
+            "fact_5",
+            "fact_6"
+          ]
+        }
+      },
+      "block_order": [
+        "facts"
+      ],
+      "name": "Built in",
+      "settings": {
+        "layout": "stack",
+        "columns_direction": "row",
+        "columns_direction_mobile": "column",
+        "media_type": "image",
+        "image_alt_text": "",
+        "video_autoplay": true,
+        "video_loop": true,
+        "show_video_controls": true,
+        "section_height": 825,
+        "section_height_mobile": 600,
+        "hero_border_radius": 0,
+        "hero_border_radius_mobile": 0,
+        "content_max_width": 760,
+        "content_max_width_mobile": 760,
+        "content_align_h": "center",
+        "content_align_v": "center",
+        "text_align": "center",
+        "content_entrance": "none",
+        "content_entrance_duration": 0.5,
+        "content_entrance_stagger": true,
+        "enable_overlay": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 40,
+        "overlay_style": "solid",
+        "enable_container": true,
+        "background_color": "",
+        "contain_background": false,
+        "container_border_radius": 0,
+        "container_border_radius_mobile": 0,
+        "gap": 32,
+        "gap_mobile": 20,
+        "align_items": "stretch",
+        "align_items_mobile": "stretch",
+        "justify_content": "flex-start",
+        "justify_content_mobile": "flex-start",
+        "min_height": 0,
+        "min_height_unit": "px",
+        "min_height_mobile": 0,
+        "min_height_unit_mobile": "px",
+        "padding_top": 24,
+        "padding_bottom": 120,
+        "padding_left": 28,
+        "padding_top_mobile": 16,
+        "padding_bottom_mobile": 64,
+        "padding_left_mobile": 16,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_horizontal_mobile": 0
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "try_caption",
+    "try",
+    "steps_caption",
+    "steps",
+    "built_caption",
+    "built"
+  ]
+}

@@ -1,0 +1,113 @@
+@use '../../scss/abstracts/settings';
+@use '../../scss/abstracts/spacing';
+@use '../../scss/abstracts/theme-colors' as colors;
+@use '../../scss/mixins/mq';
+@use '../../scss/functions/units';
+@use '../../scss/mixins/typography' as typography;
+
+.Root {
+  padding-top: var(--list-collections-pt, 0);
+  padding-bottom: var(--list-collections-pb, 0);
+
+  &__container {
+    max-width: settings.$container;
+    margin-inline: auto;
+    padding-inline: units.rem-calc(spacing.$small);
+  }
+
+  &__title {
+    @include typography.font-heading;
+
+    margin: 0 0 units.rem-calc(spacing.$regular);
+    font-size: units.rem-calc(32);
+    line-height: 1.15;
+    color: colors.$color-text-primary;
+
+    @include mq.media-laptop {
+      font-size: units.rem-calc(48);
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns-mobile, 2), minmax(0, 1fr));
+    gap: spacing.$small;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include mq.media-laptop {
+      grid-template-columns: repeat(var(--columns-desktop, 4), minmax(0, 1fr));
+      gap: spacing.$regular;
+    }
+  }
+
+  &__empty {
+    @include typography.font-body;
+
+    color: colors.$color-text-muted;
+  }
+}
+
+.Card {
+  min-width: 0;
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(spacing.$xxsmall);
+    color: inherit;
+    text-decoration: none;
+
+    &:hover .Card__image,
+    &:focus-visible .Card__image {
+      transform: scale(1.03);
+    }
+  }
+
+  &__media {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: units.rem-calc(8);
+    background: colors.$color-border-default;
+
+    &[data-ratio='portrait'] {
+      aspect-ratio: 4 / 5;
+    }
+
+    &[data-ratio='landscape'] {
+      aspect-ratio: 4 / 3;
+    }
+
+    picture {
+      display: block;
+      height: 100%;
+    }
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &__title {
+    @include typography.font-heading;
+
+    font-size: units.rem-calc(18);
+    color: colors.$color-text-primary;
+  }
+
+  &__count {
+    @include typography.font-body;
+
+    font-size: units.rem-calc(14);
+    color: colors.$color-text-muted;
+  }
+}

@@ -1,0 +1,197 @@
+@use '../../../scss/abstracts/settings';
+@use '../../../scss/functions/units';
+@use '../../../scss/abstracts/theme-colors' as colors;
+
+.Root {
+  display: block;
+  width: 100%;
+  max-width: var(--email-signup-max-width, none);
+
+  &__form {
+    display: block;
+  }
+
+  &__row {
+    display: block;
+  }
+
+  &__field {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: units.rem-calc(6);
+    width: 100%;
+  }
+
+  &__label {
+    font-weight: 600;
+  }
+
+  &__input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+    background: colors.$color-input-background;
+    border: 1px solid colors.$color-input-border;
+    border-radius: settings.$input-radius;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 0.2s ease;
+    }
+
+    &:has(.Root__input:focus-visible) {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+
+    &:has(.Root__input[aria-invalid='true']) {
+      border-color: var(--color-error, #b42318);
+    }
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    min-height: units.rem-calc(44);
+    padding: units.rem-calc(10) units.rem-calc(12);
+    color: var(--color-input-text, inherit);
+    background: transparent;
+    border: 0;
+    border-radius: inherit;
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    &[aria-invalid='true'] {
+      border: 0;
+    }
+
+    &::placeholder {
+      color: colors.$color-input-placeholder;
+      opacity: 0.8;
+    }
+  }
+
+  &__submit {
+    flex: 0 0 auto;
+    padding-inline-end: units.rem-calc(6);
+
+    :global(.btn):disabled,
+    :global(.btn)[aria-disabled='true'] {
+      cursor: wait;
+      opacity: 0.7;
+    }
+  }
+
+  // A global button style inside the field: its colors, font and corners,
+  // at a height that fits the field.
+  &__submit--styled :global(.btn) {
+    min-height: units.rem-calc(36);
+    padding-block: units.rem-calc(8);
+  }
+
+  &__submit--inline {
+    :global(.btn) {
+      width: auto;
+      min-height: units.rem-calc(36);
+      padding: units.rem-calc(8) units.rem-calc(14);
+      color: var(--color-input-text, currentColor);
+      background: transparent;
+      border: 0;
+      border-radius: settings.$input-radius;
+      text-decoration: none;
+    }
+
+    :global(.btn):hover:not(:disabled):not([aria-disabled='true']) {
+      color: colors.$color-primary-hover-text;
+      background: colors.$color-primary-hover-bg;
+    }
+  }
+
+  &__message {
+    margin: 0;
+    font-size: units.rem-calc(13);
+
+    &:empty {
+      display: none;
+    }
+
+    &:not(:empty) {
+      margin-top: units.rem-calc(4);
+    }
+  }
+
+  &__message--error {
+    color: var(--color-error, #b42318);
+  }
+
+  &__message--success {
+    color: var(--color-success, #067647);
+  }
+
+  &__messages {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(4);
+
+    [data-form-pending] {
+      margin: 0;
+      font-size: units.rem-calc(13);
+    }
+
+    [data-form-pending]:empty {
+      display: none;
+    }
+
+    [data-form-pending]:not(:empty) {
+      margin-top: units.rem-calc(4);
+    }
+  }
+
+  &__consent {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(6);
+    margin-top: units.rem-calc(12);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 0.2s ease;
+    }
+
+    &-control {
+      display: flex;
+      align-items: center;
+      gap: units.rem-calc(8);
+    }
+
+    &-control input {
+      flex: 0 0 auto;
+      width: units.rem-calc(20);
+      height: units.rem-calc(20);
+      margin: units.rem-calc(2) 0 0;
+    }
+
+    &-control input[aria-invalid='true'] {
+      border-color: var(--color-error, #b42318);
+      outline: 2px solid var(--color-error, #b42318);
+      outline-offset: 1px;
+    }
+  }
+
+  &[data-submitting] &__input-wrapper,
+  &[data-submitting] &__consent {
+    opacity: 0.5;
+  }
+
+  &__description {
+    margin-top: units.rem-calc(12);
+    font-size: units.rem-calc(14);
+
+    p {
+      margin: 0;
+    }
+  }
+}

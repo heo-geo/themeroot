@@ -1,0 +1,125 @@
+{% doc %}
+  "Send as a gift" fields for gift card products, posted as Shopify's
+  recipient line item properties. Shown by CSS while the checkbox is on, so
+  it works without JavaScript; `<tr-product-form>` disables the fields while
+  it's off, validates them and fills in the timezone offset.
+
+  @param {object} form - The product `form` object, for posted values and errors
+  @param {string} form_id - The product form's id, used to make input ids unique
+
+  @example
+  {% render 'tr-snippet-product-gift-card-recipient', form: form, form_id: 'ProductForm-1' %}
+{% enddoc %}
+
+{%- liquid
+  assign base_id = form_id | append: '-recipient'
+  assign today = 'now' | date: '%Y-%m-%d'
+  assign last_day = 'now' | date: '%s' | plus: 7776000 | date: '%Y-%m-%d'
+  assign message_length = form.message | size
+  assign characters_left = 200 | minus: message_length
+-%}
+
+<div class="product-form__recipient" data-recipient>
+  <label class="product-form__recipient-toggle">
+    <input
+      type="checkbox"
+      name="properties[__shopify_send_gift_card_to_recipient]"
+      value="true"
+      aria-controls="{{ base_id }}-fields"
+      data-recipient-toggle
+      {% if form.email != blank %}checked{% endif %}
+    >
+    <span>{{ 'products.gift_card_recipient.checkbox' | t }}</span>
+  </label>
+
+  <div id="{{ base_id }}-fields" class="product-form__recipient-fields">
+    {%- for field in (1..4) -%}
+      {%- liquid
+        case field
+          when 1
+            assign key = 'email'
+          when 2
+            assign key = 'name'
+          when 3
+            assign key = 'message'
+          when 4
+            assign key = 'send_on'
+        endcase
+        assign input_id = base_id | append: '-' | append: key
+        assign error_id = input_id | append: '-error'
+        assign has_error = false
+        if form.errors contains key
+          assign has_error = true
+        endif
+        assign described_by = ''
+        if has_error
+          assign described_by = error_id
+        endif
+      -%}
+      <div class="product-form__recipient-field">
+        {%- case key -%}
+          {%- when 'email' -%}
+            <label for="{{ input_id }}" class="product-form__recipient-label">{{ 'products.gift_card_recipient.email_label' | t }}</label>
+            <input
+              type="email"
+              id="{{ input_id }}"
+              class="product-form__recipient-control"
+              name="properties[Recipient email]"
+              value="{{ form.email }}"
+              autocomplete="off"
+              data-recipient-field="email"
+              {% if has_error %}aria-invalid="true" aria-describedby="{{ described_by }}"{% endif %}
+            >
+          {%- when 'name' -%}
+            <label for="{{ input_id }}" class="product-form__recipient-label">{{ 'products.gift_card_recipient.name_label' | t }}</label>
+            <input
+              type="text"
+              id="{{ input_id }}"
+              class="product-form__recipient-control"
+              name="properties[Recipient name]"
+              value="{{ form.name }}"
+              maxlength="255"
+              autocomplete="off"
+              data-recipient-field="name"
+              {% if has_error %}aria-invalid="true" aria-describedby="{{ described_by }}"{% endif %}
+            >
+          {%- when 'message' -%}
+            <label for="{{ input_id }}" class="product-form__recipient-label">{{ 'products.gift_card_recipient.message_label' | t }}</label>
+            <textarea
+              id="{{ input_id }}"
+              class="product-form__recipient-control product-form__recipient-control--textarea"
+              name="properties[Message]"
+              rows="4"
+              maxlength="200"
+              data-recipient-field="message"
+              aria-describedby="{{ described_by }} {{ input_id }}-count"
+              {% if has_error %}aria-invalid="true"{% endif %}
+            >{{ form.message }}</textarea>
+            <p id="{{ input_id }}-count" class="product-form__recipient-hint" data-recipient-count>
+              {{- 'products.gift_card_recipient.characters_left' | t: count: characters_left -}}
+            </p>
+          {%- when 'send_on' -%}
+            <label for="{{ input_id }}" class="product-form__recipient-label">{{ 'products.gift_card_recipient.send_on_label' | t }}</label>
+            <input
+              type="date"
+              id="{{ input_id }}"
+              class="product-form__recipient-control"
+              name="properties[Send on]"
+              min="{{ today }}"
+              max="{{ last_day }}"
+              data-recipient-field="send_on"
+              aria-describedby="{{ described_by }} {{ input_id }}-hint"
+              {% if has_error %}aria-invalid="true"{% endif %}
+            >
+            <p id="{{ input_id }}-hint" class="product-form__recipient-hint">{{ 'products.gift_card_recipient.send_on_hint' | t }}</p>
+        {%- endcase -%}
+        <p id="{{ error_id }}" class="product-form__recipient-error" data-recipient-error="{{ key }}" {% unless has_error %}hidden{% endunless %}>
+          {%- if has_error -%}
+            {{- form.errors.translated_fields[key] | capitalize }} {{ form.errors.messages[key] -}}
+          {%- endif -%}
+        </p>
+      </div>
+    {%- endfor -%}
+    <input type="hidden" name="properties[__shopify_offset]" value="" disabled data-recipient-offset>
+  </div>
+</div>

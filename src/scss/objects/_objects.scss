@@ -1,0 +1,135 @@
+@use '../abstracts/settings';
+@use '../abstracts/theme-colors' as colors;
+
+.o-rte {
+  overflow-wrap: break-word;
+
+  // Size charts and specs: rules, tabular numbers, sideways scroll when wide.
+  table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-block: 0 1.5em;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9375em;
+  }
+
+  th,
+  td {
+    padding: 0.625em;
+    border-bottom: 1px solid colors.$color-border-default;
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  th {
+    border-bottom-color: currentColor;
+    font-weight: 600;
+  }
+
+  p {
+    margin-block: 0 1em;
+    line-height: 1.2;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: settings.$font-heading;
+    font-weight: 700;
+    line-height: settings.$font-heading-line-height;
+    letter-spacing: settings.$font-heading-letter-spacing;
+    text-transform: settings.$font-heading-transform;
+    margin-block: 0 0.5em;
+  }
+
+  a {
+    color: colors.$color-link;
+    text-decoration: underline;
+
+    &:hover {
+      color: colors.$color-link-hover;
+    }
+  }
+
+  ul,
+  ol {
+    padding-inline-start: 1.5em;
+    margin-block: 0 1em;
+  }
+
+  li {
+    margin-block-end: 0.25em;
+    line-height: 1.6;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+  em {
+    font-style: italic;
+  }
+
+  blockquote {
+    border-inline-start: 3px solid colors.$color-primary;
+    padding-inline-start: 1em;
+    margin-inline: 0;
+    font-style: italic;
+    opacity: 0.8;
+  }
+
+  code {
+    font-family: monospace;
+    background: rgb(0 0 0 / 5%);
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    font-size: 0.875em;
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+// Scroll lock for open overlays (freezeBody). Body padding replaces the
+// scrollbar's width so nothing shifts sideways; a scrollbar gutter would leave
+// a strip that fixed drawers and backdrops can't cover.
+html.o-scroll-lock {
+  overflow: hidden;
+
+  // Once <html> isn't `visible`, body's overflow-x: hidden stops propagating
+  // to the viewport and would make <body> the sticky header's scroller.
+  body {
+    overflow: visible;
+    padding-right: var(--scroll-lock-gap, 0px);
+  }
+}
+
+.swiper {
+  width: 100%;
+  overflow: hidden;
+}
+
+// From Swiper's own CSS: without it iOS Safari can claim a sideways drag as a
+// page pan, cancel the pointer and leave the slider stuck mid-swipe.
+.swiper-horizontal {
+  touch-action: pan-y;
+}
+
+.swiper-wrapper {
+  display: flex;
+  box-sizing: content-box;
+}
+
+.swiper-slide {
+  flex-shrink: 0;
+}

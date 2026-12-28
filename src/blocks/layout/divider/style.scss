@@ -1,0 +1,222 @@
+@use '../../../scss/mixins/mq';
+@use '../../../scss/functions/units' as u;
+
+.Root {
+  position: relative;
+  box-sizing: border-box;
+  display: block;
+  opacity: var(--divider-opacity, 0.2);
+  background-color: var(--divider-color, currentColor);
+  width: 100%;
+  height: 2px;
+  margin-block: var(--divider-margin-mob, 16px);
+
+  @include mq.media-laptop {
+    margin-block: var(--divider-margin, var(--divider-margin-mob, 32px));
+  }
+
+  &[data-orientation-mobile='horizontal'] {
+    max-width: var(--divider-max-w-mob, initial);
+  }
+
+  &[data-orientation='horizontal'] {
+    @include mq.media-laptop {
+      max-width: var(--divider-max-w, var(--divider-max-w-mob, initial));
+      width: 100%;
+      height: 2px;
+      flex-shrink: 0;
+      align-self: auto;
+      margin-block: var(--divider-margin, var(--divider-margin-mob, 32px));
+      margin-inline: 0;
+    }
+  }
+
+  &[data-orientation-mobile='vertical'] {
+    width: var(--divider-width-mob, #{u.rem-calc(4)});
+    height: auto;
+    align-self: stretch;
+    margin-block: 0;
+    margin-inline: var(--divider-margin-mob, 16px);
+  }
+
+  &[data-orientation='vertical'] {
+    @include mq.media-laptop {
+      width: var(--divider-width, var(--divider-width-mob, #{u.rem-calc(4)}));
+      height: auto;
+      align-self: stretch;
+      margin-block: 0;
+      margin-inline: var(--divider-margin, var(--divider-margin-mob, 32px));
+    }
+  }
+
+  &[data-line-style='dashed'] {
+    background-color: transparent;
+    background-repeat: repeat-x;
+    background-position: left center;
+    background-image: linear-gradient(
+      to right,
+      var(--divider-color, currentColor) 0,
+      var(--divider-color, currentColor) var(--divider-dash-mob, 8px),
+      transparent var(--divider-dash-mob, 8px),
+      transparent
+        calc(var(--divider-dash-mob, 8px) + var(--divider-dash-gap-mob, 8px))
+    );
+    background-size: calc(
+        var(--divider-dash-mob, 8px) + var(--divider-dash-gap-mob, 8px)
+      )
+      100%;
+
+    @include mq.media-laptop {
+      background-image: linear-gradient(
+        to right,
+        var(--divider-color, currentColor) 0,
+        var(--divider-color, currentColor)
+          var(--divider-dash, var(--divider-dash-mob, 8px)),
+        transparent var(--divider-dash, var(--divider-dash-mob, 8px)),
+        transparent
+          calc(
+            var(--divider-dash, var(--divider-dash-mob, 8px)) +
+              var(--divider-dash-gap, var(--divider-dash-gap-mob, 8px))
+          )
+      );
+      background-size: calc(
+          var(--divider-dash, var(--divider-dash-mob, 8px)) +
+            var(--divider-dash-gap, var(--divider-dash-gap-mob, 8px))
+        )
+        100%;
+    }
+  }
+
+  &[data-line-style='dashed'][data-orientation-mobile='vertical'] {
+    background-repeat: repeat-y;
+    background-position: center top;
+    background-image: linear-gradient(
+      to bottom,
+      var(--divider-color, currentColor) 0,
+      var(--divider-color, currentColor) var(--divider-dash-mob, 8px),
+      transparent var(--divider-dash-mob, 8px),
+      transparent
+        calc(var(--divider-dash-mob, 8px) + var(--divider-dash-gap-mob, 8px))
+    );
+    background-size: 100%
+      calc(var(--divider-dash-mob, 8px) + var(--divider-dash-gap-mob, 8px));
+  }
+
+  &[data-line-style='dashed'][data-orientation='vertical'] {
+    @include mq.media-laptop {
+      background-repeat: repeat-y;
+      background-position: center top;
+      background-image: linear-gradient(
+        to bottom,
+        var(--divider-color, currentColor) 0,
+        var(--divider-color, currentColor)
+          var(--divider-dash, var(--divider-dash-mob, 8px)),
+        transparent var(--divider-dash, var(--divider-dash-mob, 8px)),
+        transparent
+          calc(
+            var(--divider-dash, var(--divider-dash-mob, 8px)) +
+              var(--divider-dash-gap, var(--divider-dash-gap-mob, 8px))
+          )
+      );
+      background-size: 100%
+        calc(
+          var(--divider-dash, var(--divider-dash-mob, 8px)) +
+            var(--divider-dash-gap, var(--divider-dash-gap-mob, 8px))
+        );
+    }
+  }
+
+  &[data-line-style='dashed'][data-orientation='horizontal'] {
+    @include mq.media-laptop {
+      background-repeat: repeat-x;
+      background-position: left center;
+      background-image: linear-gradient(
+        to right,
+        var(--divider-color, currentColor) 0,
+        var(--divider-color, currentColor)
+          var(--divider-dash, var(--divider-dash-mob, 8px)),
+        transparent var(--divider-dash, var(--divider-dash-mob, 8px)),
+        transparent
+          calc(
+            var(--divider-dash, var(--divider-dash-mob, 8px)) +
+              var(--divider-dash-gap, var(--divider-dash-gap-mob, 8px))
+          )
+      );
+      background-size: calc(
+          var(--divider-dash, var(--divider-dash-mob, 8px)) +
+            var(--divider-dash-gap, var(--divider-dash-gap-mob, 8px))
+        )
+        100%;
+    }
+  }
+
+  &[data-line-style='dotted'] {
+    background-color: transparent;
+    height: var(--divider-dot-mob, 4px);
+    background-repeat: repeat-x;
+    background-position: left center;
+    background-image: radial-gradient(
+      circle,
+      var(--divider-color, currentColor) 0,
+      var(--divider-color, currentColor) calc(var(--divider-dot-mob, 4px) / 2),
+      transparent calc(var(--divider-dot-mob, 4px) / 2)
+    );
+    background-size: calc(
+        var(--divider-dot-mob, 4px) + var(--divider-dot-gap-mob, 8px)
+      )
+      100%;
+
+    @include mq.media-laptop {
+      height: var(--divider-dot, var(--divider-dot-mob, 4px));
+      background-image: radial-gradient(
+        circle,
+        var(--divider-color, currentColor) 0,
+        var(--divider-color, currentColor)
+          calc(var(--divider-dot, var(--divider-dot-mob, 4px)) / 2),
+        transparent calc(var(--divider-dot, var(--divider-dot-mob, 4px)) / 2)
+      );
+      background-size: calc(
+          var(--divider-dot, var(--divider-dot-mob, 4px)) +
+            var(--divider-dot-gap, var(--divider-dot-gap-mob, 8px))
+        )
+        100%;
+    }
+  }
+
+  &[data-line-style='dotted'][data-orientation-mobile='vertical'] {
+    height: auto;
+    width: var(--divider-dot-mob, 4px);
+    background-repeat: repeat-y;
+    background-position: center top;
+    background-size: 100%
+      calc(var(--divider-dot-mob, 4px) + var(--divider-dot-gap-mob, 8px));
+  }
+
+  &[data-line-style='dotted'][data-orientation='vertical'] {
+    @include mq.media-laptop {
+      height: auto;
+      width: var(--divider-dot, var(--divider-dot-mob, 4px));
+      background-repeat: repeat-y;
+      background-position: center top;
+      background-size: 100%
+        calc(
+          var(--divider-dot, var(--divider-dot-mob, 4px)) +
+            var(--divider-dot-gap, var(--divider-dot-gap-mob, 8px))
+        );
+    }
+  }
+
+  &[data-line-style='dotted'][data-orientation='horizontal'] {
+    @include mq.media-laptop {
+      width: 100%;
+      height: var(--divider-dot, var(--divider-dot-mob, 4px));
+      background-repeat: repeat-x;
+      background-position: left center;
+      background-size: calc(
+          var(--divider-dot, var(--divider-dot-mob, 4px)) +
+            var(--divider-dot-gap, var(--divider-dot-gap-mob, 8px))
+        )
+        100%;
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{% render 'tr-snippet-article-card-styles' %}
+{% render 'tr-snippet-pagination-styles' %}
+
+{% liquid
+  # On the blog template the global blog is already filtered by the current tag
+  if template.name == 'blog'
+    assign grid_blog = blog
+  else
+    assign grid_blog = section.settings.blog
+  endif
+%}
+
+<div
+  class="<% style.BlogGrid-container %>"
+  style="--columns-desktop: {{ section.settings.columns_desktop }}; padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  {% if grid_blog == blank %}
+    <p class="<% style.BlogGrid-empty %>">
+      {{ 'blogs.grid.no_blog_selected' | t }}
+    </p>
+  {% else %}
+    {% if grid_blog.all_tags.size > 0 %}
+      <nav aria-label="{{ 'blogs.grid.tablist_label' | t }}">
+        <ul class="<% style.BlogGrid-tagList %>" role="list">
+          <li>
+            <a
+              href="{{ grid_blog.url }}"
+              class="tab{% if current_tags == blank %} tab--active{% endif %}"
+              {% if current_tags == blank %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{- 'blogs.grid.tab_all' | t -}}
+            </a>
+          </li>
+          {% for tag in grid_blog.all_tags %}
+            {% assign is_current = false %}
+            {% if current_tags contains tag %}
+              {% assign is_current = true %}
+            {% endif %}
+            <li>
+              <a
+                href="{{ grid_blog.url }}/tagged/{{ tag | handleize }}"
+                class="tab{% if is_current %} tab--active{% endif %}"
+                {% if is_current %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{- tag -}}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+
+    {% paginate grid_blog.articles by section.settings.articles_to_show %}
+      {% if grid_blog.articles.size > 0 %}
+        <ul class="<% style.BlogGrid-grid %>" role="list">
+          {% for article in grid_blog.articles %}
+            {%- liquid
+              assign is_featured = false
+              if section.settings.feature_first and forloop.first and paginate.current_page == 1
+                assign is_featured = true
+              endif
+            -%}
+            <li class="<% style.BlogGrid-item %>{% if is_featured %} <% style.BlogGrid-item--featured %>{% endif %}">
+              {% render 'tr-snippet-article-card',
+                article: article,
+                show_image: section.settings.show_image,
+                show_excerpt: is_featured,
+                show_link: is_featured,
+                featured: is_featured
+              %}
+            </li>
+          {% endfor %}
+        </ul>
+
+        {% render 'tr-snippet-pagination', paginate: paginate %}
+      {% else %}
+        <p class="<% style.BlogGrid-empty %>">
+          {{ 'blogs.article.no_articles' | t }}
+        </p>
+      {% endif %}
+    {% endpaginate %}
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Blog grid",
+  "enabled_on": { "templates": ["blog"] },
+  "tag": "section",
+  "class": "<% style.BlogGrid %>",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "articles_to_show",
+      "label": "Articles to show",
+      "min": 4,
+      "max": 50,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show article image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "feature_first",
+      "label": "Feature the first article",
+      "info": "On the first page, the newest article spans the row with its excerpt.",
+      "default": true
+    },
+    {"$fragment": "section-padding", "var": "blog-grid", "css": false}
+  ],
+  "presets": [
+    {
+      "name": "Blog grid"
+    }
+  ]
+}
+{% endschema %}

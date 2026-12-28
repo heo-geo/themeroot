@@ -1,0 +1,19 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hdc-gap, 16px);
+  padding: var(--hdc-pt, 0px) 16px var(--hdc-pb, 32px);
+  font-size: 16px;
+  text-transform: none;
+
+  // No children yet: don't add empty padding under the links.
+  &:not(:has(> *)) {
+    display: none;
+  }
+
+  @include mq.media-laptop {
+    display: none;
+  }
+}

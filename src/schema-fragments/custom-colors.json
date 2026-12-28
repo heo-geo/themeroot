@@ -1,0 +1,52 @@
+{
+  "description": "Opt-in color overrides (normal + hover). No CSS: each block maps these to its own custom properties, emitting only the non-blank ones.",
+  "params": {
+    "info": null
+  },
+  "settings": [
+    { "type": "header", "content": "Custom colors" },
+    {
+      "type": "checkbox",
+      "id": "enable_custom_colors",
+      "label": "Use custom colors",
+      "default": false,
+      "info": "$info"
+    },
+    {
+      "type": "color",
+      "id": "custom_text_color",
+      "label": "Text color",
+      "visible_if": "{{ $settings.enable_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "custom_background_color",
+      "label": "Background color",
+      "visible_if": "{{ $settings.enable_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "custom_border_color",
+      "label": "Border color",
+      "visible_if": "{{ $settings.enable_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "custom_hover_text_color",
+      "label": "Hover text color",
+      "visible_if": "{{ $settings.enable_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "custom_hover_background_color",
+      "label": "Hover background color",
+      "visible_if": "{{ $settings.enable_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "custom_hover_border_color",
+      "label": "Hover border color",
+      "visible_if": "{{ $settings.enable_custom_colors }}"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--divider-icon-size-mob, 24px);
+  height: var(--divider-icon-size-mob, 24px);
+  line-height: 0;
+  color: var(--divider-icon-color, currentColor);
+  background-color: var(--divider-icon-bg, transparent);
+  pointer-events: none;
+  left: var(--divider-icon-pos-mob, 50%);
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  svg {
+    width: 100%;
+    height: 100%;
+    opacity: var(--divider-icon-opacity, 1);
+  }
+
+  @include mq.media-laptop {
+    width: var(--divider-icon-size, var(--divider-icon-size-mob, 24px));
+    height: var(--divider-icon-size, var(--divider-icon-size-mob, 24px));
+    left: var(--divider-icon-pos, var(--divider-icon-pos-mob, 50%));
+  }
+
+  // :global: the parent Divider's already-scoped class.
+  :global(.tr-block-layout-divider-Root)[data-orientation-mobile='vertical'] & {
+    left: 50%;
+    top: var(--divider-icon-pos-mob, 50%);
+  }
+
+  :global(.tr-block-layout-divider-Root)[data-orientation='vertical'] & {
+    @include mq.media-laptop {
+      left: 50%;
+      top: var(--divider-icon-pos, var(--divider-icon-pos-mob, 50%));
+    }
+  }
+
+  :global(.tr-block-layout-divider-Root)[data-orientation='horizontal'] & {
+    @include mq.media-laptop {
+      left: var(--divider-icon-pos, var(--divider-icon-pos-mob, 50%));
+      top: 50%;
+    }
+  }
+}

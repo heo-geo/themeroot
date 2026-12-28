@@ -1,0 +1,37 @@
+@use '../../scss/abstracts/spacing';
+@use '../../scss/abstracts/theme-colors' as colors;
+@use '../../scss/mixins/mq';
+@use '../../scss/functions/units';
+@use '../../scss/mixins/typography' as typography;
+
+.Root {
+  padding-top: var(--page-main-pt, 0);
+  padding-bottom: var(--page-main-pb, 0);
+
+  &__container {
+    max-width: var(--page-main-max-w, #{units.rem-calc(760)});
+    margin-inline: auto;
+    padding-inline: units.rem-calc(spacing.$small);
+  }
+
+  &__title {
+    @include typography.font-heading;
+
+    margin: 0 0 units.rem-calc(spacing.$regular);
+    font-size: units.rem-calc(32);
+    line-height: 1.15;
+    color: colors.$color-text-primary;
+
+    @include mq.media-laptop {
+      font-size: units.rem-calc(48);
+    }
+  }
+
+  &__content {
+    font-size: units.rem-calc(16);
+
+    @include mq.media-laptop {
+      font-size: units.rem-calc(18);
+    }
+  }
+}

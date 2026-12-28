@@ -1,0 +1,75 @@
+@use '../../../scss/mixins/mq';
+@use '../../../scss/mixins/typography';
+@use '../../../scss/abstracts/settings';
+@use '../../../scss/abstracts/theme-colors' as colors;
+
+.Root {
+  --heading-border-width-mob: 0px;
+  --heading-border-width: 0px;
+  --heading-border-color: #{colors.$color-border-default};
+
+  display: var(--heading-display-mob, block);
+  margin: 0;
+  font-family: settings.$font-heading;
+  letter-spacing: settings.$font-heading-letter-spacing;
+  text-transform: settings.$font-heading-transform;
+  font-size: var(--heading-size-mob, 24px);
+  line-height: var(--heading-line-height-mob, 1.2);
+  text-align: var(--heading-align-mob, left);
+  color: var(--heading-color, inherit);
+  box-sizing: border-box;
+  width: var(--heading-w-mob, 100%);
+  background-color: var(--heading-bg, transparent);
+  padding-block: var(--heading-pv-mob, 0px);
+  padding-inline: var(--heading-ph-mob, 0px);
+  border: var(--heading-border-width-mob, 0px) solid
+    var(--heading-border-color, #{colors.$color-border-default});
+  border-radius: var(--heading-radius-mob, 0px);
+  // Builder columns shrink to min-width: 0; a long word must not overlap them.
+  overflow-wrap: break-word;
+
+  @include mq.media-laptop {
+    display: var(--heading-display, var(--heading-display-mob, block));
+    // Full desktop size at 1440px, scaled down below it toward the mobile size.
+    font-size: clamp(
+      min(var(--heading-size-mob, 24px), var(--heading-size, 24px)),
+      var(--heading-size-fluid, var(--heading-size, 24px)),
+      var(--heading-size, var(--heading-size-mob, 24px))
+    );
+    line-height: var(
+      --heading-line-height,
+      var(--heading-line-height-mob, 1.2)
+    );
+    text-align: var(--heading-align, var(--heading-align-mob, left));
+    width: var(--heading-w, var(--heading-w-mob, 100%));
+    padding-block: var(--heading-pv, var(--heading-pv-mob, 0px));
+    padding-inline: var(--heading-ph, var(--heading-ph-mob, 0px));
+    border-width: var(
+      --heading-border-width,
+      var(--heading-border-width-mob, 0px)
+    );
+    border-radius: var(--heading-radius, var(--heading-radius-mob, 0px));
+  }
+
+  a & {
+    text-decoration: none;
+  }
+
+  // Body text style: the Theme settings body font, without the heading case.
+  &--body {
+    font-family: settings.$font-body;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  // Label text style: Theme settings › Typography › Labels (eyebrows, kickers).
+  &--label {
+    @include typography.font-label;
+
+    font-weight: 500;
+  }
+
+  &__highlight {
+    color: var(--heading-highlight-color, #{colors.$color-primary});
+  }
+}

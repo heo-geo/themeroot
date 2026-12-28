@@ -1,0 +1,128 @@
+# Root-anchored (leading /): theme-check prefixes relative patterns with **/,
+# which can't cross a dot-folder such as .claude/worktrees.
+ignore:
+  - /src/**
+  - /node_modules/**
+  - /devops/**
+  - /examples/**
+  - /site/**
+
+AssetUrlFilters:
+  enabled: true
+  severity: suggestion
+
+MissingAsset:
+  enabled: true
+  severity: suggestion
+
+TemplateLength:
+  enabled: true
+  max_length: 600
+
+LiquidTag:
+  enabled: true
+  min_consecutive_statements: 4
+
+DeprecatedTag:
+  enabled: true
+  severity: error
+
+RemoteAsset:
+  enabled: true
+  severity: error
+
+MissingTemplate:
+  enabled: true
+  severity: error
+
+ValidSchema:
+  enabled: true
+  severity: error
+
+HtmlParsingError:
+  enabled: true
+  severity: error
+
+RequiredLayoutThemeObject:
+  enabled: true
+  severity: error
+
+TranslationKeyExists:
+  enabled: true
+  severity: error
+
+UnclosedHTMLElement:
+  enabled: true
+  severity: error
+
+UndefinedObject:
+  enabled: false
+
+UnusedAssign:
+  enabled: true
+  severity: suggestion
+  ignore: []
+
+ValidHTMLTranslation:
+  enabled: true
+  severity: error
+
+ValidSchemaName:
+  enabled: true
+  severity: error
+
+VariableName:
+  enabled: true
+  severity: warning
+  format: snake_case
+
+ImgWidthAndHeight:
+  enabled: false
+
+UnsupportedDocTag:
+  enabled: false
+
+ValidDocParamNames:
+  enabled: false
+
+UnusedDocParam:
+  enabled: false
+
+CaptureOnContentForBlock:
+  enabled: false
+
+RemoteAssets:
+  enabled: false
+
+MissingRenderSnippetArguments:
+  enabled: true
+  severity: error
+
+UnrecognizedRenderSnippetArguments:
+  enabled: true
+  severity: error
+
+ValidRenderSnippetArgumentTypes:
+  enabled: true
+  severity: error
+
+DuplicateRenderSnippetArguments:
+  enabled: true
+  severity: error
+
+MissingBlockArguments:
+  enabled: true
+  severity: error
+
+UnrecognizedBlockArguments:
+  enabled: true
+  severity: error
+
+ValidBlockArgumentTypes:
+  enabled: true
+  severity: error
+
+LiquidSyntaxError:
+  enabled: true
+  severity: error
+  ignore: []

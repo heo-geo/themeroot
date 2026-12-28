@@ -1,0 +1,4 @@
+interface:
+  display_name: "Document Section"
+  short_description: "Document a Shopify Liquid section schema"
+  default_prompt: "Use $doc-section to generate documentation for this Shopify section."

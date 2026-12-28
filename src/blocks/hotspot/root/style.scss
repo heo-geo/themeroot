@@ -1,0 +1,114 @@
+@use '../../../scss/mixins/mq';
+@use '../../../scss/functions/units';
+
+.Root {
+  position: relative;
+  // Isolated so hotspot layers (incl. the editor locator) stay below site
+  // chrome.
+  z-index: 0;
+  display: block;
+  width: 100%;
+  max-width: var(--stl-max-width-mob, initial);
+  margin-inline: auto;
+
+  @include mq.media-laptop {
+    // No fallback to the mobile var: both are always emitted, so a desktop "no
+    // cap" must not inherit the mobile cap.
+    max-width: var(--stl-max-width, initial);
+  }
+
+  &__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--stl-media-ar-mob, 1);
+    // No overflow clip: the point popovers live inside the media frame.
+    border-radius: var(--stl-radius-mob, 0px);
+    // skeleton-shimmer keyframe lives in the global stylesheet.
+    background: linear-gradient(90deg, #e8e8e8 25%, #f5f5f5 50%, #e8e8e8 75%);
+    background-size: 800px 100%;
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+
+    @include mq.media-laptop {
+      aspect-ratio: var(--stl-media-ar, var(--stl-media-ar-mob, 1));
+      max-height: var(--stl-max-height, none);
+      border-radius: var(--stl-radius, var(--stl-radius-mob, 0px));
+    }
+
+    &:global(.is-loaded) {
+      background: transparent;
+      animation: none;
+    }
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--stl-radius-mob, 0px);
+
+    @include mq.media-laptop {
+      border-radius: var(--stl-radius, var(--stl-radius-mob, 0px));
+    }
+  }
+
+  &__points {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &__locator {
+    position: absolute;
+    top: units.rem-calc(12);
+    right: units.rem-calc(12);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: units.rem-calc(4);
+  }
+
+  &__locator-toggle {
+    padding: units.rem-calc(6) units.rem-calc(12);
+    border-radius: units.rem-calc(4);
+    border: none;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: units.rem-calc(12);
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      background: #000;
+    }
+  }
+
+  &__locator-readout {
+    margin: 0;
+    padding: units.rem-calc(4) units.rem-calc(8);
+    border-radius: units.rem-calc(4);
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: units.rem-calc(12);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__locator-json {
+    margin: 0;
+    padding: units.rem-calc(4) units.rem-calc(8);
+    border-radius: units.rem-calc(4);
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-family: monospace;
+    font-size: units.rem-calc(12);
+    word-break: break-all;
+    user-select: all;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{% doc %}
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  HEADER LOGO - Shop logo, sourced from global Theme Settings
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Reads `settings.logo` / `settings.logo_white` (Theme Settings → Logo),
+  not a per-block image picker. Renders both variants and lets CSS swap
+  them off an `.is-transparent` class on `.js-header-wrapper` — a header
+  that supports a transparent state should toggle that class so the logo
+  tracks it automatically instead of needing a per-instance toggle.
+
+  Intentionally not registered in the Builder — it renders the header logo
+  and swaps it with the transparent header; only the Header accepts it.
+
+  {% render 'tr-block-header-logo' %}
+{% enddoc %}
+
+{% liquid
+  assign css_vars = '--header-logo-width-mob: ' | append: block.settings.logo_width_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --header-logo-width: ' | append: block.settings.logo_width | append: 'px'
+%}
+
+{% if settings.logo != blank or settings.logo_white != blank %}
+  <a
+    href="{{ routes.root_url }}"
+    class="<% style.Root %>{% if settings.logo == blank %} <% style.Root--single-variant %>{% endif %}"
+    style="{{ css_vars }}"
+    aria-label="{{ shop.name | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    {% if settings.logo != blank %}
+      <img
+        class="<% style.Root__img %> <% style.Root__img--default %>"
+        src="{{ settings.logo | image_url: width: 320 }}"
+        alt="{{ shop.name | escape }}"
+        loading="lazy"
+      >
+    {% endif %}
+    {% if settings.logo_white != blank %}
+      <img
+        class="<% style.Root__img %> <% style.Root__img--white %>"
+        src="{{ settings.logo_white | image_url: width: 320 }}"
+        alt="{{ shop.name | escape }}"
+        loading="lazy"
+      >
+    {% endif %}
+  </a>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Logo",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Desktop"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Width",
+      "min": 40,
+      "max": 400,
+      "step": 4,
+      "unit": "px",
+      "default": 140
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "range",
+      "id": "logo_width_mobile",
+      "label": "Width",
+      "min": 40,
+      "max": 300,
+      "step": 4,
+      "unit": "px",
+      "default": 100
+    }
+  ],
+  "presets": [{ "name": "Logo" }]
+}
+{% endschema %}

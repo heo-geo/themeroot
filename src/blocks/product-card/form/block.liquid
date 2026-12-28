@@ -1,0 +1,78 @@
+{% doc %}
+Renders a product card's color dots, price and add to cart / quick shop
+action, reading `closest.product` from its parent card. Dots show the first
+option that Theme settings > Swatches treats as a swatch option (native
+swatches or a "Swatch option titles" match); cards never switch variants.
+
+Intentionally not registered in the Builder — it needs a parent
+`_tr-block-product-card-root`/`_tr-block-product-card-mini` block's product
+context to render meaningfully, same as `_tr-block-product-card-action`.
+{% enddoc %}
+
+{% liquid
+  assign card_product = closest.product | default: product
+  assign selected_variant = card_product.selected_or_first_available_variant
+  assign action_style = block.settings.action_style
+  if action_style == blank or action_style == 'inherit'
+    assign action_style = settings.product_card_action_style | default: 'icon'
+  endif
+  assign show_action = settings.quick_shop_enable | default: true, allow_false: true
+  assign css_vars = '--product-swatch-size: ' | append: block.settings.swatch_size | append: 'px'
+  assign css_vars = css_vars | append: '; --product-swatch-size-mob: ' | append: block.settings.swatch_size_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --pc-price-size: ' | append: block.settings.price_size | append: 'px'
+  assign css_vars = css_vars | append: '; --pc-price-size-mob: ' | append: block.settings.price_size_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --product-form-gap: ' | append: block.settings.gap | append: 'px'
+  assign css_vars = css_vars | append: '; --product-form-gap-mob: ' | append: block.settings.gap_mobile | append: 'px'
+%}
+
+{% if card_product != blank %}
+  <tr-product-card-form data-preselected-variant="{{ selected_variant.id }}" data-preselected-available="{{ selected_variant.available }}" style="{{ css_vars }}" {{ block.shopify_attributes }}>
+    <script class="js-product-card-form-data" type="application/json">
+      {
+        "id": {{ card_product.id }},
+        "title": {{ card_product.title | json }},
+        "handle": {{ card_product.handle | json }},
+        "variants": {{ card_product.variants | json }},
+        "options": {{ card_product.options | json }},
+        "options_with_values": {{ card_product.options_with_values | json }},
+        "has_only_default_variant": {{ card_product.has_only_default_variant | json }},
+        "selected_or_first_available_variant": {{ selected_variant | json }},
+        "card_action_style": {{ action_style | json }},
+        "show_action": {{ show_action | json }},
+        "show_price": {{ block.settings.show_price | json }},
+        "option_swatches": {% render 'tr-snippet-product-swatch-json', product: card_product %}
+      }
+    </script>
+    {%- if block.settings.show_price -%}
+    <noscript>
+      <div class="product-form__price">
+        <span class="product-form__price-current">{%- render 'tr-snippet-money', amount: selected_variant.price -%}</span>
+        {%- if selected_variant.compare_at_price > selected_variant.price -%}
+          <s class="product-form__price-compare">{%- render 'tr-snippet-money', amount: selected_variant.compare_at_price -%}</s>
+        {%- endif -%}
+      </div>
+    </noscript>
+    {%- endif -%}
+    <div class="product-form__skeleton" aria-hidden="true"><div class="product-form__skeleton-row"><div class="skeleton skeleton--line"></div></div>{% if show_action %}<div class="skeleton skeleton--full"></div>{% endif %}</div>
+  </tr-product-card-form>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product card form",
+  "tag": null,
+  "settings": [
+    { "type": "select", "id": "action_style", "label": "Action style", "options": [{ "value": "inherit", "label": "Use theme setting" }, { "value": "icon", "label": "Icon" }, { "value": "button", "label": "Button" }], "default": "inherit", "info": "Theme setting: Theme settings > Product Settings > Product card action style. No action shows when Enable quick shop is off." },
+    { "type": "checkbox", "id": "show_price", "label": "Show price", "default": true, "info": "Turn off when a Product card price block shows it elsewhere in the card." },
+    { "type": "header", "content": "Desktop" },
+    { "type": "range", "id": "swatch_size", "label": "Color dot size", "min": 8, "max": 80, "step": 2, "unit": "px", "default": 14 },
+    { "type": "range", "id": "price_size", "label": "Price size", "min": 12, "max": 80, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "gap", "label": "Gap between form elements", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 12 },
+    { "type": "header", "content": "Mobile" },
+    { "type": "range", "id": "swatch_size_mobile", "label": "Color dot size", "min": 8, "max": 80, "step": 2, "unit": "px", "default": 14 },
+    { "type": "range", "id": "price_size_mobile", "label": "Price size", "min": 12, "max": 80, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "gap_mobile", "label": "Gap between form elements", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 12 }
+  ],
+  "presets": [{ "name": "Product card form" }]
+}
+{% endschema %}

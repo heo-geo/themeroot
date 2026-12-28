@@ -1,0 +1,141 @@
+@use '../../scss/abstracts/spacing';
+@use '../../scss/abstracts/theme-colors' as colors;
+@use '../../scss/functions/units';
+@use '../../scss/mixins/mq';
+@use '../../scss/mixins/typography' as typography;
+
+.ArticleCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  &-media {
+    aspect-ratio: 3 / 2;
+    background-color: colors.$color-card-image-background;
+    overflow: hidden;
+    border-radius: units.rem-calc(4);
+  }
+
+  &-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &-body {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(10);
+    padding-block-start: units.rem-calc(14);
+  }
+
+  // Label line: "Sourcing · 4 Nov"
+  &-meta {
+    @include typography.font-label;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: units.rem-calc(6);
+    margin: 0;
+    font-size: units.rem-calc(11);
+    font-weight: 700;
+    line-height: 1.3;
+    color: colors.$color-text-subdued;
+  }
+
+  &-badge::after {
+    content: '·';
+    margin-inline-start: units.rem-calc(6);
+  }
+
+  &-title {
+    @include typography.font-heading;
+
+    font-size: units.rem-calc(22);
+    line-height: 1;
+    margin: 0;
+    text-decoration: none;
+
+    @include mq.media-laptop {
+      font-size: units.rem-calc(24);
+    }
+  }
+
+  &-titleLink {
+    color: colors.$color-text-primary;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &-excerpt {
+    @include typography.font-body;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    color: colors.$color-text-muted;
+    margin: 0;
+  }
+
+  &-link {
+    @include typography.button-small;
+
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: units.rem-calc(spacing.$xxsmall);
+    color: colors.$color-link;
+    text-decoration: none;
+    margin-block-start: units.rem-calc(spacing.$xxsmall);
+
+    &:hover {
+      color: colors.$color-link-hover;
+    }
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &-linkIcon {
+    width: units.rem-calc(14);
+    height: units.rem-calc(14);
+  }
+
+  // Featured: the first article of a blog, image left and text right.
+  &--featured {
+    @include mq.media-tablet {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: units.rem-calc(40);
+      align-items: center;
+    }
+
+    .ArticleCard-body {
+      gap: units.rem-calc(14);
+    }
+
+    .ArticleCard-title {
+      font-size: units.rem-calc(32);
+
+      @include mq.media-laptop {
+        font-size: units.rem-calc(48);
+      }
+    }
+  }
+}

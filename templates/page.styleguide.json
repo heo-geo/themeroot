@@ -1,0 +1,173 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "tr-section-builder",
+      "blocks": {
+        "heading_15": {
+          "type": "_tr-block-content-heading",
+          "settings": {
+            "text": "Library · Style guide",
+            "tag": "p",
+            "text_style": "label",
+            "show_desktop": true,
+            "show_mobile": true,
+            "color": "",
+            "highlight_color": "",
+            "background_color": "",
+            "padding_vertical": 0,
+            "padding_horizontal": 0,
+            "padding_vertical_mobile": 0,
+            "padding_horizontal_mobile": 0,
+            "show_border": false,
+            "border_color": "",
+            "border_width": 1,
+            "border_width_mobile": 1,
+            "border_radius": 0,
+            "border_radius_mobile": 0,
+            "font_size": 12,
+            "line_height": 1.4,
+            "alignment": "left",
+            "width": "100%",
+            "font_size_mobile": 12,
+            "line_height_mobile": 1.4,
+            "alignment_mobile": "left",
+            "width_mobile": "100%"
+          },
+          "blocks": {}
+        },
+        "heading_16": {
+          "type": "_tr-block-content-heading",
+          "settings": {
+            "text": "Style guide",
+            "tag": "h1",
+            "text_style": "heading",
+            "show_desktop": true,
+            "show_mobile": true,
+            "color": "",
+            "highlight_color": "",
+            "background_color": "",
+            "padding_vertical": 0,
+            "padding_horizontal": 0,
+            "padding_vertical_mobile": 0,
+            "padding_horizontal_mobile": 0,
+            "show_border": false,
+            "border_color": "",
+            "border_width": 1,
+            "border_width_mobile": 1,
+            "border_radius": 0,
+            "border_radius_mobile": 0,
+            "font_size": 104,
+            "line_height": 0.9,
+            "alignment": "left",
+            "width": "100%",
+            "font_size_mobile": 48,
+            "line_height_mobile": 0.9,
+            "alignment_mobile": "left",
+            "width_mobile": "100%"
+          },
+          "blocks": {}
+        },
+        "text_17": {
+          "type": "_tr-block-content-text",
+          "settings": {
+            "text": "<p>Every Design Token the current Theme style emits, read live from Theme Settings: colors, type, buttons and shape. Switch the Theme style and this page follows.</p>",
+            "color": "",
+            "font_size": 20,
+            "line_height": 1.5,
+            "alignment": "left",
+            "max_width": 760,
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0,
+            "font_size_mobile": 17,
+            "line_height_mobile": 1.5,
+            "alignment_mobile": "left",
+            "max_width_mobile": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_15",
+        "heading_16",
+        "text_17"
+      ],
+      "name": "Intro",
+      "settings": {
+        "layout": "stack",
+        "columns_direction": "row",
+        "columns_direction_mobile": "column",
+        "media_type": "image",
+        "image_alt_text": "",
+        "video_autoplay": true,
+        "video_loop": true,
+        "show_video_controls": true,
+        "section_height": 825,
+        "section_height_mobile": 600,
+        "hero_border_radius": 0,
+        "hero_border_radius_mobile": 0,
+        "content_max_width": 760,
+        "content_max_width_mobile": 760,
+        "content_align_h": "center",
+        "content_align_v": "center",
+        "text_align": "center",
+        "content_entrance": "none",
+        "content_entrance_duration": 0.5,
+        "content_entrance_stagger": true,
+        "enable_overlay": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 40,
+        "overlay_style": "solid",
+        "enable_container": true,
+        "background_color": "",
+        "contain_background": false,
+        "container_border_radius": 0,
+        "container_border_radius_mobile": 0,
+        "gap": 20,
+        "gap_mobile": 16,
+        "align_items": "stretch",
+        "align_items_mobile": "stretch",
+        "justify_content": "flex-start",
+        "justify_content_mobile": "flex-start",
+        "min_height": 0,
+        "min_height_unit": "px",
+        "min_height_mobile": 0,
+        "min_height_unit_mobile": "px",
+        "padding_top": 72,
+        "padding_bottom": 16,
+        "padding_left": 28,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 8,
+        "padding_left_mobile": 16,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_horizontal_mobile": 0
+      }
+    },
+    "main": {
+      "type": "tr-section-style-guide",
+      "settings": {}
+    }
+  },
+  "order": [
+    "intro",
+    "main"
+  ]
+}

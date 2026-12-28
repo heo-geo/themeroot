@@ -1,0 +1,34 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: var(--image-max-width-mob, 100%);
+  border-radius: var(--image-radius-mob, 0);
+
+  picture,
+  :global(.placeholder-svg) {
+    display: block;
+    width: 100%;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: var(--image-height-mob, auto);
+    object-fit: var(--image-fit, cover);
+    aspect-ratio: var(--image-ratio-mob, auto);
+  }
+
+  @include mq.media-laptop {
+    width: var(--image-max-width, var(--image-max-width-mob, 100%));
+    border-radius: var(--image-radius, var(--image-radius-mob, 0));
+
+    img {
+      height: var(--image-height, var(--image-height-mob, auto));
+      aspect-ratio: var(--image-ratio, var(--image-ratio-mob, auto));
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chrome Preview"
+  short_description: "Open and verify the Shopify theme preview"
+  default_prompt: "Use $chrome-preview to open and verify the current Shopify theme preview."

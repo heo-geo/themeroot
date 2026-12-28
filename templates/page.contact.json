@@ -1,0 +1,167 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "contact": {
+      "type": "tr-section-builder",
+      "blocks": {
+        "intro": {
+          "type": "_tr-block-layout-simple-group",
+          "settings": {
+            "gap": 20,
+            "gap_mobile": 16,
+            "max_width": 460
+          },
+          "blocks": {
+            "c_label": {
+              "type": "_tr-block-content-heading",
+              "settings": {
+                "text": "Help",
+                "tag": "p",
+                "text_style": "label",
+                "font_size": 12,
+                "font_size_mobile": 12
+              },
+              "blocks": {}
+            },
+            "c_title": {
+              "type": "_tr-block-content-heading",
+              "settings": {
+                "text": "Contact",
+                "tag": "h1",
+                "font_size": 88,
+                "font_size_mobile": 56,
+                "line_height": 0.9,
+                "line_height_mobile": 0.9
+              },
+              "blocks": {}
+            },
+            "c_text": {
+              "type": "_tr-block-content-text",
+              "settings": {
+                "text": "<p>Questions about an order, sizing or a return? Send us a message and we reply within one business day.</p>",
+                "font_size": 17
+              },
+              "blocks": {}
+            },
+            "c_details": {
+              "type": "_tr-block-content-text",
+              "settings": {
+                "text": "<p><strong>Hours</strong><br>Monday to Friday, 9:00–17:00</p><p><strong>Reply time</strong><br>Within one business day</p>"
+              },
+              "blocks": {}
+            },
+            "c_track": {
+              "type": "_tr-block-content-button",
+              "settings": {
+                "label": "Track an order",
+                "link": "/account",
+                "style": "secondary"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "c_label",
+            "c_title",
+            "c_text",
+            "c_details",
+            "c_track"
+          ]
+        },
+        "card": {
+          "type": "_tr-block-layout-group",
+          "settings": {
+            "gap": 16,
+            "show_border": true,
+            "border_color": "",
+            "border_radius": 0,
+            "border_radius_mobile": 0,
+            "padding_top": 32,
+            "padding_bottom": 32,
+            "padding_left": 32,
+            "padding_right": 32,
+            "padding_top_mobile": 20,
+            "padding_bottom_mobile": 20,
+            "padding_left_mobile": 20,
+            "padding_right_mobile": 20
+          },
+          "blocks": {
+            "form": {
+              "type": "_tr-block-contact-form",
+              "settings": {
+                "submit_label": "Send message",
+                "border_radius": 0
+              },
+              "blocks": {
+                "email": {
+                  "type": "_tr-block-contact-email-field",
+                  "settings": {
+                    "width": "calc(50% - 8px)"
+                  }
+                },
+                "name": {
+                  "type": "_tr-block-contact-field",
+                  "settings": {
+                    "field_type": "text",
+                    "label": "Name",
+                    "notification_key": "name",
+                    "width": "calc(50% - 8px)"
+                  }
+                },
+                "message": {
+                  "type": "_tr-block-contact-field",
+                  "settings": {
+                    "field_type": "textarea",
+                    "label": "Message",
+                    "notification_key": "body",
+                    "required": true
+                  }
+                }
+              },
+              "block_order": [
+                "email",
+                "name",
+                "message"
+              ]
+            }
+          },
+          "block_order": [
+            "form"
+          ]
+        }
+      },
+      "block_order": [
+        "intro",
+        "card"
+      ],
+      "settings": {
+        "layout": "columns",
+        "padding_left": 28,
+        "padding_left_mobile": 16,
+        "columns_direction": "row",
+        "columns_direction_mobile": "column",
+        "media_type": "none",
+        "enable_container": true,
+        "gap": 72,
+        "gap_mobile": 32,
+        "align_items": "flex-start",
+        "text_align": "left",
+        "padding_top": 64,
+        "padding_bottom": 120,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 64
+      }
+    }
+  },
+  "order": [
+    "contact"
+  ]
+}

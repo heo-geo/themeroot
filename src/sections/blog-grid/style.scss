@@ -1,0 +1,86 @@
+@use '../../scss/abstracts/settings';
+@use '../../scss/abstracts/spacing';
+@use '../../scss/abstracts/theme-colors' as colors;
+@use '../../scss/mixins/mq';
+@use '../../scss/functions/units';
+@use '../../scss/mixins/typography' as typography;
+
+.BlogGrid {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+
+  &-container {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: settings.$container;
+    margin-inline: auto;
+    padding-inline: settings.$gutter-mob;
+    gap: units.rem-calc(spacing.$small);
+
+    @include mq.media-laptop {
+      padding-inline: settings.$gutter;
+    }
+  }
+
+  &-tagList {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: units.rem-calc(spacing.$regular);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    a {
+      text-decoration: none;
+    }
+  }
+
+  &-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: units.rem-calc(spacing.$medium);
+
+    @include mq.media-tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mq.media-laptop {
+      grid-template-columns: repeat(var(--columns-desktop, 3), 1fr);
+    }
+  }
+
+  &-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &-empty {
+    @include typography.font-body;
+
+    color: colors.$color-text-muted;
+    text-align: center;
+    padding-block: units.rem-calc(spacing.$large);
+    margin: 0;
+  }
+}
+
+.BlogGrid-item {
+  &--featured {
+    grid-column: 1 / -1;
+  }
+}

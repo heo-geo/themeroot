@@ -1,0 +1,49 @@
+{
+  "description": "Top, bottom and horizontal margin for one breakpoint. CSS: --<var>-mt/-mb/-mh, with -mob for mobile.",
+  "params": {
+    "var": null,
+    "breakpoint": "desktop",
+    "max": 160,
+    "visible_if": ""
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "margin_top$id_suffix",
+      "label": "Margin top",
+      "min": 0,
+      "max": "$max",
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "$visible_if"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom$id_suffix",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": "$max",
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "$visible_if"
+    },
+    {
+      "type": "range",
+      "id": "margin_horizontal$id_suffix",
+      "label": "Horizontal margin",
+      "min": 0,
+      "max": "$max",
+      "step": 4,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "$visible_if"
+    }
+  ],
+  "css": [
+    "--$var-mt$css_suffix: {{ $settings.margin_top$id_suffix }}px;",
+    "--$var-mb$css_suffix: {{ $settings.margin_bottom$id_suffix }}px;",
+    "--$var-mh$css_suffix: {{ $settings.margin_horizontal$id_suffix }}px;"
+  ]
+}

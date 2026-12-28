@@ -1,0 +1,120 @@
+@use '../../../scss/mixins/mq';
+@use '../../../scss/abstracts/settings';
+@use '../../../scss/abstracts/theme-colors' as colors;
+
+.Root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  text-align: var(--countdown-align-mob, left);
+  padding: var(--countdown-pt-mob, 0) var(--countdown-pr-mob, 0)
+    var(--countdown-pb-mob, 0) var(--countdown-pl-mob, 0);
+
+  @include mq.media-laptop {
+    text-align: var(--countdown-align, var(--countdown-align-mob, left));
+    padding: var(--countdown-pt, 0) var(--countdown-pr, 0)
+      var(--countdown-pb, 0) var(--countdown-pl, 0);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &[data-label-position='beside'] .Units {
+    align-items: baseline;
+  }
+
+  &[data-label-position='beside'] .Unit {
+    flex-direction: row;
+    align-items: baseline;
+  }
+
+  &[data-style='boxed'] .Unit {
+    min-width: 2.4em;
+    padding: 0.35em 0.4em;
+    background: var(--countdown-box-background, colors.$color-card-background);
+    border: var(--countdown-box-border-width-mob, 0) solid
+      var(--countdown-box-border-color, currentColor);
+    border-radius: var(--countdown-box-radius-mob, 0);
+
+    @include mq.media-laptop {
+      border-width: var(--countdown-box-border-width, 0);
+      border-radius: var(--countdown-box-radius, 0);
+    }
+  }
+}
+
+.Heading {
+  margin: 0;
+  font-size: var(--countdown-heading-size-mob, 14px);
+
+  @include mq.media-laptop {
+    font-size: var(--countdown-heading-size, 16px);
+  }
+}
+
+.Units {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: var(--countdown-align-mob, left);
+  gap: var(--countdown-gap-mob, 12px);
+  font-size: var(--countdown-size-mob, 28px);
+  line-height: var(--countdown-line-height-mob, 1.1);
+
+  @include mq.media-laptop {
+    justify-content: var(--countdown-align, var(--countdown-align-mob, left));
+    gap: var(--countdown-gap, 16px);
+    font-size: var(--countdown-size, 40px);
+    line-height: var(--countdown-line-height, 1.1);
+  }
+
+  // Keeps the box size until the script fills in the real time.
+  .Root:not([data-ready]) & {
+    visibility: hidden;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.Unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25em;
+}
+
+.Value {
+  font-family: settings.$font-heading;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--countdown-digits-color, inherit);
+}
+
+.Separator {
+  font-family: settings.$font-heading;
+  font-weight: 700;
+  color: var(--countdown-digits-color, inherit);
+}
+
+.Label {
+  font-size: var(--countdown-label-size-mob, 11px);
+  line-height: 1.2;
+  color: var(--countdown-label-color, #{colors.$color-text-muted});
+
+  @include mq.media-laptop {
+    font-size: var(--countdown-label-size, 12px);
+  }
+}
+
+.Message {
+  margin: 0;
+}
+
+.Notice {
+  margin: 0;
+  font-size: 13px;
+  color: colors.$color-text-muted;
+}

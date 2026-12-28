@@ -1,0 +1,276 @@
+@use '../abstracts/settings';
+@use '../functions/units';
+@use '../mixins/mq';
+@use '../abstracts/theme-colors' as colors;
+
+tr-product-media {
+  display: block;
+  min-width: 0;
+}
+
+.product-media {
+  display: flex;
+  flex-direction: column;
+  gap: units.rem-calc(12);
+
+  .scroll-rail {
+    --rail-per-view-mob: 1;
+    --rail-per-view: 1;
+    --rail-gap-mob: #{units.rem-calc(8)};
+    --rail-gap: #{units.rem-calc(8)};
+  }
+
+  // One lead image, then rows of two; a lone last image takes the full row
+  &--stacked .scroll-rail__track {
+    @include mq.media-laptop {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: units.rem-calc(12);
+    }
+  }
+
+  &--stacked
+    .product-media__item:is(:first-child, :nth-child(even):last-child) {
+    @include mq.media-laptop {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__item {
+    position: relative;
+    overflow: hidden;
+    border-radius: settings.$card-radius;
+    background: colors.$color-card-image-background;
+    aspect-ratio: var(--media-ar, 1);
+
+    img,
+    picture,
+    iframe,
+    video,
+    model-viewer {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: var(--media-fit, contain);
+      border: 0;
+    }
+  }
+
+  &__play {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: -3px;
+    }
+  }
+
+  &__deferred {
+    height: 100%;
+  }
+
+  &__play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: units.rem-calc(56);
+    height: units.rem-calc(56);
+    border-radius: 50%;
+    background: colors.$color-bg-default;
+    color: colors.$color-text-primary;
+    font-weight: 700;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    svg {
+      width: units.rem-calc(24);
+      height: units.rem-calc(24);
+    }
+  }
+
+  &__arrows {
+    position: absolute;
+    inset: 0 units.rem-calc(8);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  &__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: units.rem-calc(40);
+    height: units.rem-calc(40);
+    padding: 0;
+    border: 1px solid colors.$color-slider-arrow-border;
+    border-radius: 50%;
+    background: colors.$color-slider-arrow-bg;
+    color: colors.$color-slider-arrow-icon;
+    cursor: pointer;
+    pointer-events: auto;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  // Keep the wrapper free of transforms, or the blend sees an empty backdrop.
+  &__arrows--adaptive &__arrow {
+    border-color: transparent;
+    background: transparent;
+    color: #f1eeec;
+    mix-blend-mode: difference;
+  }
+
+  &__arrow-icon {
+    width: units.rem-calc(16);
+    height: units.rem-calc(16);
+
+    &--prev {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__thumbs {
+    display: flex;
+    gap: units.rem-calc(8);
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: thin;
+
+    .product-media--stacked & {
+      @include mq.media-laptop {
+        display: none;
+      }
+    }
+  }
+
+  &__thumb {
+    display: block;
+    width: units.rem-calc(64);
+    height: units.rem-calc(64);
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: units.rem-calc(4);
+    background: colors.$color-card-image-background;
+    cursor: pointer;
+
+    &[aria-current='true'] {
+      border-color: colors.$color-text-primary;
+    }
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &__thumb-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__placeholder {
+    aspect-ratio: 1;
+    background: colors.$color-card-image-background;
+  }
+
+  &__placeholder-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  // Product main > Thumbnail position: left. The thumbs column takes the
+  // image's height (height 0 + min-height 100%) and scrolls past it.
+  &--thumbs-left {
+    @include mq.media-laptop {
+      display: grid;
+      grid-template-columns: units.rem-calc(88) minmax(0, 1fr);
+      align-items: start;
+
+      .product-media__rail {
+        grid-area: 1 / 2;
+      }
+
+      .product-media__thumbs {
+        grid-area: 1 / 1;
+        flex-direction: column;
+        align-self: stretch;
+        height: 0;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .product-media__thumb {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+      }
+    }
+  }
+
+  // Product main > Arrows: bottom right corner.
+  &--arrows-corner {
+    .product-media__arrows {
+      inset: auto units.rem-calc(12) units.rem-calc(12) auto;
+      gap: units.rem-calc(8);
+    }
+
+    .product-media__arrow {
+      width: units.rem-calc(44);
+      height: units.rem-calc(44);
+    }
+  }
+
+  &__counter {
+    position: absolute;
+    bottom: units.rem-calc(12);
+    left: 50%;
+    margin: 0;
+    padding: units.rem-calc(4) units.rem-calc(12);
+    border-radius: units.rem-calc(999);
+    background: colors.$color-bg-default;
+    color: colors.$color-text-primary;
+    font-size: units.rem-calc(12);
+    font-weight: 700;
+    line-height: 1.4;
+    pointer-events: none;
+    transform: translateX(-50%);
+
+    @include mq.media-laptop {
+      display: none;
+    }
+  }
+
+  // Hidden while the selected variant has a single slide (variant galleries).
+  &__arrows[hidden],
+  &__thumbs[hidden],
+  &__counter[hidden] {
+    display: none;
+  }
+}

@@ -1,0 +1,9 @@
+export const getConsoleLogColors = (status) => {
+    const colors = {
+        'error': '\x1b[31m%s\x1b[0m',
+        'warn': '\x1b[33m%s\x1b[0m',
+        'info': '\x1b[34m%s\x1b[0m',
+        'success': '\x1b[32m%s\x1b[0m',
+    };
+    return colors[status];
+};

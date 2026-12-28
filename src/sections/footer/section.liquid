@@ -1,0 +1,449 @@
+{%- comment -%}
+  The newsletter is a static `_tr-block-email-signup`, so the provider
+  (Shopify customers or Klaviyo) is a setting on that block, not here.
+{%- endcomment -%}
+
+{% liquid
+  assign logo = section.settings.logo | default: settings.logo
+  assign main_menu = section.settings.main_menu
+  assign legal_menu = section.settings.legal_menu
+
+  assign css_vars = '--ft-pt-mob: ' | append: section.settings.padding_top_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --ft-pt: ' | append: section.settings.padding_top | append: 'px'
+  assign css_vars = css_vars | append: '; --ft-pb-mob: ' | append: section.settings.padding_bottom_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --ft-pb: ' | append: section.settings.padding_bottom | append: 'px'
+  if section.settings.background_color != blank
+    assign css_vars = css_vars | append: '; --ft-bg: ' | append: section.settings.background_color
+  endif
+  if section.settings.text_color != blank
+    assign css_vars = css_vars | append: '; --ft-text: ' | append: section.settings.text_color
+  endif
+  if section.settings.border_color != blank
+    assign css_vars = css_vars | append: '; --ft-border: ' | append: section.settings.border_color
+  endif
+
+  assign has_social = false
+  if section.settings.show_social
+    if settings.social_facebook_link != blank or settings.social_instagram_link != blank or settings.social_twitter_link != blank or settings.social_linkedin_link != blank or settings.social_pinterest_link != blank or settings.social_youtube_link != blank or settings.social_tiktok_link != blank
+      assign has_social = true
+    endif
+  endif
+
+  assign show_payments = false
+  if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0
+    assign show_payments = true
+  endif
+
+  assign new_tab_label = 'accessibility.new_window' | t
+%}
+
+<div class="<% style.Root %>" style="{{ css_vars }}">
+  <div class="<% style.Root__inner %>">
+    <div class="<% style.Root__top %>">
+      <div class="<% style.Root__newsletter %>">
+        {% if section.settings.newsletter_title != blank %}
+          <h2 class="<% style.Root__newsletter-title %>">
+            {{ section.settings.newsletter_title | escape }}
+          </h2>
+        {% endif %}
+
+        {% if section.settings.newsletter_text != blank %}
+          <div class="<% style.Root__newsletter-text %>">
+            {{ section.settings.newsletter_text }}
+          </div>
+        {% endif %}
+
+        {% content_for 'block', type: '_tr-block-email-signup', id: 'footer-newsletter' %}
+      </div>
+
+      {% if main_menu.links.size > 0 %}
+        <nav
+          class="<% style.Root__menu %> js-footer-menu"
+          aria-label="{{ 'footer.menu_label' | t | escape }}"
+        >
+          {% for link in main_menu.links %}
+            {% liquid
+              assign panel_id = 'FooterPanel-' | append: section.id | append: '-' | append: forloop.index
+              assign trigger_id = 'FooterTrigger-' | append: section.id | append: '-' | append: forloop.index
+            %}
+            <div class="<% style.Root__column %>">
+              <h2 class="<% style.Root__column-heading %>">
+                {% if link.links.size > 0 %}
+                  <button
+                    id="{{ trigger_id }}"
+                    class="<% style.Root__column-toggle %> js-footer-accordion-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="{{ panel_id }}"
+                  >
+                    <span>{{ link.title | escape }}</span>
+                    <span class="<% style.Root__column-icon %>" aria-hidden="true">
+                      {% render 'tr-snippet-icon-chevron' %}
+                    </span>
+                  </button>
+                {% else %}
+                  <a class="<% style.Root__column-link %>" href="{{ link.url }}">
+                    {{- link.title | escape -}}
+                  </a>
+                {% endif %}
+              </h2>
+
+              {% if link.links.size > 0 %}
+                <div
+                  id="{{ panel_id }}"
+                  class="<% style.Root__panel %> js-footer-accordion-panel"
+                  hidden
+                >
+                  <ul class="<% style.Root__list %>" role="list">
+                    {% for sublink in link.links %}
+                      {% liquid
+                        assign url = sublink.url
+                        assign opens_new_tab = false
+                        if url contains '#new-tab'
+                          assign opens_new_tab = true
+                          assign url = url | remove: '#new-tab'
+                        endif
+                      %}
+                      <li>
+                        <a
+                          class="<% style.Root__link %>"
+                          href="{{ url }}"
+                          {% if opens_new_tab %}
+                            target="_blank" rel="noopener"
+                          {% endif %}
+                          {% if sublink.current %}
+                            aria-current="page"
+                          {% endif %}
+                        >
+                          {{- sublink.title | escape -}}
+                          {%- if opens_new_tab -%}
+                            <span class="visually-hidden"> ({{ new_tab_label }})</span>
+                          {%- endif -%}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </nav>
+      {% endif %}
+    </div>
+
+    {% if section.settings.show_logo %}
+      <div class="<% style.Root__logo-row %>{% if section.settings.logo_size == 'full' %} <% style.Root__logo-row--full %>{% endif %}">
+        <a class="<% style.Root__logo %>" href="{{ routes.root_url }}">
+          {% if logo != blank %}
+            {%- liquid
+              assign logo_class = '<% style.Root__logo-picture %>'
+              if section.settings.logo_tint
+                assign logo_class = logo_class | append: ' <% style.Root__logo-picture--tint %>'
+              endif
+            -%}
+            {% if section.settings.logo_tint %}<span class="<% style.Root__logo-mask %>" style="--footer-logo-mask: url('{{ logo | image_url: width: 1920 }}')">{% endif %}
+            {% render 'tr-snippet-picture',
+              desktop: logo,
+              widths: '1920,1600,1280,1024,768,375',
+              class: logo_class,
+              classImg: '<% style.Root__logo-img %>',
+              alt: shop.name
+            %}
+            {% if section.settings.logo_tint %}</span>{% endif %}
+          {% else %}
+            <span class="<% style.Root__logo-text %>">{{ settings.logo_text | default: shop.name | escape }}</span>
+          {% endif %}
+        </a>
+      </div>
+    {% endif %}
+
+    <div class="<% style.Root__bottom %>">
+      <div class="<% style.Root__utilities %>">
+        {% if has_social %}
+          <ul class="<% style.Root__social %>" role="list" aria-label="{{ 'footer.social_label' | t | escape }}">
+            {% liquid
+              assign networks = 'facebook,instagram,twitter,linkedin,pinterest,youtube,tiktok' | split: ','
+            %}
+            {% for network in networks %}
+              {% liquid
+                assign setting_key = 'social_' | append: network | append: '_link'
+                assign network_url = settings[setting_key]
+                if network_url == blank
+                  continue
+                endif
+              %}
+              <li>
+                <a class="<% style.Root__social-link %>" href="{{ network_url }}">
+                  {% case network %}
+                    {% when 'facebook' %}
+                      {% render 'tr-snippet-icon-facebook', icon_class: '<% style.Root__social-icon %>' %}
+                      <span class="visually-hidden">Facebook</span>
+                    {% when 'instagram' %}
+                      {% render 'tr-snippet-icon-instagram', icon_class: '<% style.Root__social-icon %>' %}
+                      <span class="visually-hidden">Instagram</span>
+                    {% when 'twitter' %}
+                      {% render 'tr-snippet-icon-x', icon_class: '<% style.Root__social-icon %>' %}
+                      <span class="visually-hidden">X</span>
+                    {% when 'linkedin' %}
+                      {% render 'tr-snippet-icon-linkedin', icon_class: '<% style.Root__social-icon %>' %}
+                      <span class="visually-hidden">LinkedIn</span>
+                    {% when 'pinterest' %}
+                      {% render 'tr-snippet-icon-pinterest', icon_class: '<% style.Root__social-icon %>' %}
+                      <span class="visually-hidden">Pinterest</span>
+                    {% when 'youtube' %}
+                      {% render 'tr-snippet-icon-youtube', icon_class: '<% style.Root__social-icon %>' %}
+                      <span class="visually-hidden">YouTube</span>
+                    {% when 'tiktok' %}
+                      {% render 'tr-snippet-icon-tiktok', icon_class: '<% style.Root__social-icon %>' %}
+                      <span class="visually-hidden">TikTok</span>
+                  {% endcase %}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if section.settings.show_follow_on_shop and shop.features.follow_on_shop? %}
+          <div class="<% style.Root__follow-on-shop %>">{{ shop | login_button: action: 'follow' }}</div>
+        {% endif %}
+
+        {% if show_payments %}
+          <ul class="<% style.Root__payments %>" role="list" aria-label="{{ 'footer.payment_methods' | t | escape }}">
+            {% for type in shop.enabled_payment_types %}
+              <li>{{ type | payment_type_svg_tag: class: '<% style.Root__payment-icon %>' }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <div class="<% style.Root__legal %>">
+        {% if legal_menu.links.size > 0 %}
+          <nav aria-label="{{ 'footer.legal_label' | t | escape }}">
+            <ul class="<% style.Root__legal-list %>" role="list">
+              {% for link in legal_menu.links %}
+                <li>
+                  <a class="<% style.Root__legal-link %>" href="{{ link.url }}">
+                    {{- link.title | escape -}}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </nav>
+        {% endif %}
+
+        <p class="<% style.Root__copyright %>">
+          &copy; {{ 'now' | date: '%Y' }}
+          {{ settings.logo_text | default: shop.name | escape | link_to: routes.root_url }}
+          {%- if section.settings.copyright_text != blank %}
+            {{ section.settings.copyright_text }}
+          {%- endif -%}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Footer",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "limit": 1,
+  "tag": "footer",
+  "class": "js-footer-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Title",
+      "default": "Sign up to our newsletter"
+    },
+    {
+      "type": "richtext",
+      "id": "newsletter_text",
+      "label": "Text"
+    },
+    {
+      "type": "paragraph",
+      "content": "Select the Email signup block to choose Shopify customers or Klaviyo and edit the form copy."
+    },
+    {
+      "type": "header",
+      "content": "Menus"
+    },
+    {
+      "type": "link_list",
+      "id": "main_menu",
+      "label": "Main menu",
+      "default": "footer",
+      "info": "Top-level links become columns; their child links are listed underneath. Add #new-tab to a link URL to open it in a new tab."
+    },
+    {
+      "type": "link_list",
+      "id": "legal_menu",
+      "label": "Legal menu"
+    },
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_logo",
+      "label": "Show logo",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+      "info": "Defaults to the logo in Theme settings, then the store name.",
+      "visible_if": "{{ section.settings.show_logo }}"
+    },
+    {
+      "type": "select",
+      "id": "logo_size",
+      "label": "Logo text size",
+      "info": "Applies when the logo is text. Full width spans the footer as a wordmark.",
+      "options": [
+        { "value": "standard", "label": "Standard" },
+        { "value": "full", "label": "Full width" }
+      ],
+      "default": "standard",
+      "visible_if": "{{ section.settings.show_logo }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "logo_tint",
+      "label": "Tint logo with the text color",
+      "info": "Recolors a one-color logo image so it reads on any footer background.",
+      "default": false,
+      "visible_if": "{{ section.settings.show_logo }}"
+    },
+    {
+      "type": "header",
+      "content": "Utilities"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social media links",
+      "info": "Edit links in Theme settings > Social media.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_follow_on_shop",
+      "label": "Show Follow on Shop",
+      "info": "Lets customers follow your store in the Shop app. Requires Shop Pay.",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright text",
+      "info": "Shown after the year and store name.",
+      "default": "All rights reserved."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Divider color"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_tr-block-email-signup"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        {
+          "type": "_tr-block-email-signup",
+          "id": "footer-newsletter",
+          "static": true,
+          "settings": {
+            "label": "Email",
+            "placeholder": "Enter email",
+            "submit_label": "Join",
+            "max_width": 0
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

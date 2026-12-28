@@ -1,0 +1,26 @@
+@use '../../../scss/functions/units';
+@use '../../../scss/abstracts/theme-colors' as colors;
+
+.Root {
+  // Shown only until <tr-tabs> upgrades the heading into a tab button
+  &__heading {
+    margin: units.rem-calc(24) 0 units.rem-calc(12);
+    font-size: units.rem-calc(13);
+    font-weight: 700;
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(12);
+
+    &[hidden] {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid colors.$color-focus;
+      outline-offset: 4px;
+    }
+  }
+}

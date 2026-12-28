@@ -1,0 +1,22 @@
+// This file is auto-generated. Do not edit manually.
+export const style = {
+  'Root': 'tr-section-password-main-Root',
+  'Root__label-text': 'tr-section-password-main-Root__label-text',
+  'Root__inner': 'tr-section-password-main-Root__inner',
+  'Root__brand': 'tr-section-password-main-Root__brand',
+  'Root__logo': 'tr-section-password-main-Root__logo',
+  'Root__shop-name': 'tr-section-password-main-Root__shop-name',
+  'Root__heading': 'tr-section-password-main-Root__heading',
+  'Root__message': 'tr-section-password-main-Root__message',
+  'Root__blocks': 'tr-section-password-main-Root__blocks',
+  'Root__form': 'tr-section-password-main-Root__form',
+  'Root__disclosure': 'tr-section-password-main-Root__disclosure',
+  'Root__summary': 'tr-section-password-main-Root__summary',
+  'Root__panel': 'tr-section-password-main-Root__panel',
+  'Root__label': 'tr-section-password-main-Root__label',
+  'Root__row': 'tr-section-password-main-Root__row',
+  'Root__input': 'tr-section-password-main-Root__input',
+  'Root__error': 'tr-section-password-main-Root__error',
+  'Root__admin': 'tr-section-password-main-Root__admin',
+  'Root__powered': 'tr-section-password-main-Root__powered',
+} as const

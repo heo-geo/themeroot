@@ -1,0 +1,288 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "tr-section-collection-banner",
+      "settings": {
+        "show_breadcrumbs": true,
+        "show_description": true,
+        "show_image": true,
+        "image_layout": "split",
+        "alignment": "left",
+        "background_color": "",
+        "text_color": "",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "collection_links": {
+      "type": "tr-section-builder",
+      "blocks": {
+        "b0": {
+          "type": "_tr-block-collection-links",
+          "settings": {
+            "columns": 6,
+            "gap": 12,
+            "mobile_layout": "scroll",
+            "columns_mobile": 3,
+            "gap_mobile": 8,
+            "image_ratio": "1 / 1",
+            "tile_radius": 0,
+            "image_padding": 10,
+            "tile_background": "",
+            "label_size": 12,
+            "label_uppercase": false,
+            "label_position": "below",
+            "label_style": "plain",
+            "hover_zoom": true,
+            "text_color": "",
+            "active_outline_width": 2,
+            "active_color": "",
+            "active_underline": true,
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "accessibility_label": ""
+          },
+          "blocks": {
+            "box_0": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "collection": "",
+                "image": "shopify://shop_images/photo-1685328403755-de1d57e12e63.jpg",
+                "image_fit": "cover",
+                "label": "All products",
+                "link": "/collections/all"
+              },
+              "blocks": {}
+            },
+            "box_1": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "collection": "new-arrivals",
+                "image_fit": "cover",
+                "label": "New",
+                "link": ""
+              },
+              "blocks": {}
+            },
+            "box_2": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "collection": "best-sellers",
+                "image_fit": "cover",
+                "label": "",
+                "link": ""
+              },
+              "blocks": {}
+            },
+            "box_3": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "collection": "apparel",
+                "image_fit": "cover",
+                "label": "",
+                "link": ""
+              },
+              "blocks": {}
+            },
+            "box_4": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "collection": "sneakers",
+                "image_fit": "cover",
+                "label": "",
+                "link": ""
+              },
+              "blocks": {}
+            },
+            "box_5": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "collection": "caps",
+                "image_fit": "cover",
+                "label": "",
+                "link": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "box_0",
+            "box_1",
+            "box_2",
+            "box_3",
+            "box_4",
+            "box_5"
+          ]
+        }
+      },
+      "block_order": [
+        "b0"
+      ],
+      "settings": {
+        "layout": "stack",
+        "columns_direction": "row",
+        "columns_direction_mobile": "column",
+        "media_type": "none",
+        "image_alt_text": "",
+        "video_autoplay": true,
+        "video_loop": true,
+        "show_video_controls": true,
+        "section_height": 825,
+        "section_height_mobile": 600,
+        "hero_border_radius": 0,
+        "hero_border_radius_mobile": 0,
+        "content_max_width": 1400,
+        "content_max_width_mobile": 760,
+        "content_align_h": "center",
+        "content_align_v": "center",
+        "text_align": "left",
+        "content_entrance": "none",
+        "content_entrance_duration": 0.5,
+        "content_entrance_stagger": true,
+        "enable_overlay": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 40,
+        "overlay_style": "solid",
+        "enable_container": true,
+        "background_color": "",
+        "contain_background": false,
+        "container_border_radius": 0,
+        "container_border_radius_mobile": 0,
+        "gap": 0,
+        "gap_mobile": 0,
+        "align_items": "stretch",
+        "align_items_mobile": "stretch",
+        "justify_content": "flex-start",
+        "justify_content_mobile": "flex-start",
+        "min_height": 0,
+        "min_height_unit": "px",
+        "min_height_mobile": 0,
+        "min_height_unit_mobile": "px",
+        "padding_top": 8,
+        "padding_bottom": 24,
+        "padding_left": 28,
+        "padding_top_mobile": 4,
+        "padding_bottom_mobile": 16,
+        "padding_left_mobile": 16,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_horizontal_mobile": 0
+      }
+    },
+    "main": {
+      "type": "tr-section-collection-main",
+      "blocks": {
+        "product-card": {
+          "type": "_tr-block-product-card-root",
+          "static": true,
+          "settings": {
+            "product": "",
+            "max_width": 0,
+            "max_width_mobile": 0
+          },
+          "blocks": {
+            "product_card_media_1": {
+              "type": "_tr-block-product-card-media",
+              "settings": {
+                "hover_image": false,
+                "image_size": 144,
+                "image_size_mobile": 112
+              },
+              "blocks": {}
+            },
+            "product_card_content_1": {
+              "type": "_tr-block-product-card-content",
+              "settings": {
+                "title_price_row": false,
+                "padding_vertical": 8,
+                "padding": 16,
+                "gap": 8,
+                "padding_vertical_mobile": 8,
+                "padding_mobile": 16,
+                "gap_mobile": 8
+              },
+              "blocks": {
+                "product_card_title_1": {
+                  "type": "_tr-block-product-card-title",
+                  "settings": {
+                    "heading_tag": "h3",
+                    "font_family": "heading",
+                    "text_transform": "none",
+                    "font_size": 16,
+                    "font_size_mobile": 16
+                  },
+                  "blocks": {}
+                },
+                "product_card_form_1": {
+                  "type": "_tr-block-product-card-form",
+                  "settings": {
+                    "action_style": "inherit",
+                    "show_price": true,
+                    "swatch_size": 14,
+                    "price_size": 20,
+                    "gap": 12,
+                    "swatch_size_mobile": 14,
+                    "price_size_mobile": 20,
+                    "gap_mobile": 12
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "product_card_title_1",
+                "product_card_form_1"
+              ]
+            }
+          },
+          "block_order": [
+            "product_card_media_1",
+            "product_card_content_1"
+          ]
+        }
+      },
+      "settings": {
+        "columns_desktop": 4,
+        "mobile_two_columns": true,
+        "grid_gap_x": 20,
+        "grid_gap_y": 24,
+        "grid_gap_x_mobile": 16,
+        "grid_gap_y_mobile": 16,
+        "products_per_page": 12,
+        "pagination_type": "load_more",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_horizontal": 28,
+        "padding_horizontal_mobile": 16,
+        "show_filters": true,
+        "filters_show_active_count": true,
+        "filters_applied_labels": false,
+        "show_sorting": true,
+        "toolbar_layout": "compact",
+        "toolbar_chips": true
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "collection_links",
+    "main"
+  ]
+}

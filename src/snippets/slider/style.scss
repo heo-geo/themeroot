@@ -1,0 +1,236 @@
+@use '../../scss/mixins/mq';
+@use '../../scss/functions/units';
+@use '../../scss/abstracts/spacing';
+
+.Slider {
+  // A slide's width as Swiper computes it; `100%` resolves where it's used.
+  // Swiper switches to the desktop values at 768px (media-tablet).
+  --slider-slide-w: calc(
+    (100% - (var(--slider-spv-mobile, 1) - 1) * var(--slider-gap-mobile, 0px)) /
+      var(--slider-spv-mobile, 1)
+  );
+
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding-top: var(--slider-pt, 0px);
+  padding-bottom: var(--slider-pb, 0px);
+
+  // Recommendations with no results hide the whole slider, title included.
+  &[hidden] {
+    display: none;
+  }
+
+  @include mq.media-tablet {
+    --slider-slide-w: calc(
+      (100% - (var(--slider-spv, 3) - 1) * var(--slider-gap, 0px)) /
+        var(--slider-spv, 3)
+    );
+  }
+
+  // Before Swiper runs, lay the hidden slides out at their final width so the
+  // block already has its loaded height and doesn't jump on init.
+  &:not(:global(.is-ready)) :global(.swiper-wrapper) {
+    gap: var(--slider-gap-mobile, 0px);
+
+    @include mq.media-tablet {
+      gap: var(--slider-gap, 0px);
+    }
+
+    > * {
+      flex: 0 0 var(--slider-slide-w);
+      min-width: 0;
+    }
+
+    > :only-child {
+      flex-basis: min(100%, var(--slider-single-max-width-mobile, 320px));
+      margin-inline: auto;
+
+      @include mq.media-tablet {
+        flex-basis: min(100%, var(--slider-single-max-width, 600px));
+      }
+    }
+  }
+
+  :global(.swiper) {
+    position: relative;
+  }
+
+  // Hidden until Swiper is ready; the skeleton beside it stays visible.
+  :global(.swiper-wrapper) {
+    visibility: hidden;
+    min-height: var(--slider-min-height-mobile, 0px);
+
+    @include mq.media-laptop {
+      min-height: var(
+        --slider-min-height,
+        var(--slider-min-height-mobile, 0px)
+      );
+    }
+  }
+
+  :global(.swiper-fade) > :global(.swiper-wrapper) > :global(.swiper-slide) {
+    pointer-events: none;
+    transition-property: opacity;
+  }
+
+  :global(.swiper-fade)
+    > :global(.swiper-wrapper)
+    > :global(.swiper-slide-active) {
+    pointer-events: auto;
+  }
+
+  :global(tr-product-card):global(.swiper-slide) {
+    height: auto;
+  }
+
+  &:global(.is-single-slide) {
+    :global(.swiper-wrapper) {
+      justify-content: center;
+    }
+
+    :global(.swiper-slide) {
+      inline-size: min(100%, var(--slider-single-max-width-mobile, 320px));
+      max-inline-size: min(100%, var(--slider-single-max-width-mobile, 320px));
+
+      @include mq.media-laptop {
+        inline-size: min(100%, var(--slider-single-max-width, 600px));
+        max-inline-size: min(100%, var(--slider-single-max-width, 600px));
+      }
+    }
+
+    // Literal .Slider__x: under &.is-single-slide, &__x would compile to
+    // .Slider.is-single-slide__x.
+    .Slider__rotation,
+    .Slider__navigation {
+      display: none;
+    }
+  }
+
+  // Safe to show before Swiper runs: the slides already sit at their final
+  // size and place (pre-init layout above).
+  // inherit, not visible: a slider in a closed mega menu must stay hidden.
+  &--no-placeholder :global(.swiper-wrapper) {
+    visibility: inherit;
+  }
+
+  // Inside .swiper, so it covers exactly the (pre-laid-out) slides.
+  &__skeleton {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    gap: var(--slider-gap-mobile, #{spacing.$xxsmall});
+    overflow: hidden;
+
+    &--desktop {
+      display: none;
+    }
+
+    @include mq.media-tablet {
+      gap: var(--slider-gap, #{spacing.$small});
+
+      &--mobile {
+        display: none;
+      }
+
+      &--desktop {
+        display: flex;
+      }
+    }
+  }
+
+  &__skeleton-item {
+    flex: 0 0 var(--slider-slide-w);
+    min-width: 0;
+  }
+
+  // :global: Product Card Mini's already-scoped class.
+  &:has(:global(.tr-block-product-card-mini-Root)) &__skeleton-item {
+    border-radius: units.rem-calc(12);
+  }
+
+  &:global(.is-ready) {
+    :global(.swiper-wrapper) {
+      visibility: inherit;
+    }
+
+    .Slider__skeleton {
+      display: none;
+    }
+
+    .Slider__navigation {
+      visibility: inherit;
+    }
+  }
+
+  &__navigation {
+    padding-top: spacing.$regular;
+    visibility: hidden;
+  }
+
+  &__rotation {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+
+    &:focus-visible {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0 0 spacing.$xxsmall;
+      overflow: visible;
+      clip: auto;
+      clip-path: none;
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  &[data-scrollbar='false'] {
+    // No z-index here: a stacking context would make mix-blend-mode arrows
+    // blend with an empty backdrop.
+    .Slider__navigation {
+      position: absolute;
+      inset: 0;
+      padding-top: 0;
+      pointer-events: none;
+    }
+
+    :global(.swiper-button-prev),
+    :global(.swiper-button-next) {
+      position: absolute;
+      top: 50%;
+      bottom: auto;
+      z-index: 2;
+      translate: 0 -50%;
+      pointer-events: auto;
+    }
+
+    :global(.swiper-button-prev) {
+      left: spacing.$small;
+      right: auto;
+    }
+
+    :global(.swiper-button-next) {
+      left: auto;
+      right: spacing.$small;
+    }
+  }
+
+  &__title {
+    margin: 0 0 units.rem-calc(14);
+    font-size: units.rem-calc(12);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+}

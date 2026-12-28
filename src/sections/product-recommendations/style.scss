@@ -1,0 +1,101 @@
+@use '../../scss/mixins/mq';
+@use '../../scss/mixins/typography';
+@use '../../scss/functions/units';
+@use '../../scss/abstracts/theme-colors' as colors;
+
+.Root {
+  max-width: var(--theme-container, 1512px);
+  margin-inline: auto;
+  padding: var(--product-recommendations-pt, 0) units.rem-calc(16)
+    var(--product-recommendations-pb, 0);
+
+  @include mq.media-tablet {
+    padding-inline: var(--product-recommendations-ph, 16px);
+  }
+
+  &__rail {
+    --rail-gap-mob: #{units.rem-calc(12)};
+    --rail-gap: #{units.rem-calc(20)};
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: units.rem-calc(16);
+    margin-bottom: units.rem-calc(16);
+  }
+
+  &__heading {
+    @include typography.font-heading;
+
+    margin: 0;
+    font-size: units.rem-calc(24);
+    line-height: 1;
+
+    @include mq.media-laptop {
+      font-size: units.rem-calc(36);
+    }
+  }
+
+  &__header-end {
+    display: flex;
+    align-items: center;
+    gap: units.rem-calc(20);
+  }
+
+  &__view-all {
+    color: inherit;
+    white-space: nowrap;
+    font-size: units.rem-calc(13);
+    font-weight: 700;
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: colors.$color-link-hover;
+    }
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &__arrows {
+    display: flex;
+    gap: units.rem-calc(8);
+  }
+
+  &__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: units.rem-calc(40);
+    height: units.rem-calc(40);
+    padding: 0;
+    border: 1px solid colors.$color-slider-arrow-border;
+    border-radius: 50%;
+    background: colors.$color-slider-arrow-bg;
+    color: colors.$color-slider-arrow-icon;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &__arrow-icon {
+    width: units.rem-calc(16);
+    height: units.rem-calc(16);
+
+    &--prev {
+      transform: rotate(180deg);
+    }
+  }
+}

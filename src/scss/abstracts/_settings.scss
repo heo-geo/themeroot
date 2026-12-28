@@ -1,0 +1,27 @@
+@use '../functions/units' as u;
+
+$container: var(--theme-container, #{u.rem-calc(1512)});
+// Theme settings › Layout › Page margin
+$gutter: var(--theme-gutter, #{u.rem-calc(28)});
+$gutter-mob: var(--theme-gutter-mob, #{u.rem-calc(16)});
+$card-image-ratio: var(--theme-card-image-ratio, 1);
+$card-radius: var(--theme-card-radius, #{u.rem-calc(8)});
+$card-image-fit: var(--theme-card-image-fit, cover);
+$card-image-padding: var(--theme-card-image-padding, 0px);
+$option-radius: var(--theme-option-radius, #{u.rem-calc(4)});
+$input-radius: var(--theme-input-radius, #{u.rem-calc(4)});
+
+$font-heading: var(--font-heading, system-ui, sans-serif);
+$font-heading-transform: var(--font-heading-transform, none);
+$font-heading-letter-spacing: var(--font-heading-letter-spacing, normal);
+$font-heading-line-height: var(--font-heading-line-height, 1.2);
+$font-body: var(--font-body, system-ui, sans-serif);
+$font-label: var(--font-label, #{$font-body});
+$font-label-transform: var(--font-label-transform, none);
+$font-label-letter-spacing: var(--font-label-letter-spacing, normal);
+
+$z-index-header: 10;
+$z-index-cart-drawer: 11;
+$z-index-nav-drawer: 12;
+$z-index-drawer: 13;
+$z-index-modal: 14;

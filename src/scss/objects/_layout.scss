@@ -1,0 +1,23 @@
+.o-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, 0);
+}
+
+.o-row {
+  display: flex;
+  align-items: center;
+  gap: var(--row-gap, 0);
+}
+
+.o-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cluster-gap, 0);
+}
+
+.o-list-reset {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

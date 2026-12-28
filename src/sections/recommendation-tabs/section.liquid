@@ -1,0 +1,168 @@
+{%- comment -%}
+  Two product rails behind tabs: "Selected for you" (product recommendations
+  for this product, or for the last product viewed elsewhere) and "Recently
+  viewed" (this shopper's browsing history). index.ts fills both rails and
+  removes a tab that has nothing to show.
+{%- endcomment -%}
+{% liquid
+  assign seed_product_id = ''
+  if product
+    assign seed_product_id = product.id
+  endif
+  assign rail_vars = '--rail-per-view: ' | append: section.settings.per_view | append: '; --rail-per-view-mob: ' | append: section.settings.per_view_mobile
+  assign rail_vars = rail_vars | append: '; --rail-gap: ' | append: section.settings.gap | append: 'px; --rail-gap-mob: ' | append: section.settings.gap | append: 'px'
+  assign root_class = '<% style.Root %>'
+  if section.settings.full_bleed
+    assign root_class = root_class | append: ' <% style.Root--bleed %>'
+  endif
+  if section.settings.square_corners
+    assign root_class = root_class | append: ' <% style.Root--square %>'
+  endif
+%}
+
+<div
+  class="{{ root_class }}"
+  style="<% fragments.css %>"
+  data-rail-tabs
+  data-product-id="{{ seed_product_id }}"
+  data-limit="{{ section.settings.products_to_show }}"
+  data-intent="{{ section.settings.intent }}"
+>
+  <tr-tabs class="<% style.Root__tabs %>">
+    <div
+      class="<% style.Root__list %> js-tabs-list"
+      role="tablist"
+      aria-label="{{ 'products.rail_tabs.label' | t | escape }}"
+      hidden
+    ></div>
+
+    {%- liquid
+      assign tab_ids = 'recommendations,recent' | split: ','
+    -%}
+    {%- for tab_id in tab_ids -%}
+      {%- liquid
+        if tab_id == 'recommendations'
+          assign tab_title = section.settings.recommendations_title
+        else
+          assign tab_title = section.settings.recent_title
+        endif
+      -%}
+      <div class="<% style.Root__tab %> js-tab" data-rail-tab="{{ tab_id }}">
+        <h2 class="<% style.Root__tab-heading %> js-tab-heading">{{ tab_title | escape }}</h2>
+        <div class="<% style.Root__panel %> js-tab-panel" id="RailTabs-{{ section.id }}-{{ tab_id }}">
+          <tr-scroll-rail class="scroll-rail <% style.Root__rail %>" style="{{ rail_vars }}" data-label="{{ tab_title | escape }}">
+            <ul class="scroll-rail__track" data-rail-track></ul>
+            <div class="<% style.Root__arrows %>">
+              <button type="button" class="<% style.Root__arrow %>" data-rail-prev aria-label="{{ 'accessibility.carousel.previous_slide' | t }}">
+                {%- render 'tr-snippet-icon-chevron', icon_class: '<% style.Root__arrow-icon %> <% style.Root__arrow-icon--prev %>' -%}
+              </button>
+              <button type="button" class="<% style.Root__arrow %>" data-rail-next aria-label="{{ 'accessibility.carousel.next_slide' | t }}">
+                {%- render 'tr-snippet-icon-chevron', icon_class: '<% style.Root__arrow-icon %>' -%}
+              </button>
+            </div>
+          </tr-scroll-rail>
+        </div>
+      </div>
+    {%- endfor -%}
+  </tr-tabs>
+</div>
+
+{% schema %}
+{
+  "name": "Recommendation tabs",
+  "tag": "section",
+  "class": "js-recommendation-tabs-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "\"Selected for you\" shows recommendations for this product, or, off product pages, for the last product the shopper viewed. \"Recently viewed\" comes from their browser. A tab with nothing to show is removed, and the section hides when both are empty."
+    },
+    {
+      "type": "text",
+      "id": "recommendations_title",
+      "label": "Recommendations tab",
+      "default": "Selected for you"
+    },
+    {
+      "type": "select",
+      "id": "intent",
+      "label": "Recommendation type",
+      "options": [
+        { "value": "related", "label": "Related" },
+        { "value": "complementary", "label": "Complementary (falls back to related)" }
+      ],
+      "default": "related"
+    },
+    {
+      "type": "text",
+      "id": "recent_title",
+      "label": "Recently viewed tab",
+      "default": "Recently viewed"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products per tab",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_bleed",
+      "label": "Edge to edge",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "square_corners",
+      "label": "Square card corners",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "per_view",
+      "label": "Products per view (desktop)",
+      "min": 2,
+      "max": 6,
+      "step": 0.5,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "per_view_mobile",
+      "label": "Products per view (mobile)",
+      "min": 1,
+      "max": 3,
+      "step": 0.1,
+      "default": 1.5
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between products",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "$fragment": "section-padding",
+      "var": "recommendation-tabs",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recommendation tabs",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

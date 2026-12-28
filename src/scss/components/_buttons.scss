@@ -1,0 +1,152 @@
+@use '../mixins/buttons' as btn;
+
+.btn {
+  @include btn.base();
+
+  &--primary {
+    @include btn.primary;
+  }
+  &--secondary {
+    @include btn.secondary;
+  }
+  &--text {
+    @include btn.text;
+  }
+  &--special {
+    @include btn.bracket;
+  }
+  &--bracket {
+    @include btn.bracket;
+  }
+  &--icon-text {
+    @include btn.text-with-icon;
+  }
+  &--round {
+    @include btn.round-icon;
+  }
+
+  &--primary {
+    font-size: var(--button-primary-font-size-mobile);
+    line-height: var(--button-primary-line-height-mobile);
+    padding-block: var(--button-primary-padding-block-mobile);
+    padding-inline: var(--button-primary-padding-inline-mobile);
+    border-width: var(--button-primary-border-width);
+    border-radius: var(--button-primary-border-radius);
+
+    @media screen and (min-width: 768px) {
+      font-size: var(--button-primary-font-size);
+      line-height: var(--button-primary-line-height);
+      padding-block: var(--button-primary-padding-block);
+      padding-inline: var(--button-primary-padding-inline);
+    }
+  }
+
+  &--secondary {
+    font-size: var(--button-secondary-font-size-mobile);
+    line-height: var(--button-secondary-line-height-mobile);
+    padding-block: var(--button-secondary-padding-block-mobile);
+    padding-inline: var(--button-secondary-padding-inline-mobile);
+    border-width: var(--button-secondary-border-width);
+    border-radius: var(--button-secondary-border-radius);
+
+    @media screen and (min-width: 768px) {
+      font-size: var(--button-secondary-font-size);
+      line-height: var(--button-secondary-line-height);
+      padding-block: var(--button-secondary-padding-block);
+      padding-inline: var(--button-secondary-padding-inline);
+    }
+  }
+
+  &--text {
+    font-size: var(--button-text-font-size-mobile);
+    line-height: var(--button-text-line-height-mobile);
+    padding-block: var(--button-text-padding-block-mobile);
+    padding-inline: var(--button-text-padding-inline-mobile);
+    border-width: var(--button-text-border-width);
+    border-radius: var(--button-text-border-radius);
+    // Underline offset derives from the line-height setting: from-font
+    // positioning ignores line-height.
+    text-underline-offset: calc(
+      (var(--button-text-line-height-mobile, 1.4) - 1) * 0.5em
+    );
+
+    @media screen and (min-width: 768px) {
+      font-size: var(--button-text-font-size);
+      line-height: var(--button-text-line-height);
+      padding-block: var(--button-text-padding-block);
+      padding-inline: var(--button-text-padding-inline);
+      text-underline-offset: calc(
+        (var(--button-text-line-height, 1.4) - 1) * 0.5em
+      );
+    }
+  }
+
+  &--special {
+    font-size: var(--button-special-font-size-mobile);
+    line-height: var(--button-special-line-height-mobile);
+    padding-block: var(--button-special-padding-block-mobile);
+    padding-inline: var(--button-special-padding-inline-mobile);
+    border-width: var(--button-special-border-width);
+    border-radius: var(--button-special-border-radius);
+
+    @media screen and (min-width: 768px) {
+      font-size: var(--button-special-font-size);
+      line-height: var(--button-special-line-height);
+      padding-block: var(--button-special-padding-block);
+      padding-inline: var(--button-special-padding-inline);
+    }
+  }
+
+  &--bracket {
+    font-size: var(--button-special-font-size-mobile);
+    line-height: var(--button-special-line-height-mobile);
+    padding-block: var(--button-special-padding-block-mobile);
+    padding-inline: var(--button-special-padding-inline-mobile);
+    border-width: var(--button-special-border-width);
+    border-radius: var(--button-special-border-radius);
+
+    @media screen and (min-width: 768px) {
+      font-size: var(--button-special-font-size);
+      line-height: var(--button-special-line-height);
+      padding-block: var(--button-special-padding-block);
+      padding-inline: var(--button-special-padding-inline);
+    }
+  }
+}
+
+.tab {
+  @include btn.tab();
+}
+
+// Accelerated checkout: wallet buttons sit in a closed shadow DOM and only
+// read Shopify's documented custom properties.
+shopify-accelerated-checkout,
+shopify-accelerated-checkout-cart {
+  --shopify-accelerated-checkout-button-block-size: var(
+    --button-accelerated-height,
+    44px
+  );
+  --shopify-accelerated-checkout-button-border-radius: var(
+    --button-accelerated-radius,
+    4px
+  );
+}
+
+.product-form {
+  // The unbranded "Buy it now" button is light DOM: it takes the theme button
+  // style picked in Theme settings > Buttons; three classes outrank Shopify's
+  // own rules, hover included.
+  &__payment-button.product-form__payment-button--primary
+    .shopify-payment-button__button--unbranded {
+    @extend .btn, .btn--primary;
+
+    width: 100%;
+  }
+
+  &__payment-button.product-form__payment-button--secondary
+    .shopify-payment-button__button--unbranded {
+    @extend .btn, .btn--secondary;
+
+    width: 100%;
+  }
+}

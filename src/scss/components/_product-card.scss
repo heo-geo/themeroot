@@ -1,0 +1,262 @@
+@use '../functions/units';
+@use '../mixins/mq';
+@use '../abstracts/theme-colors' as colors;
+@use '../mixins/typography' as typography;
+
+.product-card-media {
+  position: relative;
+
+  &__link {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__actions {
+    bottom: units.rem-calc(12);
+    position: absolute;
+    right: units.rem-calc(12);
+    z-index: 1;
+
+    // A wrapping error message needs the card's width to measure against.
+    &:has([data-error]) {
+      display: flex;
+      justify-content: flex-end;
+      left: units.rem-calc(12);
+    }
+
+    // Opacity only, so revealing the action never moves the layout.
+    @media (hover: hover) {
+      opacity: var(--theme-card-action-rest, 1);
+      transition: opacity 0.2s ease;
+
+      tr-product-card:hover &,
+      tr-product-card:focus-within &,
+      &:has([aria-busy='true'], [data-added='true'], [data-error]) {
+        opacity: 1;
+      }
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &__badge {
+    @include typography.font-label;
+
+    position: absolute;
+    top: units.rem-calc(12);
+    left: units.rem-calc(12);
+    z-index: 2;
+    padding: units.rem-calc(4) units.rem-calc(10);
+    border-radius: var(--theme-badge-radius, #{units.rem-calc(999)});
+    background: colors.$color-badge-sale-bg;
+    color: colors.$color-badge-sale-text;
+    font-size: units.rem-calc(11);
+    font-weight: 700;
+    line-height: 1.2;
+    pointer-events: none;
+
+    &--sold-out {
+      background: colors.$color-badge-sold-out-bg;
+      color: colors.$color-badge-sold-out-text;
+    }
+
+    // Outlined, so it never reads as the filled Sold out badge.
+    &--low-stock {
+      background: colors.$color-badge-low-stock-bg;
+      color: colors.$color-badge-low-stock-text;
+      box-shadow: inset 0 0 0 1px currentColor;
+    }
+
+    // Theme settings > Badges > Position; top-left is the base rule above.
+    &--top-right {
+      right: units.rem-calc(12);
+      left: auto;
+    }
+
+    // No bottom right: the quick add button sits there.
+    &--bottom-left {
+      top: auto;
+      bottom: units.rem-calc(12);
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}
+
+.product-card-action {
+  display: flex;
+  flex-direction: column;
+  gap: units.rem-calc(12);
+
+  &__button {
+    align-items: center;
+    border: 0;
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    font-weight: 600;
+    justify-content: center;
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    &--button,
+    &--icon {
+      background: colors.$color-card-action-bg;
+      color: colors.$color-card-action-text;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        max-width 0.2s ease;
+    }
+
+    &--button:not(:disabled):not([aria-disabled='true']):hover,
+    &--icon:not(:disabled):not([aria-disabled='true']):hover {
+      background: colors.$color-card-action-bg-hover;
+      color: colors.$color-card-action-text-hover;
+    }
+
+    &--button {
+      border-radius: units.rem-calc(4);
+      min-height: units.rem-calc(48);
+      padding: units.rem-calc(12) units.rem-calc(20);
+      width: 100%;
+    }
+
+    &--icon {
+      align-self: flex-end;
+      border-radius: units.rem-calc(24);
+      height: units.rem-calc(48);
+      max-width: units.rem-calc(48);
+      overflow: hidden;
+      padding: units.rem-calc(12);
+      white-space: nowrap;
+    }
+
+    &--icon > svg {
+      flex: 0 0 units.rem-calc(24);
+      height: units.rem-calc(24);
+      width: units.rem-calc(24);
+    }
+
+    &--icon:not(:disabled):not([aria-disabled='true']):hover,
+    &--icon[aria-busy='true'],
+    &--icon[data-added='true'],
+    &--icon:focus-visible {
+      max-width: units.rem-calc(200);
+    }
+
+    // A refusal ("only 2 left") is longer than a status: wrap, don't clip.
+    &--icon[data-error] {
+      height: auto;
+      min-height: units.rem-calc(48);
+      max-width: units.rem-calc(280);
+      white-space: normal;
+    }
+  }
+
+  &__button[data-error] {
+    outline: 2px solid var(--color-error, #b42318);
+    outline-offset: 2px;
+  }
+
+  &__button--icon &__label {
+    margin-left: 0;
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      margin-left 0.2s ease,
+      max-width 0.2s ease,
+      opacity 0.15s ease;
+  }
+
+  &__button--icon:not(:disabled):not([aria-disabled='true']):hover &__label,
+  &__button--icon[aria-busy='true'] &__label,
+  &__button--icon[data-added='true'] &__label,
+  &__button--icon:focus-visible &__label {
+    margin-left: units.rem-calc(8);
+    max-width: units.rem-calc(150);
+    opacity: 1;
+  }
+
+  &__button--icon[data-error] &__label {
+    margin-left: units.rem-calc(8);
+    max-width: none;
+    opacity: 1;
+    text-align: start;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__button--icon,
+    &__button--icon &__label {
+      transition: none;
+    }
+  }
+}
+
+.tr-block-product-card-price {
+  flex-wrap: wrap;
+
+  .product-form__price-from {
+    font-size: 0.75em;
+    font-weight: 400;
+  }
+
+  .product-form__unit-price {
+    flex-basis: 100%;
+  }
+}
+
+tr-product-card-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--product-form-gap-mob, #{units.rem-calc(12)});
+  min-width: 0;
+
+  @include mq.media-laptop {
+    gap: var(
+      --product-form-gap,
+      var(--product-form-gap-mob, #{units.rem-calc(12)})
+    );
+  }
+}
+
+.product-card-price-slot .product-form__price {
+  flex-wrap: wrap;
+  justify-content: inherit;
+}
+
+.product-card-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: units.rem-calc(6);
+  margin: 0;
+
+  &__dot {
+    width: var(--product-swatch-size-mob, #{units.rem-calc(14)});
+    height: var(--product-swatch-size-mob, #{units.rem-calc(14)});
+    border-radius: 50%;
+    background-position: center;
+    background-size: cover;
+    box-shadow: inset 0 0 0 1px colors.$color-card-swatch-edge;
+
+    @include mq.media-laptop {
+      width: var(--product-swatch-size, #{units.rem-calc(14)});
+      height: var(--product-swatch-size, #{units.rem-calc(14)});
+    }
+  }
+}

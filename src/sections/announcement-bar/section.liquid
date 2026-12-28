@@ -1,0 +1,128 @@
+{% liquid
+  assign css_vars = '--ab-pb-mob: ' | append: section.settings.padding_block_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --ab-pb: ' | append: section.settings.padding_block | append: 'px'
+  if section.settings.background_color != blank
+    assign css_vars = css_vars | append: '; --ab-bg: ' | append: section.settings.background_color
+  endif
+  if section.settings.text_color != blank
+    assign css_vars = css_vars | append: '; --ab-text: ' | append: section.settings.text_color
+  endif
+%}
+
+<div
+  class="<% style.Root %>{% if section.settings.full_width %} <% style.Root--full-width %>{% endif %}"
+  style="{{ css_vars }}"
+>
+  <div class="<% style.Root__inner %>">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "enabled_on": { "groups": ["header"] },
+  "limit": 1,
+  "tag": "div",
+  "class": "js-announcement-bar-section",
+  "max_blocks": 1,
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#e1e1e1"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width content",
+      "info": "Off keeps the slides and arrows within the theme container width.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_block",
+      "label": "Vertical padding",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_block_mobile",
+      "label": "Vertical padding",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [{ "type": "_tr-block-layout-slider" }],
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "blocks": [
+        {
+          "type": "_tr-block-layout-slider",
+          "settings": {
+            "custom_layout": true,
+            "custom_behavior": true,
+            "custom_controls": true,
+            "slides_per_view": 1,
+            "slides_per_view_mobile": 1,
+            "gap": 16,
+            "gap_mobile": 8,
+            "show_navigation": true,
+            "show_scrollbar": false,
+            "loop": true,
+            "autorotate": true,
+            "autorotate_speed": 4,
+            "arrow_icon": "chevron",
+            "arrow_show_border": false,
+            "arrow_opacity": 100,
+            "arrow_size": 20,
+            "padding_top": 8,
+            "padding_bottom": 8,
+            "show_loading_placeholder": false
+          },
+          "blocks": [
+            {
+              "type": "_tr-block-content-text",
+              "settings": {
+                "text": "<p><a href=\"/collections/all\" title=\"Shop now\">Free shipping on orders over $50</a></p>",
+                "alignment": "center",
+                "alignment_mobile": "center"
+              }
+            },
+            {
+              "type": "_tr-block-content-text",
+              "settings": {
+                "text": "<p>New arrivals every week</p>",
+                "alignment": "center",
+                "alignment_mobile": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

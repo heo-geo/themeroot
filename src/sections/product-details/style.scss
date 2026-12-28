@@ -1,0 +1,127 @@
+@use '../../scss/mixins/mq';
+@use '../../scss/functions/units';
+@use '../../scss/abstracts/theme-colors' as colors;
+
+.Root {
+  padding: var(--pd-pt-mob, 0) var(--pd-pr-mob, 16px) var(--pd-pb-mob, 0)
+    var(--pd-pl-mob, 16px);
+  background-color: var(--pd-bg, transparent);
+  color: var(--pd-text, inherit);
+
+  @include mq.media-tablet {
+    padding: var(--pd-pt, 0) var(--pd-pr, 56px) var(--pd-pb, 0)
+      var(--pd-pl, 56px);
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--pd-gap-mob, 24px);
+    max-width: var(--theme-container, 1512px);
+    margin-inline: auto;
+
+    @include mq.media-laptop {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: var(--pd-gap, 56px);
+    }
+  }
+
+  // <tr-tab-media> hides itself when neither the section nor the open tab
+  // has an image.
+  &__inner:has(> &__media[hidden]) {
+    @include mq.media-laptop {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__media {
+    position: relative;
+    display: block;
+    min-height: var(--pd-media-h-mob, 260px);
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--pd-media-radius, 4px);
+    background-color: colors.$color-card-image-background;
+
+    @include mq.media-laptop {
+      min-height: var(--pd-media-h, 440px);
+    }
+  }
+
+  &__media[hidden],
+  &__figure[hidden] {
+    display: none;
+  }
+
+  &__figure {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+
+  // Tab images arrive from the Tab block's template with global classes.
+  &__picture,
+  &__image,
+  &__figure :global(.tab-media__picture),
+  &__figure :global(.tab-media__image) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__image,
+  &__figure :global(.tab-media__image) {
+    object-fit: cover;
+  }
+}
+
+// The first tab brings its own image: keep the section's image hidden until
+// <tr-tab-media> runs, so it doesn't flash first.
+:global(:root.js)
+  .Root:has(
+    :global(tr-tabs .js-tab:not(.js-tab ~ .js-tab) > template.js-tab-media)
+  )
+  .Root__media:not(:global(.is-ready))
+  [data-tab-media-default] {
+  visibility: hidden;
+}
+
+.Root {
+  &__caption,
+  &__figure :global(.tab-media__caption) {
+    position: absolute;
+    bottom: units.rem-calc(16);
+    left: units.rem-calc(16);
+    max-width: calc(100% - #{units.rem-calc(32)});
+    padding: units.rem-calc(6) units.rem-calc(12);
+    border-radius: units.rem-calc(999);
+    background-color: var(--pd-caption-bg, #{colors.$color-bg-default});
+    color: var(--pd-caption-text, #{colors.$color-text-primary});
+    font-size: units.rem-calc(12);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  &--image-first-mobile &__media {
+    order: -1;
+
+    @include mq.media-laptop {
+      order: 0;
+    }
+  }
+
+  &--image-first &__media {
+    @include mq.media-laptop {
+      order: -1;
+    }
+  }
+}

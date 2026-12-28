@@ -1,0 +1,321 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "tr-section-builder",
+      "blocks": {
+        "heading_6": {
+          "type": "_tr-block-content-heading",
+          "settings": {
+            "text": "Themeroot",
+            "tag": "p",
+            "text_style": "label",
+            "color": "",
+            "font_size": 12,
+            "line_height": 1.4,
+            "alignment": "left",
+            "width": "100%",
+            "font_size_mobile": 12,
+            "line_height_mobile": 1.4,
+            "alignment_mobile": "left",
+            "width_mobile": "100%"
+          },
+          "blocks": {}
+        },
+        "heading_7": {
+          "type": "_tr-block-content-heading",
+          "settings": {
+            "text": "Library",
+            "tag": "h1",
+            "text_style": "heading",
+            "color": "",
+            "font_size": 104,
+            "line_height": 0.9,
+            "alignment": "left",
+            "width": "100%",
+            "font_size_mobile": 48,
+            "line_height_mobile": 0.9,
+            "alignment_mobile": "left",
+            "width_mobile": "100%"
+          },
+          "blocks": {}
+        },
+        "text_8": {
+          "type": "_tr-block-content-text",
+          "settings": {
+            "text": "<p>Every section and block of the theme, set up the way a store would use it. Pick a chapter.</p>",
+            "color": "",
+            "font_size": 20,
+            "line_height": 1.5,
+            "alignment": "left",
+            "max_width": 760,
+            "font_size_mobile": 17,
+            "line_height_mobile": 1.5,
+            "alignment_mobile": "left",
+            "max_width_mobile": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_6",
+        "heading_7",
+        "text_8"
+      ],
+      "name": "Intro",
+      "settings": {
+        "layout": "stack",
+        "enable_container": true,
+        "gap": 20,
+        "gap_mobile": 16,
+        "padding_top": 72,
+        "padding_bottom": 16,
+        "padding_left": 28,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 8,
+        "padding_left_mobile": 16
+      }
+    },
+    "library": {
+      "type": "tr-section-builder",
+      "blocks": {
+        "group_12": {
+          "type": "_tr-block-layout-simple-group",
+          "settings": {
+            "direction": "column",
+            "align_items": "flex-start",
+            "justify_content": "flex-start",
+            "gap": 16,
+            "width": "100%",
+            "max_width": 0,
+            "enable_mobile_layout": true,
+            "direction_mobile": "column",
+            "align_items_mobile": "flex-start",
+            "justify_content_mobile": "flex-start",
+            "gap_mobile": 12,
+            "width_mobile": "100%"
+          },
+          "blocks": {
+            "heading_9": {
+              "type": "_tr-block-content-heading",
+              "settings": {
+                "text": "Themeroot library",
+                "tag": "p",
+                "text_style": "label",
+                "color": "",
+                "font_size": 12,
+                "line_height": 1.4,
+                "alignment": "left",
+                "width": "100%",
+                "font_size_mobile": 12,
+                "line_height_mobile": 1.4,
+                "alignment_mobile": "left",
+                "width_mobile": "100%"
+              },
+              "blocks": {}
+            },
+            "heading_10": {
+              "type": "_tr-block-content-heading",
+              "settings": {
+                "text": "Chapters",
+                "tag": "h2",
+                "text_style": "heading",
+                "color": "",
+                "font_size": 64,
+                "line_height": 0.9,
+                "alignment": "left",
+                "width": "100%",
+                "font_size_mobile": 40,
+                "line_height_mobile": 0.9,
+                "alignment_mobile": "left",
+                "width_mobile": "100%"
+              },
+              "blocks": {}
+            },
+            "text_11": {
+              "type": "_tr-block-content-text",
+              "settings": {
+                "text": "<p>Products and their pages, banners and heroes, feature sections, modals, full pages built only from blocks, and the style guide.</p>",
+                "color": "",
+                "font_size": 18,
+                "line_height": 1.5,
+                "alignment": "left",
+                "max_width": 680,
+                "font_size_mobile": 16,
+                "line_height_mobile": 1.5,
+                "alignment_mobile": "left",
+                "max_width_mobile": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading_9",
+            "heading_10",
+            "text_11"
+          ]
+        },
+        "tiles_13": {
+          "type": "_tr-block-collection-links",
+          "settings": {
+            "columns": 4,
+            "gap": 12,
+            "mobile_layout": "grid",
+            "columns_mobile": 1,
+            "gap_mobile": 8,
+            "image_ratio": "16 / 9",
+            "tile_radius": 0,
+            "image_padding": 10,
+            "tile_background": "",
+            "label_size": 15,
+            "label_uppercase": false,
+            "label_position": "overlay",
+            "label_style": "pill",
+            "hover_zoom": true,
+            "text_color": "",
+            "enable_custom_colors": false,
+            "custom_text_color": "",
+            "custom_background_color": "",
+            "custom_border_color": "",
+            "custom_hover_text_color": "",
+            "custom_hover_background_color": "",
+            "custom_hover_border_color": "",
+            "active_outline_width": 2,
+            "active_color": "",
+            "active_underline": false,
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0,
+            "accessibility_label": "Library"
+          },
+          "blocks": {
+            "products": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "image": "shopify://shop_images/photo-1645266729222-17cd32e06fd0_6b5e65f5-e5b7-4bd8-9d93-932d4b6c50c1.jpg",
+                "image_fit": "cover",
+                "label": "Products →",
+                "link": "/pages/library?view=sl-products"
+              },
+              "blocks": {}
+            },
+            "banners": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "image": "shopify://shop_images/photo-1685328403755-de1d57e12e63_f12c1069-62e5-4497-b281-4a3377a1e040.jpg",
+                "image_fit": "cover",
+                "label": "Banners & heroes →",
+                "link": "/pages/library?view=sl-banners"
+              },
+              "blocks": {}
+            },
+            "features": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "image": "shopify://shop_images/photo-1619708443838-df616a72bb74.jpg",
+                "image_fit": "cover",
+                "label": "Feature sections →",
+                "link": "/pages/library?view=sl-features"
+              },
+              "blocks": {}
+            },
+            "collection": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "image": "shopify://shop_images/photo-1727061180303-d91cdeca6f9c.jpg",
+                "image_fit": "cover",
+                "label": "Collection page →",
+                "link": "shopify://collections/all"
+              },
+              "blocks": {}
+            },
+            "content": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "image": "shopify://shop_images/photo-1599670998937-441a3a74b2f1.jpg",
+                "image_fit": "cover",
+                "label": "Content page →",
+                "link": "shopify://pages/about"
+              },
+              "blocks": {}
+            },
+            "faq": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "image": "shopify://shop_images/photo-1580058572462-98e2c0e0e2f0.jpg",
+                "image_fit": "cover",
+                "label": "FAQ page →",
+                "link": "shopify://pages/faq"
+              },
+              "blocks": {}
+            },
+            "modals": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "image": "shopify://shop_images/photo-1737666636073-f15d9762cf83.jpg",
+                "image_fit": "cover",
+                "label": "Modals →",
+                "link": "/pages/library?view=sl-modals"
+              },
+              "blocks": {}
+            },
+            "styleguide": {
+              "type": "_tr-block-collection-box",
+              "settings": {
+                "image": "shopify://shop_images/photo-1603808033192-082d6919d3e1.jpg",
+                "image_fit": "cover",
+                "label": "Style guide →",
+                "link": "/pages/library?view=styleguide"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "products",
+            "banners",
+            "features",
+            "modals",
+            "collection",
+            "content",
+            "faq",
+            "styleguide"
+          ]
+        }
+      },
+      "block_order": [
+        "group_12",
+        "tiles_13"
+      ],
+      "name": "Library",
+      "settings": {
+        "layout": "stack",
+        "enable_container": true,
+        "gap": 32,
+        "gap_mobile": 24,
+        "padding_top": 96,
+        "padding_bottom": 120,
+        "padding_left": 28,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 56,
+        "padding_left_mobile": 16
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "library"
+  ]
+}

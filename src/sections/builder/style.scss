@@ -1,0 +1,279 @@
+@use '../../scss/abstracts/settings';
+@use '../../scss/abstracts/spacing';
+@use '../../scss/mixins/mq';
+@use '../../scss/functions/units';
+
+@mixin section-padding {
+  padding-block-start: var(--section-pt-mob, 0px);
+  padding-block-end: var(--section-pb-mob, 0px);
+  padding-inline-start: var(--section-pl-mob, 0px);
+  padding-inline-end: var(--section-pr-mob, 0px);
+
+  @include mq.media-laptop {
+    padding-block-start: var(--section-pt, var(--section-pt-mob, 0px));
+    padding-block-end: var(--section-pb, var(--section-pb-mob, 0px));
+    padding-inline-start: var(--section-pl, var(--section-pl-mob, 0px));
+    padding-inline-end: var(--section-pr, var(--section-pr-mob, 0px));
+  }
+}
+
+.wrapper {
+  display: block;
+  width: 100%;
+}
+
+.root {
+  @include section-padding;
+
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--section-mt-mob, 0px);
+  margin-block-end: var(--section-mb-mob, 0px);
+  margin-inline: var(--section-mx-mob, 0px);
+  min-height: var(--section-min-h-mob, 0px);
+  background-color: var(--section-bg, transparent);
+
+  @include mq.media-laptop {
+    margin-block-start: var(--section-mt, var(--section-mt-mob, 0px));
+    margin-block-end: var(--section-mb, var(--section-mb-mob, 0px));
+    margin-inline: var(--section-mx, var(--section-mx-mob, 0px));
+    min-height: var(--section-min-h, var(--section-min-h-mob, 0px));
+  }
+
+  &[data-contain-background='true'] {
+    padding: 0;
+
+    > .content--stack,
+    > .content--columns,
+    > .hero {
+      @include section-padding;
+    }
+
+    > .content--stack,
+    > .content--columns {
+      overflow: hidden;
+    }
+  }
+}
+
+.content {
+  &--stack,
+  &--columns {
+    max-width: var(--section-container, none);
+    margin-inline: auto;
+    width: 100%;
+    flex: 1;
+    background-color: var(--section-content-bg, transparent);
+    border-radius: var(--container-radius-mob, 0px);
+    align-items: var(--content-align-items-mob, stretch);
+    justify-content: var(--content-justify-content-mob, flex-start);
+
+    @include mq.media-laptop {
+      border-radius: var(--container-radius, var(--container-radius-mob, 0px));
+      align-items: var(
+        --content-align-items,
+        var(--content-align-items-mob, stretch)
+      );
+      justify-content: var(
+        --content-justify-content,
+        var(--content-justify-content-mob, flex-start)
+      );
+    }
+  }
+
+  &--stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--content-gap-mob, 0px);
+
+    @include mq.media-laptop {
+      gap: var(--content-gap, var(--content-gap-mob, 0px));
+    }
+  }
+
+  &--columns {
+    display: flex;
+    flex-direction: var(--content-columns-dir-mob, column);
+    gap: var(--content-gap-mob, 0px);
+
+    @include mq.media-laptop {
+      flex-direction: var(
+        --content-columns-dir,
+        var(--content-columns-dir-mob, row)
+      );
+      gap: var(--content-gap, var(--content-gap-mob, 0px));
+    }
+
+    // A leaf block (e.g. button) sets --column-flex on itself to keep its size.
+    > * {
+      flex: var(--column-flex, 1);
+      min-width: 0;
+    }
+  }
+}
+
+// The hero's background spans the page; the container only constrains its
+// content, unless the background is contained too.
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  margin-inline: auto;
+
+  .root[data-contain-background='true'] > & {
+    max-width: var(--section-container, none);
+  }
+  border-radius: var(--hero-radius-mob, 0px);
+
+  @include mq.media-laptop {
+    border-radius: var(--hero-radius, var(--hero-radius-mob, 0px));
+  }
+
+  // Below the content, which forms no stacking context so adaptive arrows blend.
+  &__media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    picture,
+    img,
+    video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  // Overlay style fades: full color behind the text, nearly clear beyond it.
+  &__overlay--fade-left,
+  &__overlay--fade-bottom {
+    --hero-overlay-mid: color-mix(
+      in srgb,
+      var(--hero-overlay-color) 60%,
+      transparent
+    );
+    --hero-overlay-end: color-mix(
+      in srgb,
+      var(--hero-overlay-color) 5%,
+      transparent
+    );
+  }
+
+  &__overlay--fade-left {
+    background-image: linear-gradient(
+      to right,
+      var(--hero-overlay-color) 0%,
+      var(--hero-overlay-mid) 45%,
+      var(--hero-overlay-end) 100%
+    );
+  }
+
+  &__overlay--fade-bottom {
+    background-image: linear-gradient(
+      to top,
+      var(--hero-overlay-color) 0%,
+      var(--hero-overlay-mid) 45%,
+      var(--hero-overlay-end) 100%
+    );
+  }
+
+  &__content-wrapper {
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: var(--section-container, none);
+    margin-inline: auto;
+    padding: units.rem-calc(spacing.$regular) settings.$gutter-mob;
+
+    @include mq.media-laptop {
+      padding: units.rem-calc(spacing.$xlarge) settings.$gutter;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--content-gap-mob, 0px);
+    width: 100%;
+
+    @include mq.media-laptop {
+      gap: var(--content-gap, var(--content-gap-mob, 0px));
+    }
+  }
+
+  // CSS only, from the first paint: content never waits on a script to show
+  &__content--fade,
+  &__content--fade-up {
+    @media (prefers-reduced-motion: no-preference) {
+      > * {
+        animation: tr-builder-hero-entrance var(--hero-entrance-duration, 0.5s)
+          cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+    }
+  }
+
+  &__content--fade-up {
+    --hero-entrance-shift: #{units.rem-calc(16)};
+  }
+
+  // Capped at the sixth block so a long hero doesn't keep the visitor waiting
+  &__content--stagger > * {
+    @for $i from 2 through 6 {
+      &:nth-child(#{$i}) {
+        animation-delay: ($i - 1) * 120ms;
+      }
+    }
+
+    &:nth-child(n + 7) {
+      animation-delay: 600ms;
+    }
+  }
+}
+
+@keyframes tr-builder-hero-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hero-entrance-shift, 0));
+  }
+}
+
+.hero {
+  &__controls {
+    position: absolute;
+    bottom: units.rem-calc(spacing.$regular);
+    right: units.rem-calc(spacing.$regular);
+    z-index: 3;
+
+    @include mq.media-laptop {
+      bottom: units.rem-calc(spacing.$medium);
+      right: units.rem-calc(spacing.$medium);
+    }
+  }
+
+  &__video--desktop {
+    display: none;
+
+    @include mq.media-laptop {
+      display: block;
+    }
+  }
+
+  &__video--mobile {
+    display: block;
+
+    @include mq.media-laptop {
+      display: none;
+    }
+  }
+}

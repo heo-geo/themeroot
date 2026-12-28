@@ -1,0 +1,683 @@
+---
+import '@fontsource-variable/inter'
+import '@fontsource-variable/space-grotesk'
+import '@fontsource-variable/jetbrains-mono'
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+const url = (path: string) => `${base}${path}`
+const REPO = 'https://github.com/heo-geo/themeroot'
+const PREVIEW = 'https://themeroot.myshopify.com/'
+const description =
+  'A Shopify Online Store 2.0 starter theme built for people and coding agents.'
+
+const features = [
+  {
+    title: 'Fast by default',
+    body: 'Each section ships its own script, loaded as it nears the viewport. Styles are scoped per section, block and snippet at build time.',
+    tag: 'Rolldown · Preact · import map',
+  },
+  {
+    title: 'A block library',
+    body: '50 theme blocks and 28 sections, shown on real pages: products, banners, features, FAQ, contact and a Style Guide of every token.',
+    tag: 'pnpm new block content/quote',
+  },
+  {
+    title: 'Commerce without JS first',
+    body: 'A native product form enhanced through the Section Rendering API, server-rendered filters, a cart drawer with thresholds, gifts and upsells.',
+    tag: '{% form "product" %}',
+  },
+  {
+    title: 'Rules the build enforces',
+    body: 'Conventions, design tokens and schema changes are checked, so a change can’t silently reset a merchant’s saved settings.',
+    tag: 'pnpm check:conventions · schema-diff',
+  },
+  {
+    title: 'Tooling for coding agents',
+    body: 'One instruction file for Claude Code and Codex, workflow commands, a decision log, and a local MCP server that knows the theme graph.',
+    tag: 'theme_lookup · verify_pages',
+  },
+  {
+    title: 'Standard Events',
+    body: 'Apps and Shopify Sidekick drive the theme through the public spec; internals stay free to change behind it.',
+    tag: 'shopify:product:select',
+  },
+]
+
+const shots = [
+  {
+    src: 'screenshots/home-desktop.jpg',
+    title: 'Home',
+    note: 'hero and two-row header',
+    alt: 'The home page: a hero reading The Library over a photo, under the two-row header',
+  },
+  {
+    src: 'screenshots/library-chapters.jpg',
+    title: 'Library',
+    note: 'chapter tiles',
+    alt: 'Library chapter tiles with product photos',
+  },
+  {
+    src: 'screenshots/feature-sections.jpg',
+    title: 'Feature sections',
+    note: 'hotspots, sliders, tabs',
+    alt: 'The feature sections page heading',
+  },
+]
+
+const docs = [
+  { title: 'Getting started', body: 'Requirements, setup and store pages', href: 'getting-started/' },
+  { title: 'Architecture', body: 'The build, the push and the section loader', href: 'architecture/' },
+  { title: 'Feature guide', body: 'A section, block or element, step by step', href: 'feature-guide/' },
+  { title: 'Patterns', body: 'Overlays, cart, forms, React islands', href: 'patterns/overlays/' },
+  { title: 'Accessibility', body: 'ARIA patterns for interactive UI', href: 'a11y/' },
+  { title: 'Decision log', body: 'What was chosen, why, and what wasn’t', href: 'intelligence/decisions/' },
+  { title: 'AI workflow', body: 'Commands and the MCP servers', href: 'ai-workflow/' },
+  { title: 'Code style', body: 'TypeScript, React and SCSS', href: 'code-style/' },
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Themeroot — Shopify starter theme</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content="Themeroot" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(url('screenshots/home-desktop.jpg'), Astro.site)} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <script is:inline>
+      // Same choice as the docs pages' theme switch (Starlight stores it here).
+      const stored = localStorage.getItem('starlight-theme')
+      const dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <nav class="wrap nav" aria-label="Main">
+        <a class="brand" href={base}>
+          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="1" y="1" width="24" height="24" rx="6" fill="var(--ink)"></rect>
+            <path d="M8 9h10M13 9v9M13 18l-4 3M13 18l4 3" stroke="var(--bg)" stroke-width="2" fill="none" stroke-linecap="round"></path>
+          </svg>
+          Themeroot
+        </a>
+        <a class="nav-link" href={url('getting-started/')}>Docs</a>
+        <a class="nav-link" href={url('architecture/')}>Architecture</a>
+        <a class="nav-link" href={url('patterns/overlays/')}>Patterns</a>
+        <a class="nav-link" href={url('ai-workflow/')}>AI workflow</a>
+        <a class="btn btn-outline btn-small" href={REPO}>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="currentColor" d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"></path>
+          </svg>
+          GitHub
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="wrap hero">
+        <div class="hero-text">
+          <p class="pill">Shopify Online Store 2.0 · MIT licensed</p>
+          <h1>A Shopify starter theme built for people and coding agents</h1>
+          <p class="lead">
+            Write TypeScript, Preact and scoped SCSS in <code>src/</code>. The build compiles it
+            into the theme Shopify expects, checks the conventions, and an MCP server tells agents
+            what already exists.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href={url('getting-started/')}>Get started</a>
+            <a class="btn btn-outline" href={PREVIEW}>Live preview</a>
+            <a class="btn btn-outline" href={REPO}>View on GitHub</a>
+          </div>
+          <p class="note">
+            The live preview is a development store: enter the password <code>themeroot</code>.
+          </p>
+        </div>
+        <figure class="browser">
+          <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img
+            src={url(shots[0].src)}
+            alt={shots[0].alt}
+            width="1440"
+            height="900"
+            fetchpriority="high"
+          />
+        </figure>
+      </section>
+
+      <section class="wrap quick" aria-labelledby="quick-start">
+        <div class="code">
+          <div class="code-bar">
+            <h2 id="quick-start">Quick start</h2>
+            <button class="btn-copy" type="button" data-copy="quick-start-code">Copy</button>
+          </div>
+          <pre id="quick-start-code"><span class="c"># pinned Node, pnpm and Shopify CLI</span>
+mise install
+pnpm install &amp;&amp; pnpm build
+cp .env.example .env    <span class="c"># your Theme Access token</span>
+cp shopify.theme.toml.example shopify.theme.toml
+pnpm dev                <span class="c"># compile on save, push to a dev theme</span>
+pnpm new section hero --js</pre>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap section">
+          <h2>Everything a client theme needs, already wired</h2>
+          <p class="sub">
+            Fork it, run <code>pnpm rename-prefix acme</code>, and start from working sections
+            instead of a blank folder.
+          </p>
+          <ul class="cards" role="list">
+            {
+              features.map((f) => (
+                <li class="card">
+                  <h3>{f.title}</h3>
+                  <p>{f.body}</p>
+                  <code>{f.tag}</code>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap section">
+        <h2>Ships with a block library</h2>
+        <p class="sub">
+          The templates show every block working together on a real page. Swap in a store's own
+          content in the Theme Editor, or <a href={PREVIEW}>open the live preview</a>{' '}
+          (password: <code>themeroot</code>).
+        </p>
+        <ul class="shots" role="list">
+          {
+            shots.map((s) => (
+              <li>
+                <figure>
+                  <img src={url(s.src)} alt={s.alt} width="1440" height="900" loading="lazy" />
+                  <figcaption>
+                    <strong>{s.title}</strong> <span>{s.note}</span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="wrap section docs-index">
+        <h2>Read the docs</h2>
+        <ul class="docs" role="list">
+          {
+            docs.map((d) => (
+              <li>
+                <a href={url(d.href)}>
+                  <span class="docs-title">{d.title} →</span>
+                  <span class="docs-body">{d.body}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-row">
+        <span class="foot-copy">Themeroot · MIT License · © 2026 Heorhii Terentiev</span>
+        <a href={REPO}>GitHub</a>
+        <a href={url('contributing/')}>Contributing</a>
+        <a href={url('security/')}>Security</a>
+      </div>
+    </footer>
+
+    <script>
+      for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+        button.addEventListener('click', async () => {
+          const source = document.getElementById(button.dataset.copy ?? '')
+          const text = (source?.textContent ?? '')
+            .split('\n')
+            .filter((line) => !line.trim().startsWith('#'))
+            .map((line) => line.replace(/\s+#.*$/, ''))
+            .join('\n')
+          try {
+            await navigator.clipboard.writeText(text)
+            button.textContent = 'Copied'
+          } catch {
+            button.textContent = 'Copy failed'
+          }
+          setTimeout(() => (button.textContent = 'Copy'), 2000)
+        })
+      }
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #ffffff;
+    --ink: #111418;
+    --muted: #566070;
+    --line: #e3e6ea;
+    --panel: #f6f7f9;
+    --code: #f8f9fb;
+    --accent: #2557d6;
+    --on-accent: #ffffff;
+    --heading: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
+    --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    --bg: #0f1115;
+    --ink: #e8eaed;
+    --muted: #a0a8b2;
+    --line: #272b33;
+    --panel: #151820;
+    --code: #12151b;
+    --accent: #7ea1ff;
+    --on-accent: #0f1115;
+    color-scheme: dark;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 'Inter Variable', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  :is(a, button):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  code {
+    font: 0.875em var(--mono);
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--heading);
+    margin: 0;
+  }
+
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    padding: 8px 16px;
+    background: var(--accent);
+    color: var(--on-accent);
+    border-radius: 8px;
+  }
+
+  .skip:focus {
+    top: 16px;
+  }
+
+  .wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-inline: 24px;
+  }
+
+  .bar {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+    padding-block: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto;
+    font: 600 19px/1 var(--heading);
+  }
+
+  .nav-link {
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 720px) {
+    .nav-link:not(:first-of-type) {
+      display: none;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .btn-small {
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .btn-primary:hover {
+    color: var(--on-accent);
+    filter: brightness(1.08);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--line);
+  }
+
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+    padding-block: 72px 40px;
+  }
+
+  .hero-text {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+
+  .pill {
+    display: inline-block;
+    margin: 0 0 16px;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    margin: 24px 0 0;
+    max-width: 34em;
+    font-size: 18px;
+    color: var(--muted);
+  }
+
+  .lead code {
+    color: var(--ink);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .note {
+    margin: 16px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .note code {
+    color: var(--ink);
+  }
+
+  .browser {
+    flex: 1 1 560px;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    box-shadow: 0 24px 60px -24px rgb(0 0 0 / 35%);
+  }
+
+  .browser-bar {
+    display: flex;
+    gap: 6px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .browser-bar span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--line);
+  }
+
+  .quick {
+    padding-block: 24px 72px;
+  }
+
+  .code {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--code);
+  }
+
+  .code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .code-bar h2 {
+    font: 400 14px/1.4 'Inter Variable', system-ui, sans-serif;
+    color: var(--muted);
+  }
+
+  .btn-copy {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink);
+    font: 500 13px 'Inter Variable', sans-serif;
+    cursor: pointer;
+  }
+
+  .code pre {
+    margin: 0;
+    padding: 20px;
+    overflow-x: auto;
+    font: 14px/1.75 var(--mono);
+  }
+
+  .code .c {
+    color: var(--muted);
+  }
+
+  .band {
+    border-block: 1px solid var(--line);
+    background: var(--panel);
+  }
+
+  .section {
+    padding-block: 72px;
+  }
+
+  .section h2 {
+    font-size: clamp(28px, 3.5vw, 36px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .sub {
+    max-width: 40em;
+    margin: 12px 0 40px;
+    color: var(--muted);
+  }
+
+  .sub a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  [role='list'] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+  }
+
+  .card h3 {
+    margin-bottom: 8px;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .card p {
+    margin: 0 0 16px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .card code {
+    font-size: 13px;
+    color: var(--accent);
+  }
+
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 20px;
+  }
+
+  .shots figure {
+    margin: 0;
+  }
+
+  .shots img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .shots figcaption {
+    margin-top: 10px;
+    font-size: 15px;
+  }
+
+  .shots figcaption span {
+    color: var(--muted);
+  }
+
+  .docs-index {
+    padding-top: 0;
+  }
+
+  .docs-index h2 {
+    margin-bottom: 24px;
+  }
+
+  .docs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+    border-top: 1px solid var(--line);
+  }
+
+  .docs a {
+    display: block;
+    height: 100%;
+    padding: 20px 20px 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .docs-title {
+    display: block;
+    font-weight: 600;
+  }
+
+  .docs-body {
+    display: block;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .foot {
+    border-top: 1px solid var(--line);
+  }
+
+  .foot-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding-block: 28px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .foot-copy {
+    margin-right: auto;
+  }
+</style>

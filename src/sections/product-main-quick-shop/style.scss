@@ -1,0 +1,40 @@
+@use '../../scss/functions/units';
+@use '../../scss/abstracts/theme-colors' as colors;
+
+.Section {
+  display: block;
+}
+
+.Root {
+  display: flex;
+  flex-direction: column;
+  gap: units.rem-calc(24);
+  padding: units.rem-calc(24);
+
+  &__media {
+    min-width: 0;
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(16);
+  }
+
+  &__title {
+    font-size: units.rem-calc(24);
+    margin: 0;
+  }
+
+  &__details-link {
+    align-self: flex-start;
+    font-size: units.rem-calc(14);
+    color: colors.$color-link;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: colors.$color-link-hover;
+    }
+  }
+}

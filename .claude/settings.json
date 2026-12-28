@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./examples/**)"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "chrome-devtools",
+    "shopify-dev-mcp",
+    "themeroot"
+  ],
+  "enabledPlugins": {
+    "figma@claude-plugins-official": true,
+    "shopify-ai-toolkit@claude-plugins-official": true
+  }
+}

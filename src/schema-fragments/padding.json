@@ -1,0 +1,64 @@
+{
+  "description": "Independent-side padding for one breakpoint (the canonical padding shape) — use it once under each breakpoint's header. CSS: --<var>-pt/-pb/-pl/-pr, with -mob for mobile.",
+  "params": {
+    "var": null,
+    "breakpoint": "desktop",
+    "max": 80,
+    "step": 4,
+    "default_vertical": 0,
+    "default_horizontal": 0,
+    "visible_if": ""
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top$id_suffix",
+      "label": "Padding top",
+      "min": 0,
+      "max": "$max",
+      "step": "$step",
+      "unit": "px",
+      "default": "$default_vertical",
+      "visible_if": "$visible_if"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom$id_suffix",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": "$max",
+      "step": "$step",
+      "unit": "px",
+      "default": "$default_vertical",
+      "visible_if": "$visible_if"
+    },
+    {
+      "type": "range",
+      "id": "padding_left$id_suffix",
+      "label": "Padding left",
+      "min": 0,
+      "max": "$max",
+      "step": "$step",
+      "unit": "px",
+      "default": "$default_horizontal",
+      "visible_if": "$visible_if"
+    },
+    {
+      "type": "range",
+      "id": "padding_right$id_suffix",
+      "label": "Padding right",
+      "min": 0,
+      "max": "$max",
+      "step": "$step",
+      "unit": "px",
+      "default": "$default_horizontal",
+      "visible_if": "$visible_if"
+    }
+  ],
+  "css": [
+    "--$var-pt$css_suffix: {{ $settings.padding_top$id_suffix }}px;",
+    "--$var-pb$css_suffix: {{ $settings.padding_bottom$id_suffix }}px;",
+    "--$var-pl$css_suffix: {{ $settings.padding_left$id_suffix }}px;",
+    "--$var-pr$css_suffix: {{ $settings.padding_right$id_suffix }}px;"
+  ]
+}

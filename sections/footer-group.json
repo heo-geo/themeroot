@@ -1,0 +1,724 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "tr_section_builder_9GX7tx": {
+      "type": "tr-section-builder",
+      "blocks": {
+        "tr_block_layout_divider_DMMjjE": {
+          "type": "_tr-block-layout-divider",
+          "name": "Divider",
+          "settings": {
+            "orientation": "horizontal",
+            "orientation_mobile": "same_as_desktop",
+            "line_style": "solid",
+            "color": "#757575",
+            "opacity": 10,
+            "dash_length": 8,
+            "dash_gap": 8,
+            "dash_length_mobile": 8,
+            "dash_gap_mobile": 8,
+            "dot_size": 4,
+            "dot_gap": 8,
+            "dot_size_mobile": 4,
+            "dot_gap_mobile": 8,
+            "max_width": 0,
+            "vertical_width": 4,
+            "margin": 0,
+            "max_width_mobile": 0,
+            "vertical_width_mobile": 4,
+            "margin_mobile": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "tr_block_layout_divider_DMMjjE"
+      ],
+      "name": "Custom section",
+      "settings": {
+        "layout": "stack",
+        "columns_direction": "row",
+        "columns_direction_mobile": "column",
+        "media_type": "image",
+        "image_alt_text": "",
+        "video_autoplay": true,
+        "video_loop": true,
+        "show_video_controls": true,
+        "section_height": 825,
+        "section_height_mobile": 600,
+        "hero_border_radius": 0,
+        "hero_border_radius_mobile": 0,
+        "content_max_width": 760,
+        "content_max_width_mobile": 760,
+        "content_align_h": "center",
+        "content_align_v": "center",
+        "text_align": "center",
+        "content_entrance": "none",
+        "content_entrance_duration": 0.5,
+        "content_entrance_stagger": true,
+        "enable_overlay": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 40,
+        "overlay_style": "solid",
+        "enable_container": true,
+        "background_color": "",
+        "contain_background": false,
+        "container_border_radius": 0,
+        "container_border_radius_mobile": 0,
+        "gap": 0,
+        "gap_mobile": 0,
+        "align_items": "stretch",
+        "align_items_mobile": "stretch",
+        "justify_content": "flex-start",
+        "justify_content_mobile": "flex-start",
+        "min_height": 0,
+        "min_height_unit": "px",
+        "min_height_mobile": 0,
+        "min_height_unit_mobile": "px",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_left": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "margin_horizontal_mobile": 0
+      }
+    },
+    "footer": {
+      "type": "tr-section-footer",
+      "blocks": {
+        "footer-newsletter": {
+          "type": "_tr-block-email-signup",
+          "static": true,
+          "settings": {
+            "provider": "shopify",
+            "klaviyo_list_id": "",
+            "klaviyo_source": "Website signup form",
+            "label": "Email",
+            "placeholder": "Enter email",
+            "customer_tags": "newsletter",
+            "max_width": 0,
+            "submit_label": "Join",
+            "button_style": "primary",
+            "description": "<p>By subscribing you provide consent to receive updates from our company</p>",
+            "marketing_consent_enabled": false,
+            "marketing_consent_text": "I agree to receive marketing emails.",
+            "invalid_configuration_message": "Review the highlighted fields and try again.",
+            "invalid_email_message": "Enter a valid email address.",
+            "required_message": "This field is required.",
+            "redirecting_message": "Your details are valid. Redirecting you to the security check.",
+            "submitting_message": "Subscribing…",
+            "submission_error_message": "We couldn't submit your details. Please try again.",
+            "submission_success_message": "Thanks for subscribing."
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "newsletter_title": "Sign up to our newsletter",
+        "newsletter_text": "",
+        "main_menu": "footer",
+        "legal_menu": "",
+        "show_logo": true,
+        "logo": "",
+        "logo_size": "full",
+        "logo_tint": true,
+        "show_social": true,
+        "show_follow_on_shop": true,
+        "show_payment_icons": true,
+        "copyright_text": "All rights reserved.",
+        "background_color": "",
+        "text_color": "",
+        "border_color": "",
+        "padding_top": 80,
+        "padding_top_mobile": 40,
+        "padding_bottom": 32,
+        "padding_bottom_mobile": 24
+      }
+    },
+    "cart_drawer": {
+      "type": "tr-section-cart-drawer",
+      "blocks": {
+        "threshold": {
+          "type": "_tr-block-cart-threshold",
+          "settings": {
+            "title": "",
+            "based_on": "total",
+            "show_when_empty": false,
+            "show_labels": true,
+            "bar_height": 4,
+            "track_color": "",
+            "fill_color": "",
+            "text_color": "",
+            "note_color": "",
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "padding_left": 0,
+            "padding_right": 0,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 0,
+            "padding_left_mobile": 0,
+            "padding_right_mobile": 0
+          },
+          "blocks": {
+            "tier_shipping": {
+              "type": "_tr-block-cart-threshold-tier",
+              "settings": {
+                "threshold": 75,
+                "label": "Free shipping",
+                "before_text": "[remaining] away from free shipping",
+                "goal_text": "Free shipping from [threshold]",
+                "after_text": "You've unlocked free shipping!",
+                "gift_product": ""
+              },
+              "blocks": {}
+            },
+            "tier_gift": {
+              "type": "_tr-block-cart-threshold-tier",
+              "settings": {
+                "threshold": 150,
+                "label": "Free gift",
+                "before_text": "[remaining] away from a free gift",
+                "goal_text": "A free gift from [threshold]",
+                "after_text": "You've unlocked a free gift!",
+                "gift_product": "ribbed-knit-beanie-gift"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "tier_shipping",
+            "tier_gift"
+          ]
+        }
+      },
+      "block_order": [
+        "threshold"
+      ],
+      "settings": {
+        "show_note": true,
+        "note_label": "",
+        "show_discount_input": true,
+        "checkout_show_total": true,
+        "show_view_cart": true,
+        "show_share_cart": true,
+        "empty_text": "",
+        "empty_link_label": "Shop now",
+        "empty_link": "",
+        "empty_show_best_sellers": true,
+        "empty_collection_heading": "Best sellers",
+        "empty_products_limit": 3,
+        "upsell_position": "side",
+        "enable_upsell_best_sellers": true,
+        "upsell_best_sellers_heading": "You may also like",
+        "upsell_best_sellers_collection": "best-sellers",
+        "enable_upsell_recommendations": true,
+        "upsell_recommendations_heading": "Frequently bought together",
+        "upsell_recommendations_intent": "complementary",
+        "enable_upsell_recently_viewed": true,
+        "upsell_recently_viewed_heading": "Recently viewed",
+        "upsell_products_limit": 6,
+        "upsell_background": "",
+        "upsell_text_color": "",
+        "upsell_mobile_background": "",
+        "upsell_mobile_text_color": "",
+        "upsell_card_background": "",
+        "upsell_card_text_color": "",
+        "upsell_button_background": "",
+        "upsell_button_text_color": "",
+        "upsell_title_font": "heading",
+        "upsell_title_uppercase": false,
+        "discount_text_color": "",
+        "discount_background": "",
+        "discount_amount_color": ""
+      }
+    },
+    "modals": {
+      "type": "tr-section-modals",
+      "name": "Modals",
+      "settings": {},
+      "blocks": {
+        "newsletter": {
+          "type": "_tr-block-overlay-modal",
+          "settings": {
+            "modal_id": "newsletter",
+            "title": "Newsletter sign-up",
+            "width": 520,
+            "border_radius": 0
+          },
+          "blocks": {
+            "label": {
+              "type": "_tr-block-content-heading",
+              "settings": {
+                "text": "Newsletter",
+                "tag": "p",
+                "text_style": "label",
+                "color": "",
+                "font_size": 12,
+                "line_height": 1.4,
+                "alignment": "left",
+                "width": "100%",
+                "font_size_mobile": 12,
+                "line_height_mobile": 1.4,
+                "alignment_mobile": "left",
+                "width_mobile": "100%"
+              },
+              "blocks": {}
+            },
+            "title": {
+              "type": "_tr-block-content-heading",
+              "settings": {
+                "text": "New drops, first",
+                "tag": "p",
+                "text_style": "heading",
+                "color": "",
+                "font_size": 36,
+                "line_height": 1.1,
+                "alignment": "left",
+                "width": "100%",
+                "font_size_mobile": 30,
+                "line_height_mobile": 1.1,
+                "alignment_mobile": "left",
+                "width_mobile": "100%"
+              },
+              "blocks": {}
+            },
+            "text": {
+              "type": "_tr-block-content-text",
+              "settings": {
+                "text": "<p>One email a month with new arrivals and restocks.</p>",
+                "color": "",
+                "font_size": 16,
+                "line_height": 1.5,
+                "alignment": "left",
+                "max_width": 0,
+                "font_size_mobile": 15,
+                "line_height_mobile": 1.5,
+                "alignment_mobile": "left",
+                "max_width_mobile": 0
+              },
+              "blocks": {}
+            },
+            "form": {
+              "type": "_tr-block-email-signup",
+              "settings": {
+                "provider": "shopify",
+                "klaviyo_list_id": "",
+                "klaviyo_source": "Website signup form",
+                "label": "Email",
+                "placeholder": "Enter email",
+                "customer_tags": "newsletter, modal",
+                "max_width": 0,
+                "submit_label": "Sign up",
+                "button_style": "primary",
+                "description": "<p>By subscribing you provide consent to receive updates from our company</p>",
+                "marketing_consent_enabled": false,
+                "marketing_consent_text": "I agree to receive marketing emails.",
+                "invalid_configuration_message": "Review the highlighted fields and try again.",
+                "invalid_email_message": "Enter a valid email address.",
+                "required_message": "This field is required.",
+                "redirecting_message": "Your details are valid. Redirecting you to the security check.",
+                "submitting_message": "Subscribing…",
+                "submission_error_message": "We couldn't submit your details. Please try again.",
+                "submission_success_message": "Thanks for subscribing."
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "label",
+            "title",
+            "text",
+            "form"
+          ]
+        },
+        "size_guide": {
+          "type": "_tr-block-overlay-modal",
+          "settings": {
+            "modal_id": "size-guide",
+            "title": "Size guide",
+            "width": 600,
+            "border_radius": 0
+          },
+          "blocks": {
+            "label": {
+              "type": "_tr-block-content-heading",
+              "settings": {
+                "text": "Apparel",
+                "tag": "p",
+                "text_style": "label",
+                "color": "",
+                "font_size": 12,
+                "line_height": 1.4,
+                "alignment": "left",
+                "width": "100%",
+                "font_size_mobile": 12,
+                "line_height_mobile": 1.4,
+                "alignment_mobile": "left",
+                "width_mobile": "100%"
+              },
+              "blocks": {}
+            },
+            "title": {
+              "type": "_tr-block-content-heading",
+              "settings": {
+                "text": "Size guide",
+                "tag": "p",
+                "text_style": "heading",
+                "color": "",
+                "font_size": 36,
+                "line_height": 1.1,
+                "alignment": "left",
+                "width": "100%",
+                "font_size_mobile": 30,
+                "line_height_mobile": 1.1,
+                "alignment_mobile": "left",
+                "width_mobile": "100%"
+              },
+              "blocks": {}
+            },
+            "text": {
+              "type": "_tr-block-content-text",
+              "settings": {
+                "text": "<p>Measured flat across the garment, in centimetres.</p><ul><li><strong>S</strong>: chest 96, length 68</li><li><strong>M</strong>: chest 102, length 70</li><li><strong>L</strong>: chest 108, length 72</li><li><strong>XL</strong>: chest 114, length 74</li></ul><p>Between two sizes? Take the larger one for a relaxed fit.</p>",
+                "color": "",
+                "font_size": 16,
+                "line_height": 1.5,
+                "alignment": "left",
+                "max_width": 0,
+                "font_size_mobile": 15,
+                "line_height_mobile": 1.5,
+                "alignment_mobile": "left",
+                "max_width_mobile": 0
+              },
+              "blocks": {}
+            },
+            "ask": {
+              "type": "_tr-block-content-button",
+              "settings": {
+                "label": "Ask about fit",
+                "link": "#theme-modal-contact",
+                "open_in_new_tab": false,
+                "style": "secondary",
+                "enable_custom_colors": false
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "label",
+            "title",
+            "text",
+            "ask"
+          ]
+        },
+        "shop_look": {
+          "type": "_tr-block-overlay-modal",
+          "settings": {
+            "modal_id": "shop-the-look",
+            "title": "Shop the look",
+            "width": 1040,
+            "border_radius": 0
+          },
+          "blocks": {
+            "label": {
+              "type": "_tr-block-content-heading",
+              "settings": {
+                "text": "Shop the look",
+                "tag": "p",
+                "text_style": "label",
+                "color": "",
+                "font_size": 12,
+                "line_height": 1.4,
+                "alignment": "left",
+                "width": "100%",
+                "font_size_mobile": 12,
+                "line_height_mobile": 1.4,
+                "alignment_mobile": "left",
+                "width_mobile": "100%"
+              },
+              "blocks": {}
+            },
+            "title": {
+              "type": "_tr-block-content-heading",
+              "settings": {
+                "text": "Caps for every day",
+                "tag": "p",
+                "text_style": "heading",
+                "color": "",
+                "font_size": 36,
+                "line_height": 1.1,
+                "alignment": "left",
+                "width": "100%",
+                "font_size_mobile": 30,
+                "line_height_mobile": 1.1,
+                "alignment_mobile": "left",
+                "width_mobile": "100%"
+              },
+              "blocks": {}
+            },
+            "slider": {
+              "type": "_tr-block-layout-product-slider",
+              "settings": {
+                "product_source": "collection",
+                "collection": "caps",
+                "recommendations_intent": "complementary",
+                "recommendations_title": "Pairs well with",
+                "recommendations_card_style": "small",
+                "card_button_custom_colors": false,
+                "card_button_background": "",
+                "card_button_icon": "",
+                "card_button_background_hover": "",
+                "card_button_icon_hover": "",
+                "products_limit": 6,
+                "custom_layout": true,
+                "slides_per_view": 3.5,
+                "slides_per_view_mobile": 1.5,
+                "gap": 16,
+                "gap_mobile": 8,
+                "single_slide_max_width": 600,
+                "single_slide_max_width_mobile": 320,
+                "custom_behavior": false,
+                "transition_effect": "slide",
+                "transition_duration": 300,
+                "loop": false,
+                "autorotate": false,
+                "autorotate_speed": 3,
+                "custom_controls": true,
+                "show_navigation": false,
+                "show_scrollbar": true,
+                "arrow_icon": "arrow",
+                "arrow_adaptive_color": false,
+                "arrow_show_border": false,
+                "arrow_opacity": 100,
+                "arrow_size": 26,
+                "arrow_icon_size": 0,
+                "enable_custom_colors": false,
+                "custom_arrow_icon_color": "",
+                "custom_arrow_background_color": "",
+                "custom_arrow_border_color": "",
+                "custom_scrollbar_track_color": "",
+                "custom_scrollbar_drag_color": "",
+                "show_loading_placeholder": true,
+                "min_height": 0,
+                "min_height_mobile": 0,
+                "padding_top": 0,
+                "padding_bottom": 0,
+                "accessibility_label": "Shop the look"
+              },
+              "blocks": {
+                "product-card": {
+                  "type": "_tr-block-product-card-root",
+                  "static": true,
+                  "settings": {
+                    "product": "",
+                    "max_width": 0,
+                    "max_width_mobile": 0
+                  },
+                  "blocks": {
+                    "tr_block_product_card_media_hrXa9z": {
+                      "type": "_tr-block-product-card-media",
+                      "settings": {
+                        "hover_image": false,
+                        "image_size": 176,
+                        "image_size_mobile": 140
+                      },
+                      "blocks": {}
+                    },
+                    "tr_block_product_card_content_TLmtn7": {
+                      "type": "_tr-block-product-card-content",
+                      "settings": {
+                        "title_price_row": false,
+                        "padding_vertical": 8,
+                        "padding": 16,
+                        "gap": 8,
+                        "padding_vertical_mobile": 8,
+                        "padding_mobile": 16,
+                        "gap_mobile": 8
+                      },
+                      "blocks": {
+                        "tr_block_product_card_title_3Gne8N": {
+                          "type": "_tr-block-product-card-title",
+                          "settings": {
+                            "heading_tag": "h3",
+                            "font_family": "heading",
+                            "text_transform": "none",
+                            "font_size": 16,
+                            "font_size_mobile": 16
+                          },
+                          "blocks": {}
+                        },
+                        "tr_block_product_card_form_4rX8Ar": {
+                          "type": "_tr-block-product-card-form",
+                          "settings": {
+                            "action_style": "inherit",
+                            "show_price": true,
+                            "swatch_size": 14,
+                            "price_size": 20,
+                            "gap": 12,
+                            "swatch_size_mobile": 14,
+                            "price_size_mobile": 20,
+                            "gap_mobile": 12
+                          },
+                          "blocks": {}
+                        }
+                      },
+                      "block_order": [
+                        "tr_block_product_card_title_3Gne8N",
+                        "tr_block_product_card_form_4rX8Ar"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "tr_block_product_card_media_hrXa9z",
+                    "tr_block_product_card_content_TLmtn7"
+                  ]
+                }
+              },
+              "block_order": []
+            }
+          },
+          "block_order": [
+            "label",
+            "title",
+            "slider"
+          ]
+        },
+        "contact": {
+          "type": "_tr-block-overlay-modal",
+          "settings": {
+            "modal_id": "contact",
+            "title": "Ask a question",
+            "width": 600,
+            "border_radius": 0
+          },
+          "blocks": {
+            "label": {
+              "type": "_tr-block-content-heading",
+              "settings": {
+                "text": "Contact",
+                "tag": "p",
+                "text_style": "label",
+                "color": "",
+                "font_size": 12,
+                "line_height": 1.4,
+                "alignment": "left",
+                "width": "100%",
+                "font_size_mobile": 12,
+                "line_height_mobile": 1.4,
+                "alignment_mobile": "left",
+                "width_mobile": "100%"
+              },
+              "blocks": {}
+            },
+            "title": {
+              "type": "_tr-block-content-heading",
+              "settings": {
+                "text": "Ask a question",
+                "tag": "p",
+                "text_style": "heading",
+                "color": "",
+                "font_size": 36,
+                "line_height": 1.1,
+                "alignment": "left",
+                "width": "100%",
+                "font_size_mobile": 30,
+                "line_height_mobile": 1.1,
+                "alignment_mobile": "left",
+                "width_mobile": "100%"
+              },
+              "blocks": {}
+            },
+            "text": {
+              "type": "_tr-block-content-text",
+              "settings": {
+                "text": "<p>Your message goes to the store’s contact email.</p>",
+                "color": "",
+                "font_size": 16,
+                "line_height": 1.5,
+                "alignment": "left",
+                "max_width": 0,
+                "font_size_mobile": 15,
+                "line_height_mobile": 1.5,
+                "alignment_mobile": "left",
+                "max_width_mobile": 0
+              },
+              "blocks": {}
+            },
+            "form": {
+              "type": "_tr-block-contact-form",
+              "settings": {
+                "submit_label": "Send message",
+                "border_radius": 0
+              },
+              "blocks": {
+                "email": {
+                  "type": "_tr-block-contact-email-field",
+                  "settings": {
+                    "width": "100%"
+                  }
+                },
+                "name": {
+                  "type": "_tr-block-contact-field",
+                  "settings": {
+                    "field_type": "text",
+                    "label": "Name",
+                    "notification_key": "name",
+                    "width": "100%"
+                  }
+                },
+                "message": {
+                  "type": "_tr-block-contact-field",
+                  "settings": {
+                    "field_type": "textarea",
+                    "label": "Message",
+                    "notification_key": "body",
+                    "required": true
+                  }
+                }
+              },
+              "block_order": [
+                "email",
+                "name",
+                "message"
+              ]
+            }
+          },
+          "block_order": [
+            "label",
+            "title",
+            "text",
+            "form"
+          ]
+        }
+      },
+      "block_order": [
+        "newsletter",
+        "size_guide",
+        "shop_look",
+        "contact"
+      ]
+    }
+  },
+  "order": [
+    "tr_section_builder_9GX7tx",
+    "footer",
+    "cart_drawer",
+    "modals"
+  ]
+}

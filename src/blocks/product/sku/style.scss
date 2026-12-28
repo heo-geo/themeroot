@@ -1,0 +1,24 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  padding: var(--sku-pt-mob, 0) var(--sku-pr-mob, 0) var(--sku-pb-mob, 0)
+    var(--sku-pl-mob, 0);
+  border: var(--sku-border-width-mob, 0) solid
+    var(--sku-border-color, currentColor);
+  border-radius: var(--sku-radius-mob, 0);
+
+  @include mq.media-laptop {
+    padding: var(--sku-pt, 0) var(--sku-pr, 0) var(--sku-pb, 0) var(--sku-pl, 0);
+    border-width: var(--sku-border-width, 0);
+    border-radius: var(--sku-radius, 0);
+  }
+}
+
+.Root {
+  display: block;
+  font-size: 0.875rem;
+
+  &[hidden] {
+    display: none;
+  }
+}

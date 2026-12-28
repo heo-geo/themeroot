@@ -1,0 +1,311 @@
+{% liquid
+  assign body_id = 'ArticleBody-' | append: section.id
+  assign author_image = article.metafields.tr_theme.author_image.value
+  assign author_initial = article.author | slice: 0, 1
+  assign word_count = article.content | strip_html | split: ' ' | size
+  assign read_minutes = word_count | divided_by: 200.0 | ceil
+  if read_minutes < 1
+    assign read_minutes = 1
+  endif
+  assign share_url = shop.url | append: article.url | url_encode
+  assign share_title = article.title | url_encode
+%}
+
+<div class="<% style.Root %>" style="<% fragments.css %>">
+  <div class="<% style.Root__container %>">
+    <div class="<% style.Root__columns %>">
+
+      <div class="<% style.Root__header %>">
+        {% if section.settings.meta_style == 'line' %}
+          <nav class="<% style.Root__crumbs %>" aria-label="{{ 'general.breadcrumbs.label' | t }}">
+            <ol class="<% style.Root__crumbs-list %>" role="list">
+              <li><a href="{{ blog.url }}">{{ blog.title }}</a></li>
+              {% if article.tags.size > 0 %}
+                <li><a href="{{ blog.url }}/tagged/{{ article.tags.first | handleize }}">{{ article.tags.first }}</a></li>
+              {% endif %}
+            </ol>
+          </nav>
+        {% else %}
+          <a href="{{ blog.url }}" class="<% style.Root__back %>">
+            <span aria-hidden="true">&larr;</span> {{ 'blogs.article.back_to_blog' | t }}
+          </a>
+        {% endif %}
+
+        <h1 class="<% style.Root__title %>">{{ article.title }}</h1>
+
+        {% if section.settings.meta_style == 'line' %}
+          <p class="<% style.Root__meta %>">
+            <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'month_day_year' }}</time>
+            <span aria-hidden="true">·</span>
+            {{ 'blogs.article.read_time' | t: minutes: read_minutes }}
+            {% if article.author != blank %}
+              <span aria-hidden="true">·</span>
+              {{ 'blogs.article.words_by' | t: author: article.author }}
+            {% endif %}
+          </p>
+        {% else %}
+        <div class="<% style.Root__byline %>">
+          <span class="<% style.Root__avatar %>">
+            {% if author_image %}
+              {% render 'tr-snippet-picture', desktop: author_image, alt: article.author, loading: 'lazy', widths: '120,80', sizes: '40px', classImg: '<% style.Root__avatar-image %>' %}
+            {% else %}
+              <span class="<% style.Root__avatar-fallback %>" aria-hidden="true">{{ author_initial }}</span>
+            {% endif %}
+          </span>
+          <span class="<% style.Root__byline-text %>">
+            <span class="<% style.Root__author %>">{{ article.author }}</span>
+            <time class="<% style.Root__date %>" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+              {{ article.published_at | date: format: 'month_day_year' }}
+            </time>
+          </span>
+        </div>
+        {% endif %}
+
+        {% if section.settings.show_image and article.image %}
+          {% assign article_image_alt = article.image.alt | default: article.title %}
+          <figure class="<% style.Root__media %>">
+            {% render 'tr-snippet-picture',
+              desktop: article.image,
+              alt: article_image_alt,
+              widths: '1600,1200,900,600,400',
+              loading: 'eager',
+              fetch_priority: 'high',
+              classImg: '<% style.Root__media-image %>'
+            %}
+            {% if section.settings.show_caption and article.image.alt != blank %}
+              <figcaption class="<% style.Root__caption %>">{{ article.image.alt }}</figcaption>
+            {% endif %}
+          </figure>
+        {% endif %}
+      </div>
+
+      <div class="<% style.Toc %>" data-toc>
+        
+        <nav aria-label="{{ 'blogs.article.on_this_page' | t }}">
+          <p class="<% style.Toc__heading %>">{{ 'blogs.article.on_this_page' | t }}</p>
+          <ul class="<% style.Toc__list %>" data-toc-list></ul>
+        </nav>
+      </div>
+
+      <div id="{{ body_id }}" class="<% style.Root__body %> o-rte" data-article-body>
+        {{ article.content }}
+      </div>
+
+      <div class="<% style.Root__footer %>">
+        {% if section.settings.show_tags and article.tags.size > 0 %}
+          <ul class="<% style.Root__tags %>" role="list" aria-label="{{ 'blogs.article.tags' | t }}">
+            {% for tag in article.tags %}
+              <li>
+                <a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="<% style.Root__tag %>">{{ tag }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if section.settings.show_share %}
+          <ul class="<% style.Root__share %>" role="list" aria-label="{{ 'blogs.article.share' | t }}">
+            <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}" target="_blank" rel="noopener">Facebook<span class="visually-hidden"> ({{ 'accessibility.new_window' | t }})</span></a></li>
+            <li><a href="https://x.com/intent/post?url={{ share_url }}&text={{ share_title }}" target="_blank" rel="noopener">X<span class="visually-hidden"> ({{ 'accessibility.new_window' | t }})</span></a></li>
+            <li><a href="https://pinterest.com/pin/create/button/?url={{ share_url }}&description={{ share_title }}" target="_blank" rel="noopener">Pinterest<span class="visually-hidden"> ({{ 'accessibility.new_window' | t }})</span></a></li>
+          </ul>
+        {% endif %}
+
+        {% if section.settings.show_prev_next %}
+          {% if blog.previous_article or blog.next_article %}
+            <nav class="<% style.Root__pager %>" aria-label="{{ 'blogs.article.more_articles' | t }}">
+              {% if blog.previous_article %}
+                <a href="{{ blog.previous_article.url }}" class="<% style.Root__pager-link %>" rel="prev">
+                  <span class="<% style.Root__pager-label %>">{{ 'blogs.article.previous' | t }}</span>
+                  {{ blog.previous_article.title }}
+                </a>
+              {% endif %}
+              {% if blog.next_article %}
+                <a href="{{ blog.next_article.url }}" class="<% style.Root__pager-link %> <% style.Root__pager-link--next %>" rel="next">
+                  <span class="<% style.Root__pager-label %>">{{ 'blogs.article.next' | t }}</span>
+                  {{ blog.next_article.title }}
+                </a>
+              {% endif %}
+            </nav>
+          {% endif %}
+        {% endif %}
+
+        {% if blog.comments_enabled? %}
+          {% render 'tr-snippet-pagination-styles' %}
+          <div class="<% style.Comments %>" id="Comments-{{ article.id }}">
+            <h2 class="<% style.Comments__title %>">
+              {{ 'blogs.article.comments' | t: count: article.comments_count }}
+            </h2>
+
+            {% paginate article.comments by section.settings.comments_per_page %}
+              {% if article.comments.size > 0 %}
+                <ol class="<% style.Comments__list %>" role="list">
+                  {% for comment in article.comments %}
+                    <li class="<% style.Comments__item %>" id="{{ comment.id }}">
+                      <p class="<% style.Comments__meta %>">
+                        <strong>{{ comment.author }}</strong>
+                        <time datetime="{{ comment.created_at | date: '%Y-%m-%d' }}">
+                          {{- comment.created_at | date: format: 'month_day_year' -}}
+                        </time>
+                      </p>
+                      <div class="o-rte">{{ comment.content }}</div>
+                    </li>
+                  {% endfor %}
+                </ol>
+                {% render 'tr-snippet-pagination', paginate: paginate %}
+              {% endif %}
+            {% endpaginate %}
+
+            {% form 'new_comment', article, class: '<% style.Comments__form %>' %}
+              {% assign form_error_id = 'CommentErrors-' | append: article.id %}
+              <h3 class="<% style.Comments__form-title %>">{{ 'blogs.article.comment_form_title' | t }}</h3>
+
+              {% if form.posted_successfully? %}
+                <p class="<% style.Comments__notice %>" role="status">
+                  {% if blog.moderated? %}
+                    {{ 'blogs.article.success_moderated' | t }}
+                  {% else %}
+                    {{ 'blogs.article.success' | t }}
+                  {% endif %}
+                </p>
+              {% endif %}
+
+              {% if form.errors %}
+                <div class="<% style.Comments__errors %>" id="{{ form_error_id }}" role="alert">
+                  {{ form.errors | default_errors }}
+                </div>
+              {% endif %}
+
+              <div class="<% style.Comments__fields %>">
+                <div class="<% style.Comments__field %>">
+                  <label for="CommentAuthor-{{ article.id }}">{{ 'blogs.article.name' | t }}</label>
+                  <input
+                    id="CommentAuthor-{{ article.id }}"
+                    class="<% style.Comments__control %>"
+                    type="text"
+                    name="comment[author]"
+                    value="{{ form.author }}"
+                    autocomplete="name"
+                    required
+                    {% if form.errors contains 'author' %}
+                      aria-invalid="true" aria-describedby="{{ form_error_id }}"
+                    {% endif %}
+                  >
+                </div>
+                <div class="<% style.Comments__field %>">
+                  <label for="CommentEmail-{{ article.id }}">{{ 'blogs.article.email' | t }}</label>
+                  <input
+                    id="CommentEmail-{{ article.id }}"
+                    class="<% style.Comments__control %>"
+                    type="email"
+                    name="comment[email]"
+                    value="{{ form.email }}"
+                    autocomplete="email"
+                    spellcheck="false"
+                    autocapitalize="off"
+                    required
+                    {% if form.errors contains 'email' %}
+                      aria-invalid="true" aria-describedby="{{ form_error_id }}"
+                    {% endif %}
+                  >
+                </div>
+              </div>
+              <div class="<% style.Comments__field %>">
+                <label for="CommentBody-{{ article.id }}">{{ 'blogs.article.message' | t }}</label>
+                <textarea
+                  id="CommentBody-{{ article.id }}"
+                  class="<% style.Comments__control %>"
+                  name="comment[body]"
+                  rows="5"
+                  required
+                  {% if form.errors contains 'body' %}
+                    aria-invalid="true" aria-describedby="{{ form_error_id }}"
+                  {% endif %}
+                >{{ form.body }}</textarea>
+              </div>
+              {% if blog.moderated? %}
+                <p class="<% style.Comments__hint %>">{{ 'blogs.article.moderated' | t }}</p>
+              {% endif %}
+              <button type="submit" class="btn btn--primary">{{ 'blogs.article.post' | t }}</button>
+            {% endform %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="<% style.Root__sidebar-blocks %>" data-article-sidebar-blocks>
+        {% content_for 'blocks' %}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Article",
+  "enabled_on": { "templates": ["article"] },
+  "tag": "section",
+  "class": "js-tr-section-article <% style.Root %>",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show featured image",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "meta_style",
+      "label": "Header",
+      "options": [
+        { "value": "line", "label": "Breadcrumb and a date · read time · author line" },
+        { "value": "byline", "label": "Back link and an author byline" }
+      ],
+      "default": "line"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_caption",
+      "label": "Show the image alt text as a caption",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share",
+      "label": "Show share links",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "Show tags",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_prev_next",
+      "label": "Show previous and next article links",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "comments_per_page",
+      "label": "Comments per page",
+      "info": "Comments show when they are enabled for the blog in the Shopify admin.",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "default": 10
+    },
+    {"$fragment": "section-padding", "var": "article"}
+  ],
+  "blocks": [
+    { "type": "_tr-block-layout-simple-group" },
+    { "type": "_tr-block-layout-group" }
+  ],
+  "presets": [
+    {
+      "name": "Article"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,511 @@
+@use '../../scss/abstracts/settings';
+@use '../../scss/abstracts/spacing';
+@use '../../scss/abstracts/theme-colors' as colors;
+@use '../../scss/mixins/mq';
+@use '../../scss/functions/units';
+@use '../../scss/mixins/typography' as typography;
+
+// Derived from the text color: the option-button tokens can be transparent.
+$control-fill: color-mix(
+  in srgb,
+  #{colors.$color-text-primary} 7%,
+  transparent
+);
+$control-fill-hover: color-mix(
+  in srgb,
+  #{colors.$color-text-primary} 12%,
+  transparent
+);
+
+.Results {
+  &-container {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: settings.$container;
+    padding-inline: var(--results-gutter-mob, #{spacing.$small});
+
+    @include mq.media-laptop {
+      padding-inline: var(--results-gutter, #{spacing.$small});
+    }
+    gap: spacing.$medium;
+  }
+
+  &-layout {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: spacing.$medium;
+  }
+
+  &-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: color-mix(
+      in srgb,
+      #{colors.$color-bg-default} 55%,
+      transparent
+    );
+    backdrop-filter: blur(1px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+
+    &[data-active] {
+      opacity: 1;
+      pointer-events: all;
+    }
+  }
+
+  &-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: spacing.$small;
+  }
+
+  // Stays reachable while scrolling a long grid, just under the sticky header.
+  &-toolbar--labelled {
+    position: sticky;
+    top: var(--header-visible-height, 0px);
+    z-index: 2;
+    padding-block: units.rem-calc(12);
+    background: colors.$color-bg-default;
+  }
+
+  &-chips:not(:has(a)) {
+    display: none;
+  }
+
+  &-count {
+    @include typography.font-body();
+
+    margin: 0;
+    color: colors.$color-text-primary;
+    font-weight: 600;
+  }
+
+  &-actions {
+    display: flex;
+    align-items: center;
+    gap: spacing.$xsmall;
+    margin-inline-start: auto;
+  }
+
+  &-filtersToggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: units.rem-calc(40);
+    height: units.rem-calc(40);
+    padding: 0;
+    border: 0;
+    border-radius: units.rem-calc(4);
+    background: $control-fill;
+    color: colors.$color-text-primary;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background: $control-fill-hover;
+    }
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &-filtersIcon {
+    width: units.rem-calc(24);
+    height: units.rem-calc(24);
+  }
+
+  &-filtersToggleBadge {
+    position: absolute;
+    top: units.rem-calc(-6);
+    right: units.rem-calc(-6);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: units.rem-calc(18);
+    height: units.rem-calc(18);
+    padding: 0 units.rem-calc(5);
+    border-radius: units.rem-calc(9);
+    background: colors.$color-primary;
+    color: colors.$color-button-text;
+    font-size: units.rem-calc(11);
+    font-weight: 600;
+  }
+
+  &-sort {
+    position: relative;
+  }
+
+  &-sortTrigger {
+    display: inline-flex;
+    align-items: center;
+    gap: spacing.$xxsmall;
+    min-height: units.rem-calc(40);
+    padding: units.rem-calc(4) units.rem-calc(6) units.rem-calc(4)
+      units.rem-calc(16);
+    border: 0;
+    border-radius: units.rem-calc(24);
+    background: $control-fill;
+    color: colors.$color-text-primary;
+    font: inherit;
+    font-size: units.rem-calc(14);
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &-sortChevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: units.rem-calc(28);
+    height: units.rem-calc(28);
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+
+  &-sortChevronIcon {
+    width: units.rem-calc(14);
+    height: units.rem-calc(14);
+    transform: rotate(90deg);
+    transition: transform 0.2s ease;
+  }
+
+  &-sortTrigger[aria-expanded='true'] &-sortChevronIcon {
+    transform: rotate(-90deg);
+  }
+
+  // toolbar_layout 'labelled': labelled pill filter button, visible Sort label,
+  // outlined sort pill, a rule underneath. Same controls as compact.
+  &-toolbar--labelled {
+    padding-bottom: units.rem-calc(14);
+    border-bottom: 1px solid colors.$color-border-default;
+  }
+
+  &-toolbar--labelled &-actions {
+    gap: units.rem-calc(12) units.rem-calc(16);
+  }
+
+  &-toolbar--labelled &-filtersToggle {
+    gap: units.rem-calc(10);
+    width: auto;
+    height: units.rem-calc(44);
+    padding: 0 units.rem-calc(20);
+    border: 1px solid colors.$color-text-primary;
+    border-radius: units.rem-calc(999);
+    background: transparent;
+    font: inherit;
+    font-size: units.rem-calc(12);
+    font-weight: 700;
+  }
+
+  &-toolbar--labelled &-filtersIcon {
+    width: units.rem-calc(18);
+    height: units.rem-calc(18);
+  }
+
+  &-toolbar--labelled &-filtersToggleBadge {
+    position: static;
+  }
+
+  &-toolbar--labelled &-count {
+    color: colors.$color-text-subdued;
+    font-size: units.rem-calc(13);
+    font-weight: 400;
+  }
+
+  &-toolbar--labelled &-sort {
+    display: flex;
+    align-items: center;
+    gap: units.rem-calc(12);
+  }
+
+  &-sortLabel {
+    font-size: units.rem-calc(12);
+    font-weight: 700;
+  }
+
+  &-toolbar--labelled &-sortTrigger {
+    padding-inline: units.rem-calc(16) units.rem-calc(10);
+    border: 1px solid colors.$color-border-default;
+    background: colors.$color-input-background;
+    font-size: units.rem-calc(13);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  &-toolbar--labelled &-sortChevron {
+    width: auto;
+    height: auto;
+    border: 0;
+  }
+
+  &-sortList {
+    position: absolute;
+    top: calc(100% + #{spacing.$xxsmall});
+    right: 0;
+    z-index: 2;
+    min-width: max(100%, #{units.rem-calc(240)});
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+    border: 1px solid colors.$color-border-default;
+    border-radius: units.rem-calc(16);
+    background: colors.$color-bg-default;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &-sortOption {
+    @include typography.font-body();
+
+    padding: spacing.$xsmall spacing.$small;
+    color: colors.$color-text-primary;
+    text-align: end;
+    cursor: pointer;
+
+    & + & {
+      border-top: 1px solid colors.$color-border-default;
+    }
+
+    &:hover,
+    &:global(.is-active) {
+      background: $control-fill;
+    }
+
+    &[aria-selected='true'] {
+      font-weight: 700;
+    }
+  }
+
+  // Own stacking context: card badges and quick add buttons (z-index 1-2)
+  // otherwise paint above the loading overlay and stay sharp and clickable.
+  &-grid {
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(var(--columns-mobile, 1), minmax(0, 1fr));
+    gap: var(--results-gap-y-mob, #{spacing.$small})
+      var(--results-gap-x-mob, #{spacing.$small});
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include mq.media-tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--results-gap-y, #{spacing.$medium})
+        var(--results-gap-x, #{spacing.$medium});
+    }
+
+    @include mq.media-laptop {
+      grid-template-columns: repeat(var(--columns-desktop, 3), minmax(0, 1fr));
+    }
+  }
+
+  &-empty {
+    @include typography.font-body();
+
+    margin: 0;
+    padding-block: spacing.$large;
+    color: colors.$color-text-muted;
+    text-align: center;
+  }
+
+  // Shell state classes are toggled by the shared drawer engine
+  // (core/features/drawer-dialog).
+  &-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: settings.$z-index-drawer;
+    display: none;
+
+    // Opacity on a promoted layer, not background-color: a full-screen repaint
+    // per frame got re-layered when the transition ended and blinked.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: colors.$color-drawer-overlay;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      will-change: opacity;
+    }
+
+    &:global(.active) {
+      display: flex;
+    }
+
+    &:global(.animated)::before {
+      opacity: 1;
+    }
+
+    &:global(.no-fade)::before {
+      transition: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::before {
+        transition: none;
+      }
+    }
+  }
+
+  &-drawerPanel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(#{units.rem-calc(432)}, calc(100% - #{units.rem-calc(24)}));
+    margin: units.rem-calc(12) units.rem-calc(12) units.rem-calc(12) auto;
+    overflow: hidden;
+    border-radius: units.rem-calc(16);
+    background: colors.$color-drawer-background;
+    transform: translateX(calc(100% + #{units.rem-calc(24)}));
+    transition: transform 0.4s ease;
+    will-change: transform;
+
+    &:global(.is-open) {
+      transform: none;
+    }
+
+    @include mq.media-laptop {
+      width: min(#{units.rem-calc(432)}, calc(100% - #{units.rem-calc(48)}));
+      margin: units.rem-calc(24) units.rem-calc(24) units.rem-calc(24) auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &-drawerHeader {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: spacing.$small;
+    padding: spacing.$regular spacing.$regular spacing.$small;
+  }
+
+  &-drawerTitle {
+    margin: 0;
+    font-size: units.rem-calc(28);
+  }
+
+  &-drawerClose {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: units.rem-calc(40);
+    height: units.rem-calc(40);
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: none;
+    color: colors.$color-text-primary;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &-drawerCloseIcon {
+    width: units.rem-calc(18);
+    height: units.rem-calc(18);
+  }
+
+  &-drawerBody {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding-inline: spacing.$regular;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    > * {
+      flex: 1;
+    }
+  }
+
+  // Without JS: controls that need the script are hidden, the native sort form
+  // stands in, and the filter drawer opens via its #id (:target).
+  &-jsOnly {
+    :global(.no-js) & {
+      display: none;
+    }
+  }
+
+  &-sortFallback {
+    display: flex;
+    align-items: center;
+    gap: spacing.$xxsmall;
+  }
+
+  &-sortSelect {
+    min-height: units.rem-calc(40);
+    padding: units.rem-calc(4) units.rem-calc(16);
+    border: 0;
+    border-radius: units.rem-calc(24);
+    background: $control-fill;
+    color: colors.$color-text-primary;
+    font: inherit;
+    font-size: units.rem-calc(14);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  &-sortSubmit {
+    min-height: units.rem-calc(40);
+    padding: units.rem-calc(4) units.rem-calc(16);
+    border: 1px solid currentColor;
+    border-radius: units.rem-calc(24);
+    background: none;
+    color: colors.$color-text-primary;
+    font: inherit;
+    font-size: units.rem-calc(14);
+    cursor: pointer;
+  }
+
+  &-sortSelect,
+  &-sortSubmit {
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  :global(.no-js) &-drawer:target {
+    display: flex;
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  :global(.no-js) &-drawer:target &-drawerPanel {
+    transform: none;
+  }
+}

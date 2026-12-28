@@ -1,0 +1,49 @@
+{% doc %}
+Renders the breadcrumb trail for the product: Home, the collection the
+shopper came from (when the URL has one), then the product. Reads
+`closest.product`, falling back to the page's product.
+
+Intentionally not registered in the Builder — it needs a product
+context (`closest.product` or the product page) to render meaningfully.
+
+{% render 'tr-block-product-breadcrumbs' %}
+{% enddoc %}
+
+{%- assign block_product = closest.product | default: product -%}
+{%- if block_product != blank -%}
+  <div class="<% style.Root %>" style="<% fragments.css %>" {{ block.shopify_attributes }}>
+    {% render 'tr-snippet-breadcrumbs-styles' %}
+    {% render 'tr-snippet-breadcrumbs', collection: collection, product: block_product %}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Breadcrumbs",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing (desktop)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "breadcrumbs"
+    },
+    {
+      "type": "header",
+      "content": "Spacing (mobile)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "breadcrumbs",
+      "breakpoint": "mobile"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Breadcrumbs"
+    }
+  ]
+}
+{% endschema %}

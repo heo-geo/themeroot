@@ -1,0 +1,43 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  padding: var(--share-pt-mob, 0) var(--share-pr-mob, 0) var(--share-pb-mob, 0)
+    var(--share-pl-mob, 0);
+  border: var(--share-border-width-mob, 0) solid
+    var(--share-border-color, currentColor);
+  border-radius: var(--share-radius-mob, 0);
+
+  @include mq.media-laptop {
+    padding: var(--share-pt, 0) var(--share-pr, 0) var(--share-pb, 0)
+      var(--share-pl, 0);
+    border-width: var(--share-border-width, 0);
+    border-radius: var(--share-radius, 0);
+  }
+}
+
+.Root {
+  display: inline-flex;
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  &__icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}

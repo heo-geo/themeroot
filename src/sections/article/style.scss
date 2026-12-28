@@ -1,0 +1,510 @@
+@use '../../scss/abstracts/settings';
+@use '../../scss/abstracts/spacing';
+@use '../../scss/abstracts/theme-colors' as colors;
+@use '../../scss/mixins/mq';
+@use '../../scss/functions/units';
+@use '../../scss/mixins/typography' as typography;
+
+.Root {
+  padding-top: var(--article-pt, 0);
+  padding-bottom: var(--article-pb, 0);
+
+  &__container {
+    max-width: settings.$container;
+    margin-inline: auto;
+    padding-inline: settings.$gutter-mob;
+
+    @include mq.media-laptop {
+      padding-inline: settings.$gutter;
+    }
+  }
+
+  &__columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: units.rem-calc(14);
+
+    @include mq.media-laptop {
+      grid-template-columns: 3fr 1fr;
+      align-items: start;
+      grid-template-areas:
+        'header toc'
+        'body   toc'
+        'footer toc';
+    }
+  }
+
+  &__header {
+    min-width: 0;
+
+    @include mq.media-laptop {
+      grid-area: header;
+    }
+  }
+
+  &__back {
+    @include typography.link-medium;
+
+    display: inline-flex;
+    align-items: center;
+    gap: units.rem-calc(spacing.$xxxsmall);
+    color: colors.$color-text-muted;
+    margin-bottom: units.rem-calc(spacing.$regular);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: colors.$color-text-primary;
+    }
+  }
+
+  &__title {
+    @include typography.font-heading;
+
+    font-size: units.rem-calc(40);
+    line-height: 0.95;
+    margin: 0 0 units.rem-calc(spacing.$small);
+
+    @include mq.media-laptop {
+      font-size: units.rem-calc(72);
+    }
+  }
+
+  &__crumbs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: units.rem-calc(6);
+    margin: 0 0 units.rem-calc(spacing.$regular);
+    padding: 0;
+    list-style: none;
+    font-size: units.rem-calc(13);
+
+    li + li::before {
+      content: '/';
+      margin-inline-end: units.rem-calc(6);
+      color: colors.$color-text-subdued;
+    }
+
+    a {
+      color: colors.$color-text-subdued;
+    }
+
+    a:hover {
+      color: colors.$color-text-primary;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: units.rem-calc(6);
+    margin: 0 0 units.rem-calc(spacing.$regular);
+    color: colors.$color-text-subdued;
+    font-size: units.rem-calc(14);
+  }
+
+  &__caption {
+    margin-top: units.rem-calc(8);
+    color: colors.$color-text-subdued;
+    font-size: units.rem-calc(13);
+  }
+
+  &__share {
+    display: flex;
+    flex-wrap: wrap;
+    gap: units.rem-calc(16);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: units.rem-calc(14);
+
+    a {
+      color: colors.$color-link;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__byline {
+    display: flex;
+    align-items: center;
+    gap: units.rem-calc(spacing.$xxsmall);
+    margin-bottom: units.rem-calc(spacing.$regular);
+  }
+
+  &__avatar {
+    display: block;
+    flex-shrink: 0;
+    width: units.rem-calc(40);
+    height: units.rem-calc(40);
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  &__avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: colors.$color-border-default;
+    color: colors.$color-text-primary;
+    font-weight: 700;
+  }
+
+  &__byline-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__author {
+    @include typography.font-body;
+
+    font-weight: 700;
+    color: colors.$color-text-primary;
+  }
+
+  &__date {
+    @include typography.font-body;
+
+    font-size: units.rem-calc(14);
+    color: colors.$color-text-muted;
+  }
+
+  &__media {
+    margin: units.rem-calc(spacing.$regular) 0 0;
+
+    &-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: units.rem-calc(8);
+    }
+  }
+
+  &__body {
+    min-width: 0;
+    font-size: units.rem-calc(18);
+
+    @include mq.media-laptop {
+      grid-area: body;
+      font-size: units.rem-calc(20);
+    }
+
+    h2 {
+      scroll-margin-top: units.rem-calc(spacing.$regular);
+      font-size: units.rem-calc(24);
+    }
+
+    h3 {
+      scroll-margin-top: units.rem-calc(spacing.$regular);
+      font-size: units.rem-calc(20);
+    }
+
+    pre {
+      overflow-x: auto;
+      padding: units.rem-calc(spacing.$small);
+      margin-block: 0 1em;
+      background: rgb(0 0 0 / 5%);
+      border-radius: units.rem-calc(8);
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+    }
+
+    // Applied by hand in article HTML: Shopify's RTE has no code-block format.
+    blockquote:global(.code-block) {
+      overflow-x: auto;
+      border-inline-start: none;
+      margin-inline: 0;
+      padding: units.rem-calc(spacing.$small);
+      background: rgb(0 0 0 / 5%);
+      border-radius: units.rem-calc(8);
+      font-style: normal;
+      opacity: 1;
+    }
+
+    blockquote:global(.code-block) p {
+      font-family: monospace;
+      font-size: units.rem-calc(14);
+      white-space: pre-wrap;
+    }
+
+    img {
+      border-radius: units.rem-calc(8);
+    }
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(spacing.$medium);
+    min-width: 0;
+
+    @include mq.media-laptop {
+      grid-area: footer;
+    }
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: units.rem-calc(spacing.$xxsmall);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__tag {
+    @include typography.link-small;
+
+    display: inline-block;
+    padding: units.rem-calc(4) units.rem-calc(12);
+    border: 1px solid colors.$color-border-default;
+    border-radius: units.rem-calc(999);
+    color: colors.$color-text-primary;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      border-color: colors.$color-text-primary;
+    }
+  }
+
+  &__pager {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: units.rem-calc(spacing.$small);
+    padding-top: units.rem-calc(spacing.$regular);
+    border-top: 1px solid colors.$color-border-default;
+
+    @include mq.media-tablet {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__pager-link {
+    @include typography.font-heading;
+
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(spacing.$xxxsmall);
+    color: colors.$color-text-primary;
+    font-size: units.rem-calc(18);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  &__pager-link--next {
+    @include mq.media-tablet {
+      grid-column: 2;
+      text-align: right;
+    }
+  }
+
+  &__pager-label {
+    @include typography.font-body;
+
+    font-size: units.rem-calc(14);
+    color: colors.$color-text-muted;
+  }
+
+  &__sidebar-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(spacing.$regular);
+    min-width: 0;
+  }
+}
+
+.Toc {
+  display: flex;
+  flex-direction: column;
+  gap: units.rem-calc(spacing.$regular);
+  min-width: 0;
+
+  @include mq.media-laptop {
+    grid-area: toc;
+    position: sticky;
+    top: calc(
+      var(--header-visible-height, 0px) + #{units.rem-calc(spacing.$regular)}
+    );
+    transition: top 1s cubic-bezier(0.22, 1, 0.36, 1);
+
+    :global(html.header-hidden) & {
+      transition: top 0.3s cubic-bezier(0.4, 0, 1, 1);
+    }
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__heading {
+    @include typography.button-small;
+
+    color: colors.$color-text-muted;
+    margin: 0 0 units.rem-calc(spacing.$xsmall);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(spacing.$xxsmall);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    margin-bottom: units.rem-calc(spacing.$small);
+    border-inline-start: units.rem-calc(2) solid colors.$color-border-default;
+  }
+
+  // TOC links are built in index.ts, so they can't carry scoped classes.
+  &__list a {
+    @include typography.font-body;
+
+    display: block;
+    padding-inline-start: units.rem-calc(spacing.$xsmall);
+    font-size: units.rem-calc(14);
+    line-height: 1.4;
+    color: colors.$color-text-muted;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: colors.$color-text-primary;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+}
+
+.Comments {
+  display: flex;
+  flex-direction: column;
+  gap: units.rem-calc(spacing.$regular);
+  padding-top: units.rem-calc(spacing.$regular);
+  border-top: 1px solid colors.$color-border-default;
+
+  &__title,
+  &__form-title {
+    @include typography.font-heading;
+
+    margin: 0;
+    font-size: units.rem-calc(24);
+    color: colors.$color-text-primary;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(spacing.$regular);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    padding-bottom: units.rem-calc(spacing.$regular);
+    border-bottom: 1px solid colors.$color-border-default;
+  }
+
+  &__meta {
+    @include typography.font-body;
+
+    display: flex;
+    gap: units.rem-calc(spacing.$xxsmall);
+    margin: 0 0 units.rem-calc(spacing.$xxsmall);
+    font-size: units.rem-calc(14);
+    color: colors.$color-text-muted;
+
+    strong {
+      color: colors.$color-text-primary;
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: units.rem-calc(spacing.$small);
+  }
+
+  &__fields {
+    display: grid;
+    gap: units.rem-calc(spacing.$small);
+    width: 100%;
+
+    @include mq.media-tablet {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(spacing.$xxxsmall);
+    width: 100%;
+
+    label {
+      @include typography.font-body;
+
+      font-size: units.rem-calc(14);
+    }
+  }
+
+  &__control {
+    width: 100%;
+    min-height: units.rem-calc(44);
+    padding: units.rem-calc(10) units.rem-calc(12);
+    color: inherit;
+    font: inherit;
+    background: colors.$color-input-background;
+    border: 1px solid colors.$color-input-border;
+    border-radius: settings.$input-radius;
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--color-error, #b42318);
+    }
+  }
+
+  &__notice,
+  &__hint {
+    @include typography.font-body;
+
+    margin: 0;
+    font-size: units.rem-calc(14);
+    color: colors.$color-text-muted;
+  }
+
+  &__errors {
+    @include typography.font-body;
+
+    color: var(--color-error, #b42318);
+
+    ul {
+      margin: 0;
+      padding-left: units.rem-calc(spacing.$small);
+    }
+  }
+}

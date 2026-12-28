@@ -1,0 +1,196 @@
+{% doc %}
+  Swiper-backed carousel (`tr-slider`) shared by the Slider and Product slider
+  blocks. Slides-per-view, gap, transition, arrows, scrollbar, loop and
+  autorotate come from the block's slider fragment settings, or Theme settings
+  > Sliders when a group's Custom toggle is off. Accessibility label and
+  announcements follow docs/a11y/carousel.md.
+
+  @param {object} block_settings - The block's settings (slider fragment)
+  @param {string} [slides] - Rendered slides; empty while recommendations load
+  @param {string} [title] - Heading above the slides
+  @param {string} [class] - Extra classes for the root element
+  @param {string} [attributes] - Extra attributes for the root element
+  @param {string} [shopify_attributes] - The block's `shopify_attributes`
+
+  @example
+  {% capture slides %}{% content_for 'blocks' %}{% endcapture %}
+  {% render 'tr-snippet-slider', block_settings: block.settings, slides: slides, shopify_attributes: block.shopify_attributes %}
+{% enddoc %}
+
+{% liquid
+  if block_settings.custom_layout
+    assign slider_slides_per_view = block_settings.slides_per_view
+    assign slider_slides_per_view_mobile = block_settings.slides_per_view_mobile
+    assign slider_gap = block_settings.gap
+    assign slider_gap_mobile = block_settings.gap_mobile
+    assign slider_single_slide_max_width = block_settings.single_slide_max_width
+    assign slider_single_slide_max_width_mobile = block_settings.single_slide_max_width_mobile
+  else
+    assign slider_slides_per_view = settings.slider_slides_per_view
+    assign slider_slides_per_view_mobile = settings.slider_slides_per_view_mobile
+    assign slider_gap = settings.slider_gap
+    assign slider_gap_mobile = settings.slider_gap_mobile
+    assign slider_single_slide_max_width = settings.slider_single_slide_max_width
+    assign slider_single_slide_max_width_mobile = settings.slider_single_slide_max_width_mobile
+  endif
+  if block_settings.custom_behavior
+    assign slider_transition_effect = block_settings.transition_effect
+    assign slider_transition_duration = block_settings.transition_duration
+    assign slider_loop = block_settings.loop
+    assign slider_autorotate = block_settings.autorotate
+    assign slider_autorotate_speed = block_settings.autorotate_speed
+  else
+    assign slider_transition_effect = settings.slider_transition_effect
+    assign slider_transition_duration = settings.slider_transition_duration
+    assign slider_loop = settings.slider_loop
+    assign slider_autorotate = settings.slider_autorotate
+    assign slider_autorotate_speed = settings.slider_autorotate_speed
+  endif
+  if block_settings.custom_controls
+    assign slider_show_navigation = block_settings.show_navigation
+    assign slider_show_scrollbar = block_settings.show_scrollbar
+    assign slider_arrow_icon = block_settings.arrow_icon
+    assign slider_arrow_adaptive_color = block_settings.arrow_adaptive_color
+    assign slider_arrow_show_border = block_settings.arrow_show_border
+    assign slider_arrow_opacity = block_settings.arrow_opacity
+    assign slider_arrow_size = block_settings.arrow_size
+    assign slider_arrow_icon_size = block_settings.arrow_icon_size
+  else
+    assign slider_show_navigation = settings.slider_show_navigation
+    assign slider_show_scrollbar = settings.slider_show_scrollbar
+    assign slider_arrow_icon = settings.slider_arrow_icon
+    assign slider_arrow_adaptive_color = settings.slider_arrow_adaptive_color
+    assign slider_arrow_show_border = settings.slider_arrow_show_border
+    assign slider_arrow_opacity = settings.slider_arrow_opacity
+    assign slider_arrow_size = settings.slider_arrow_size
+    assign slider_arrow_icon_size = settings.slider_arrow_icon_size
+  endif
+
+  assign arrow_border = 'none'
+  if slider_arrow_show_border
+    assign arrow_border = '1px solid'
+    if block_settings.enable_custom_colors
+      assign arrow_border_color = block_settings.custom_arrow_border_color | default: 'transparent'
+      assign arrow_border = arrow_border | append: ' ' | append: arrow_border_color
+    else
+      assign arrow_border = arrow_border | append: ' var(--color-slider-arrow-border)'
+    endif
+  endif
+  assign arrow_opacity = slider_arrow_opacity | default: 100 | divided_by: 100.0
+  assign arrow_size = slider_arrow_size | default: 40
+  assign padding_top = block_settings.padding_top | default: 0
+  assign padding_bottom = block_settings.padding_bottom | default: 0
+  assign min_height = block_settings.min_height | default: 0
+  assign min_height_mobile = block_settings.min_height_mobile | default: 0
+  assign transition_effect = slider_transition_effect | default: 'slide'
+  assign transition_duration = slider_transition_duration | default: 300
+  # Same slides-per-view (and defaults) Swiper uses, for the pre-init layout.
+  assign layout_spv = slider_slides_per_view | default: 3
+  assign layout_spv_mobile = slider_slides_per_view_mobile | default: 1
+  if transition_effect == 'fade'
+    assign layout_spv = 1
+    assign layout_spv_mobile = 1
+  endif
+  assign skeleton_slides = layout_spv | ceil
+  assign skeleton_slides_mobile = layout_spv_mobile | ceil
+  if block_settings.accessibility_label != blank
+    assign accessibility_label = block_settings.accessibility_label
+  else
+    assign accessibility_label = 'accessibility.carousel.label' | t
+  endif
+
+  assign css_vars = '--slider-arrow-border: ' | append: arrow_border
+  if block_settings.enable_custom_colors and block_settings.custom_arrow_icon_color != blank
+    assign css_vars = css_vars | append: '; --slider-arrow-icon: ' | append: block_settings.custom_arrow_icon_color
+  endif
+  # With custom colors on, an empty fill or border is none rather than the theme color.
+  if block_settings.enable_custom_colors
+    assign arrow_bg = block_settings.custom_arrow_background_color | default: 'transparent'
+    assign scrollbar_track = block_settings.custom_scrollbar_track_color | default: 'transparent'
+    assign css_vars = css_vars | append: '; --slider-arrow-bg: ' | append: arrow_bg
+    assign css_vars = css_vars | append: '; --slider-scrollbar-track: ' | append: scrollbar_track
+  endif
+  if block_settings.enable_custom_colors and block_settings.custom_scrollbar_drag_color != blank
+    assign css_vars = css_vars | append: '; --slider-scrollbar-drag: ' | append: block_settings.custom_scrollbar_drag_color
+  endif
+  assign css_vars = css_vars | append: '; --slider-arrow-opacity: ' | append: arrow_opacity
+  assign css_vars = css_vars | append: '; --slider-arrow-size: ' | append: arrow_size | append: 'px'
+  if slider_arrow_icon_size > 0
+    assign css_vars = css_vars | append: '; --slider-arrow-icon-size: ' | append: slider_arrow_icon_size | append: 'px'
+  endif
+  assign css_vars = css_vars | append: '; --slider-pt: ' | append: padding_top | append: 'px'
+  assign css_vars = css_vars | append: '; --slider-pb: ' | append: padding_bottom | append: 'px'
+  assign css_vars = css_vars | append: '; --slider-gap: ' | append: slider_gap | append: 'px'
+  assign css_vars = css_vars | append: '; --slider-gap-mobile: ' | append: slider_gap_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --slider-spv: ' | append: layout_spv
+  assign css_vars = css_vars | append: '; --slider-spv-mobile: ' | append: layout_spv_mobile
+  assign css_vars = css_vars | append: '; --slider-min-height: ' | append: min_height | append: 'px'
+  assign css_vars = css_vars | append: '; --slider-min-height-mobile: ' | append: min_height_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --slider-single-max-width: ' | append: slider_single_slide_max_width | append: 'px'
+  assign css_vars = css_vars | append: '; --slider-single-max-width-mobile: ' | append: slider_single_slide_max_width_mobile | append: 'px'
+%}
+
+<tr-slider
+  class="<% style.Slider %>{% unless block_settings.show_loading_placeholder %} <% style.Slider--no-placeholder %>{% endunless %} {{ class }}"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="{{ accessibility_label | escape }}"
+  data-slides-per-view="{{ slider_slides_per_view }}"
+  data-slides-per-view-mobile="{{ slider_slides_per_view_mobile }}"
+  data-gap="{{ slider_gap }}"
+  data-gap-mobile="{{ slider_gap_mobile }}"
+  data-navigation="{{ slider_show_navigation }}"
+  data-scrollbar="{{ slider_show_scrollbar }}"
+  data-loop="{{ slider_loop }}"
+  data-autorotate="{{ slider_autorotate }}"
+  data-autorotate-speed="{{ slider_autorotate_speed }}"
+  data-transition-effect="{{ transition_effect }}"
+  data-transition-duration="{{ transition_duration }}"
+  style="{{ css_vars }}"
+  {{ attributes }}
+  {{ shopify_attributes }}
+>
+  {% if title != blank %}
+    <h2 class="<% style.Slider__title %>">{{ title }}</h2>
+  {% endif %}
+  {% if slider_autorotate %}
+    <button
+      type="button"
+      class="btn btn--text <% style.Slider__rotation %>"
+      data-slider-rotation
+    >
+      {{ 'accessibility.carousel.stop_rotation' | t }}
+    </button>
+  {% endif %}
+  <div class="swiper">
+    <div
+      class="swiper-wrapper"
+      aria-live="{% if slider_autorotate %}off{% else %}polite{% endif %}"
+      aria-atomic="true"
+    >
+      {{ slides }}
+    </div>
+    {% if block_settings.show_loading_placeholder %}
+      <div class="<% style.Slider__skeleton %> <% style.Slider__skeleton--mobile %>" aria-hidden="true">
+        {% for i in (1..skeleton_slides_mobile) %}
+          <div class="skeleton <% style.Slider__skeleton-item %>"></div>
+        {% endfor %}
+      </div>
+      <div class="<% style.Slider__skeleton %> <% style.Slider__skeleton--desktop %>" aria-hidden="true">
+        {% for i in (1..skeleton_slides) %}
+          <div class="skeleton <% style.Slider__skeleton-item %>"></div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+  {% if slider_show_navigation or slider_show_scrollbar %}
+    <div class="<% style.Slider__navigation %>">
+      {% render 'tr-snippet-slider-navigation',
+        show_arrows: slider_show_navigation,
+        show_scrollbar: slider_show_scrollbar,
+        arrow_icon: slider_arrow_icon,
+        adaptive: slider_arrow_adaptive_color
+      %}
+    </div>
+  {% endif %}
+</tr-slider>

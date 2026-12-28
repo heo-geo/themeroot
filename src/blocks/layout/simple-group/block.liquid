@@ -1,0 +1,138 @@
+{% doc %}
+General-purpose structural flex container with essential layout controls.
+Use Group Advanced when the composition needs visual styling, media, effects,
+or click-through behavior.
+
+{% render 'tr-block-layout-simple-group' %}
+{% enddoc %}
+
+{% liquid
+  assign css_vars = '--simple-group-direction: ' | append: block.settings.direction
+  assign css_vars = css_vars | append: '; --simple-group-align: ' | append: block.settings.align_items
+  assign css_vars = css_vars | append: '; --simple-group-justify: ' | append: block.settings.justify_content
+  assign css_vars = css_vars | append: '; --simple-group-gap: ' | append: block.settings.gap | append: 'px'
+  assign css_vars = css_vars | append: '; --simple-group-width: ' | append: block.settings.width
+  if block.settings.max_width == 0
+    assign simple_group_max_width = 'initial'
+  else
+    assign simple_group_max_width = block.settings.max_width | append: 'px'
+  endif
+  assign css_vars = css_vars | append: '; --simple-group-max-width: ' | append: simple_group_max_width
+  assign css_vars = css_vars | append: '; --simple-group-padding-top: ' | append: block.settings.padding_top | append: 'px'
+  assign css_vars = css_vars | append: '; --simple-group-padding-bottom: ' | append: block.settings.padding_bottom | append: 'px'
+  assign css_vars = css_vars | append: '; --simple-group-padding-left: ' | append: block.settings.padding_left | append: 'px'
+  assign css_vars = css_vars | append: '; --simple-group-padding-right: ' | append: block.settings.padding_right | append: 'px'
+  assign css_vars = css_vars | append: '; --simple-group-margin-top: ' | append: block.settings.margin_top | append: 'px'
+  assign css_vars = css_vars | append: '; --simple-group-margin-bottom: ' | append: block.settings.margin_bottom | append: 'px'
+  assign css_vars = css_vars | append: '; --simple-group-margin-horizontal: ' | append: block.settings.margin_horizontal | append: 'px'
+
+  if block.settings.enable_mobile_layout
+    assign simple_group_direction_mobile = block.settings.direction_mobile
+    assign simple_group_align_mobile = block.settings.align_items_mobile
+    assign simple_group_justify_mobile = block.settings.justify_content_mobile
+    assign simple_group_gap_mobile = block.settings.gap_mobile | append: 'px'
+    assign simple_group_width_mobile = block.settings.width_mobile
+    if block.settings.max_width_mobile == 0
+      assign simple_group_max_width_mobile = 'initial'
+    else
+      assign simple_group_max_width_mobile = block.settings.max_width_mobile | append: 'px'
+    endif
+    assign simple_group_padding_top_mobile = block.settings.padding_top_mobile | append: 'px'
+    assign simple_group_padding_bottom_mobile = block.settings.padding_bottom_mobile | append: 'px'
+    assign simple_group_padding_left_mobile = block.settings.padding_left_mobile | append: 'px'
+    assign simple_group_padding_right_mobile = block.settings.padding_right_mobile | append: 'px'
+    assign simple_group_margin_top_mobile = block.settings.margin_top_mobile | append: 'px'
+    assign simple_group_margin_bottom_mobile = block.settings.margin_bottom_mobile | append: 'px'
+    assign simple_group_margin_horizontal_mobile = block.settings.margin_horizontal_mobile | append: 'px'
+  else
+    assign simple_group_direction_mobile = 'initial'
+    assign simple_group_align_mobile = 'initial'
+    assign simple_group_justify_mobile = 'initial'
+    assign simple_group_gap_mobile = 'initial'
+    assign simple_group_width_mobile = 'initial'
+    assign simple_group_max_width_mobile = 'initial'
+    assign simple_group_padding_top_mobile = 'initial'
+    assign simple_group_padding_bottom_mobile = 'initial'
+    assign simple_group_padding_left_mobile = 'initial'
+    assign simple_group_padding_right_mobile = 'initial'
+    assign simple_group_margin_top_mobile = 'initial'
+    assign simple_group_margin_bottom_mobile = 'initial'
+    assign simple_group_margin_horizontal_mobile = 'initial'
+  endif
+  assign css_vars = css_vars | append: '; --simple-group-direction-mobile: ' | append: simple_group_direction_mobile
+  assign css_vars = css_vars | append: '; --simple-group-align-mobile: ' | append: simple_group_align_mobile
+  assign css_vars = css_vars | append: '; --simple-group-justify-mobile: ' | append: simple_group_justify_mobile
+  assign css_vars = css_vars | append: '; --simple-group-gap-mobile: ' | append: simple_group_gap_mobile
+  assign css_vars = css_vars | append: '; --simple-group-width-mobile: ' | append: simple_group_width_mobile
+  assign css_vars = css_vars | append: '; --simple-group-max-width-mobile: ' | append: simple_group_max_width_mobile
+  assign css_vars = css_vars | append: '; --simple-group-padding-top-mobile: ' | append: simple_group_padding_top_mobile
+  assign css_vars = css_vars | append: '; --simple-group-padding-bottom-mobile: ' | append: simple_group_padding_bottom_mobile
+  assign css_vars = css_vars | append: '; --simple-group-padding-left-mobile: ' | append: simple_group_padding_left_mobile
+  assign css_vars = css_vars | append: '; --simple-group-padding-right-mobile: ' | append: simple_group_padding_right_mobile
+  assign css_vars = css_vars | append: '; --simple-group-margin-top-mobile: ' | append: simple_group_margin_top_mobile
+  assign css_vars = css_vars | append: '; --simple-group-margin-bottom-mobile: ' | append: simple_group_margin_bottom_mobile
+  assign css_vars = css_vars | append: '; --simple-group-margin-horizontal-mobile: ' | append: simple_group_margin_horizontal_mobile
+%}
+
+<div class="<% style.Root %>" style="{{ css_vars }}" {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Group",
+  "tag": null,
+  "blocks": [
+    { "type": "_tr-block-layout-simple-group" },
+    { "type": "_tr-block-layout-simple-grid-group" },
+    { "type": "_tr-block-layout-group" },
+    { "type": "_tr-block-layout-slider" },
+    { "type": "_tr-block-layout-product-slider" },
+    { "type": "_tr-block-content-heading" },
+    { "type": "_tr-block-content-text" },
+    { "type": "_tr-block-content-countdown" },
+    { "type": "_tr-block-content-button" },
+    { "type": "_tr-block-content-icon" },
+    { "type": "_tr-block-content-image" },
+    { "type": "_tr-block-layout-spacer" },
+    { "type": "_tr-block-layout-divider" },
+    { "type": "_tr-block-disclosure-dropdown" },
+    { "type": "_tr-block-disclosure-dropdown-item" },
+    { "type": "_tr-block-header-link" },
+    { "type": "_tr-block-header-logo" },
+    { "type": "_tr-block-product-card-root" },
+    { "type": "_tr-block-product-card-mini" },
+    { "type": "_tr-block-contact-field" },
+    { "type": "_tr-block-contact-form" },
+    { "type": "_tr-block-hotspot-root" },
+    { "type": "@app" }
+  ],
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "select", "id": "direction", "label": "Direction", "options": [{ "value": "column", "label": "Vertical" }, { "value": "row", "label": "Horizontal" }], "default": "column" },
+    {"$fragment": "flex-align", "var": "simple-group"},
+    { "type": "range", "id": "gap", "label": "Gap", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 16 },
+    { "type": "header", "content": "Size" },
+    { "type": "select", "id": "width", "label": "Width", "options": [{ "value": "auto", "label": "Fit content" }, { "value": "100%", "label": "Full width" }], "default": "100%" },
+    { "type": "range", "id": "max_width", "label": "Maximum width", "min": 0, "max": 1600, "step": 20, "unit": "px", "default": 0, "info": "0 = no maximum width" },
+    { "type": "header", "content": "Spacing" },
+    {"$fragment": "padding", "var": "simple-group", "max": 160},
+    {"$fragment": "margin", "var": "simple-group"},
+    { "type": "header", "content": "Mobile" },
+    { "type": "checkbox", "id": "enable_mobile_layout", "label": "Customize mobile layout", "default": false, "info": "Uses the desktop layout when disabled." },
+    { "type": "select", "id": "direction_mobile", "label": "Direction", "options": [{ "value": "column", "label": "Vertical" }, { "value": "row", "label": "Horizontal" }], "default": "column", "visible_if": "{{ block.settings.enable_mobile_layout }}" },
+    {"$fragment": "flex-align", "var": "simple-group", "breakpoint": "mobile", "visible_if": "{{ block.settings.enable_mobile_layout }}"},
+    { "type": "range", "id": "gap_mobile", "label": "Gap", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 16, "visible_if": "{{ block.settings.enable_mobile_layout }}" },
+    { "type": "select", "id": "width_mobile", "label": "Width", "options": [{ "value": "auto", "label": "Fit content" }, { "value": "100%", "label": "Full width" }], "default": "100%", "visible_if": "{{ block.settings.enable_mobile_layout }}" },
+    { "type": "range", "id": "max_width_mobile", "label": "Maximum width", "min": 0, "max": 800, "step": 20, "unit": "px", "default": 0, "info": "0 = no maximum width", "visible_if": "{{ block.settings.enable_mobile_layout }}" },
+    { "type": "header", "content": "Spacing", "visible_if": "{{ block.settings.enable_mobile_layout }}" },
+    {"$fragment": "padding", "var": "simple-group", "breakpoint": "mobile", "max": 160, "visible_if": "{{ block.settings.enable_mobile_layout }}"},
+    {"$fragment": "margin", "var": "simple-group", "breakpoint": "mobile", "visible_if": "{{ block.settings.enable_mobile_layout }}"}
+  ],
+  "presets": [
+    { "name": "Group" },
+    { "name": "Horizontal row", "category": "Group", "settings": { "direction": "row", "align_items": "center", "gap": 16 } },
+    { "name": "Vertical stack", "category": "Group", "settings": { "direction": "column", "align_items": "flex-start", "gap": 16 } }
+  ]
+}
+{% endschema %}

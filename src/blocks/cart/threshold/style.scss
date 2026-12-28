@@ -1,0 +1,100 @@
+@use '../../../scss/abstracts/theme-colors' as colors;
+@use '../../../scss/functions/units';
+@use '../../../scss/mixins/mq';
+
+.Root {
+  --threshold-marker-size: #{units.rem-calc(20)};
+  --threshold-progress: 0%;
+  --threshold-track-color: var(
+    --threshold-track,
+    color-mix(in srgb, currentcolor 20%, transparent)
+  );
+  --threshold-fill-color: var(--threshold-fill, currentcolor);
+  --threshold-note-color: var(--threshold-note, #{colors.$color-text-muted});
+  --threshold-background: #{colors.$color-drawer-background};
+
+  display: block;
+  padding: var(--threshold-pt-mob, 0) var(--threshold-pr-mob, 0)
+    var(--threshold-pb-mob, 0) var(--threshold-pl-mob, 0);
+  color: var(--threshold-text, inherit);
+
+  @include mq.media-laptop {
+    padding: var(--threshold-pt, 0) var(--threshold-pr, 0)
+      var(--threshold-pb, 0) var(--threshold-pl, 0);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.Title {
+  margin: 0 0 units.rem-calc(12);
+  font-size: units.rem-calc(14);
+  font-weight: 600;
+}
+
+.Bar {
+  position: relative;
+
+  .Root:not(.Root--no-labels)
+    &:has([data-tier-label]):not(:has(.Tiers > :only-child)) {
+    padding-bottom: units.rem-calc(24);
+  }
+}
+
+.Track {
+  height: var(--threshold-bar-height, 4px);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--threshold-track-color);
+}
+
+.Fill {
+  width: var(--threshold-progress);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--threshold-fill-color);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.Tiers {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--threshold-bar-height, 4px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// A single goal is the end of the bar; its marker and label add nothing.
+.Tiers:has(> :only-child) :is([data-tier-marker], [data-tier-label]),
+.Root--no-labels [data-tier-label] {
+  display: none;
+}
+
+.Messages {
+  margin-top: units.rem-calc(16);
+}
+
+.Message,
+.Note {
+  margin: 0;
+  font-size: units.rem-calc(16);
+  line-height: 1.4;
+}
+
+.Note {
+  margin-top: units.rem-calc(8);
+  color: var(--threshold-note-color);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Fill {
+    transition: none;
+  }
+}

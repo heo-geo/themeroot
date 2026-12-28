@@ -1,0 +1,172 @@
+{% liquid
+  assign banner_image = section.settings.image | default: collection.image
+  assign show_image = false
+  if section.settings.show_image and banner_image
+    assign show_image = true
+  endif
+  assign image_alt = banner_image.alt | default: collection.title
+  assign image_layout = section.settings.image_layout | default: 'split'
+
+  assign layout = 'text'
+  if show_image
+    assign layout = image_layout
+  endif
+
+  assign css_vars = ''
+  if section.settings.background_color != blank
+    assign css_vars = css_vars | append: '--cb-bg: ' | append: section.settings.background_color | append: '; '
+  endif
+  if section.settings.text_color != blank
+    assign css_vars = css_vars | append: '--cb-text: ' | append: section.settings.text_color | append: '; '
+  endif
+%}
+
+{% render 'tr-snippet-breadcrumbs-styles' %}
+
+<div class="<% style.Root %>" style="{{ css_vars }}<% fragments.css %>">
+  <div class="<% style.Root__hero %>" data-layout="{{ layout }}">
+    {% if show_image and layout == 'bleed' %}
+      <div class="<% style.Root__media %> <% style.Root__media--bleed %>">
+        {% render 'tr-snippet-picture',
+          desktop: banner_image,
+          alt: image_alt,
+          widths: '1600,1200,900,600',
+          loading: 'eager',
+          fetch_priority: 'high',
+          classImg: '<% style.Root__image %>'
+        %}
+      </div>
+    {% endif %}
+
+    <div
+      class="<% style.Root__container %>"
+      data-layout="{{ layout }}"
+      data-align="{{ section.settings.alignment }}"
+    >
+      <div class="<% style.Root__text %>">
+        {% if section.settings.show_breadcrumbs %}
+          {% render 'tr-snippet-breadcrumbs', collection: collection %}
+        {% endif %}
+        <h1 class="<% style.Root__title %>">{{ collection.title }}</h1>
+
+        {% if section.settings.show_description and collection.description != blank %}
+          <div class="<% style.Root__description %> o-rte">
+            {{ collection.description }}
+          </div>
+        {% endif %}
+      </div>
+
+      {% if show_image and layout == 'split' %}
+        <div class="<% style.Root__media %>">
+          {% render 'tr-snippet-picture',
+            desktop: banner_image,
+            alt: image_alt,
+            widths: '1200,900,600,400',
+            loading: 'eager',
+            fetch_priority: 'high',
+            classImg: '<% style.Root__image %>'
+          %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if section.blocks.size > 0 %}
+    <div class="<% style.Root__blocks %>">
+      {% content_for 'blocks' %}
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Collection banner",
+  "enabled_on": { "templates": ["collection"] },
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show collection image",
+      "info": "Shown when the collection, or the image below, has one.",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Replaces the collection image for every collection using this template."
+    },
+    {
+      "type": "select",
+      "id": "image_layout",
+      "label": "Image layout",
+      "options": [
+        { "value": "split", "label": "Split" },
+        { "value": "bleed", "label": "Bleed to the edge" }
+      ],
+      "default": "split",
+      "info": "Bleed fills the right side on desktop and fades into the background color."
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color"
+    },
+    {
+      "$fragment": "section-padding",
+      "var": "collection-banner",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    { "type": "_tr-block-layout-slider" },
+    { "type": "_tr-block-layout-product-slider" },
+    { "type": "_tr-block-layout-simple-grid-group" },
+    { "type": "_tr-block-layout-simple-group" },
+    { "type": "_tr-block-layout-group" },
+    { "type": "_tr-block-content-heading" },
+    { "type": "_tr-block-content-text" },
+    { "type": "_tr-block-content-button" },
+    { "type": "_tr-block-content-image" },
+    { "type": "_tr-block-collection-links" },
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "Collection banner"
+    }
+  ]
+}
+{% endschema %}

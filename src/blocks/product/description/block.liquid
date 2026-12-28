@@ -1,0 +1,85 @@
+{% doc %}
+Renders the product's description, optionally inside a collapsible
+`<details>` with a heading. Reads `closest.product`, falling back to the
+page's product.
+
+Intentionally not registered in the Builder — it needs a product
+context (`closest.product` or the product page) to render meaningfully.
+
+{% render 'tr-block-product-description' %}
+{% enddoc %}
+
+{%- assign block_product = closest.product | default: product -%}
+{%- if block_product.description != blank -%}
+  <div class="<% style.Root %>" style="<% fragments.css %>" {{ block.shopify_attributes }}>
+    {%- if block.settings.collapsible -%}
+      <details class="<% style.Root__details %>" {% if block.settings.open %}open{% endif %}>
+        <summary class="<% style.Root__summary %>">
+          {%- if block.settings.heading != blank -%}
+            {{- block.settings.heading | escape -}}
+          {%- else -%}
+            {{- 'products.description.heading' | t -}}
+          {%- endif -%}
+        </summary>
+        <div class="<% style.Root__content %> rte">{{ block_product.description }}</div>
+      </details>
+    {%- else -%}
+      <div class="<% style.Root__content %> rte">{{ block_product.description }}</div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Description",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "collapsible",
+      "label": "Collapsible",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Description",
+      "visible_if": "{{ block.settings.collapsible }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "open",
+      "label": "Open by default",
+      "default": false,
+      "visible_if": "{{ block.settings.collapsible }}"
+    },
+    {
+      "type": "header",
+      "content": "Spacing (desktop)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "description"
+    },
+    {
+      "type": "header",
+      "content": "Spacing (mobile)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "description",
+      "breakpoint": "mobile"
+    },
+    {
+      "$fragment": "border",
+      "var": "description"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Description"
+    }
+  ]
+}
+{% endschema %}

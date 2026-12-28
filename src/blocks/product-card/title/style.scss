@@ -1,0 +1,13 @@
+.Root {
+  margin: 0;
+  font-family: var(--pc-title-font, inherit);
+  letter-spacing: var(--pc-title-spacing, normal);
+  text-transform: var(--pc-title-transform, none);
+  font-weight: 600;
+  line-height: 1.3;
+
+  &__link {
+    text-decoration: none;
+    color: inherit;
+  }
+}

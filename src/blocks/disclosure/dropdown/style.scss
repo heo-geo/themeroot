@@ -1,0 +1,22 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  width: 100%;
+  max-width: var(--dropdown-max-width-mob, none);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dropdown-gap-mob, 0px);
+
+  @include mq.media-laptop {
+    max-width: var(--dropdown-max-width, none);
+    gap: var(--dropdown-gap, var(--dropdown-gap-mob, 0px));
+  }
+
+  &--align-center {
+    margin-inline: auto;
+  }
+
+  &--align-end {
+    margin-inline-start: auto;
+  }
+}

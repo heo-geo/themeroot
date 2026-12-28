@@ -1,0 +1,98 @@
+{% doc %}
+  Paged links, a "Load more" button or an infinite-scroll trigger for a
+  paginate tag, enhanced by `<tr-pagination>`.
+
+  @param {object} paginate - The `paginate` object from the surrounding paginate tag
+  @param {string} [type] - 'paged', 'load_more' or 'infinite'. Default: 'paged'
+
+  @example
+  {% render 'tr-snippet-pagination', paginate: paginate, type: 'load_more' %}
+{% enddoc %}
+
+{% liquid
+  assign type = type | default: 'paged'
+%}
+
+{%- if type == 'load_more' or type == 'infinite' -%}
+  {%- if paginate.next -%}
+    {%- if type == 'infinite' -%}
+      {%- assign mode = 'infinite' -%}
+    {%- else -%}
+      {%- assign mode = 'load-more' -%}
+    {%- endif -%}
+    <tr-pagination class="<% style.Pagination %>" data-mode="{{ mode }}">
+      <button
+        type="button"
+        class="<% style.Pagination__more %>"
+        data-pagination-next="{{ paginate.next.url }}"
+      >
+        {{ 'general.pagination.load_more' | t }}
+      </button>
+      <noscript>
+        <a class="<% style.Pagination__more %>" href="{{ paginate.next.url }}">
+          {{ 'general.pagination.load_more' | t }}
+        </a>
+      </noscript>
+    </tr-pagination>
+  {%- endif -%}
+{%- elsif paginate.pages > 1 -%}
+  <tr-pagination class="<% style.Pagination %>" data-mode="paged">
+    <nav aria-label="{{ 'general.pagination.label' | t }}">
+      <ul class="<% style.Pagination__list %>" role="list">
+        {%- if paginate.previous -%}
+          <li>
+            <a
+              class="<% style.Pagination__link %> <% style.Pagination__link--arrow %>"
+              href="{{ paginate.previous.url }}"
+              rel="prev"
+              aria-label="{{ 'general.pagination.previous' | t }}"
+            >
+              {%- render 'tr-snippet-icon-chevron', icon_class: '<% style.Pagination__icon %> <% style.Pagination__icon--prev %>' -%}
+            </a>
+          </li>
+        {%- endif -%}
+
+        {%- for part in paginate.parts -%}
+          <li>
+            {%- if part.is_link -%}
+              <a
+                class="<% style.Pagination__link %>"
+                href="{{ part.url }}"
+                aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+              >
+                {{ part.title }}
+              </a>
+            {%- else -%}
+              {%- if part.title == paginate.current_page -%}
+                <span
+                  class="<% style.Pagination__link %> <% style.Pagination__link--current %>"
+                  aria-current="page"
+                  aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+                >
+                  {{ part.title }}
+                </span>
+              {%- else -%}
+                <span class="<% style.Pagination__link %> <% style.Pagination__link--gap %>">
+                  {{ part.title }}
+                </span>
+              {%- endif -%}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+
+        {%- if paginate.next -%}
+          <li>
+            <a
+              class="<% style.Pagination__link %> <% style.Pagination__link--arrow %>"
+              href="{{ paginate.next.url }}"
+              rel="next"
+              aria-label="{{ 'general.pagination.next' | t }}"
+            >
+              {%- render 'tr-snippet-icon-chevron', icon_class: '<% style.Pagination__icon %>' -%}
+            </a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </nav>
+  </tr-pagination>
+{%- endif -%}

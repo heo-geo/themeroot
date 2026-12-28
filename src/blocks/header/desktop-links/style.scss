@@ -1,0 +1,25 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  display: none;
+
+  @include mq.media-laptop {
+    display: flex;
+    align-items: center;
+    gap: var(--hdl-gap, 32px);
+    font-size: 15px;
+
+    > a,
+    > details > summary {
+      white-space: nowrap;
+      font-family: var(--hd-menu-font, inherit);
+      letter-spacing: var(--hd-menu-spacing, normal);
+      text-transform: var(--hd-menu-transform, none);
+    }
+
+    // No children yet: no empty flex box in the grid cell.
+    &:not(:has(> *)) {
+      display: none;
+    }
+  }
+}

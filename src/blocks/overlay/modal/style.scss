@@ -1,0 +1,104 @@
+@use '../../../scss/abstracts/settings';
+@use '../../../scss/abstracts/spacing';
+@use '../../../scss/abstracts/theme-colors' as colors;
+@use '../../../scss/functions/units';
+@use '../../../scss/mixins/buttons';
+
+.Root {
+  position: fixed;
+  inset: 0;
+  z-index: settings.$z-index-modal;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: units.rem-calc(spacing.$regular);
+
+  // Own solid-color layer fading with opacity: a background transition
+  // re-rasters with the panel and can drop out for a frame (a blink).
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: colors.$color-drawer-overlay;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out;
+    will-change: opacity;
+  }
+
+  &:global(.active) {
+    display: flex;
+  }
+
+  &:global(.animated)::before {
+    opacity: 1;
+  }
+
+  // One frame during an overlay handoff: no backdrop fade, so backdrops never
+  // double-stack.
+  &:global(.no-fade)::before {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transition: none;
+    }
+  }
+
+  &__panel {
+    width: 100%;
+    max-width: var(--modal-width, units.rem-calc(640));
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    padding: units.rem-calc(spacing.$mediumlarge);
+    border-radius: var(--modal-radius, #{units.rem-calc(12)});
+    background: colors.$color-bg-default;
+    box-shadow: 0 units.rem-calc(8) units.rem-calc(40) rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity 0.5s ease-in-out,
+      transform 0.5s ease-in-out;
+
+    &:global(.is-open) {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &__close {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin-left: auto;
+
+    @include buttons.close;
+  }
+
+  &__close-icon {
+    width: units.rem-calc(14);
+    height: units.rem-calc(14);
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: units.rem-calc(spacing.$regular);
+    margin-top: units.rem-calc(spacing.$small);
+    min-height: 0;
+    overflow-y: auto;
+  }
+}

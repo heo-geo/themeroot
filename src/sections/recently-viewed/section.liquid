@@ -1,0 +1,110 @@
+{% liquid
+  assign heading = section.settings.heading
+  assign rail_vars = '--rail-per-view: ' | append: section.settings.columns | append: '; --rail-per-view-mob: ' | append: section.settings.columns_mobile
+  if section.settings.title_font == 'heading'
+    assign rail_vars = rail_vars | append: '; --upsell-card-title-font: var(--font-heading); --upsell-card-title-spacing: var(--font-heading-letter-spacing)'
+  endif
+  if section.settings.title_uppercase
+    assign rail_vars = rail_vars | append: '; --upsell-card-title-transform: uppercase'
+  endif
+%}
+
+<div
+  class="<% style.Root %>"
+  style="<% fragments.css %>"
+  data-recently-viewed
+  data-exclude-id="{{ product.id }}"
+  data-limit="{{ section.settings.products_to_show }}"
+>
+  <tr-scroll-rail class="scroll-rail <% style.Root__rail %>" style="{{ rail_vars }}" data-label="{{ heading | escape }}">
+    <div class="<% style.Root__header %>">
+      {%- if heading != blank -%}
+        <h2 class="<% style.Root__heading %>">{{ heading }}</h2>
+      {%- endif -%}
+      <div class="<% style.Root__arrows %>">
+        <button type="button" class="<% style.Root__arrow %>" data-rail-prev aria-label="{{ 'accessibility.carousel.previous_slide' | t }}">
+          {%- render 'tr-snippet-icon-chevron', icon_class: '<% style.Root__arrow-icon %> <% style.Root__arrow-icon--prev %>' -%}
+        </button>
+        <button type="button" class="<% style.Root__arrow %>" data-rail-next aria-label="{{ 'accessibility.carousel.next_slide' | t }}">
+          {%- render 'tr-snippet-icon-chevron', icon_class: '<% style.Root__arrow-icon %>' -%}
+        </button>
+      </div>
+    </div>
+    <ul class="scroll-rail__track" data-rail-track></ul>
+  </tr-scroll-rail>
+</div>
+
+{% schema %}
+{
+  "name": "Recently viewed",
+  "tag": "section",
+  "class": "js-recently-viewed-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows the products this shopper viewed last, stored in their browser. Hidden until they've viewed another product."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Recently viewed"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Products per row (desktop)",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Products per row (mobile)",
+      "options": [
+        { "value": "1.5", "label": "1" },
+        { "value": "2.3", "label": "2" }
+      ],
+      "default": "2.3"
+    },
+    {
+      "type": "select",
+      "id": "title_font",
+      "label": "Card title font",
+      "options": [
+        { "value": "body", "label": "Body" },
+        { "value": "heading", "label": "Heading" }
+      ],
+      "default": "body"
+    },
+    {
+      "type": "checkbox",
+      "id": "title_uppercase",
+      "label": "Uppercase card titles",
+      "default": false
+    },
+    {
+      "$fragment": "section-padding",
+      "var": "recently-viewed",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recently viewed",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

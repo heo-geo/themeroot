@@ -1,0 +1,224 @@
+{%- liquid
+  assign color_groups = 'general,buttons,forms,cards,overlays' | split: ','
+  assign colors_general = '--color-bg-default:color_background,--color-text-primary:color_foreground,--color-text-subdued:color_text_subdued,--color-border-default:color_border,--color-focus:color_focus,--color-link:color_link,--color-link-hover:color_link_hover,--color-error:color_error,--color-success:color_success'
+  assign colors_buttons = '--color-primary:color_primary_background,--color-primary-text:color_primary_text,--color-primary-border:color_primary_border,--color-primary-hover-bg:color_primary_background_hover,--color-primary-hover-text:color_primary_text_hover,--color-primary-border-hover:color_primary_border_hover,--color-secondary-background:color_secondary_background,--color-secondary-text:color_secondary_text,--color-secondary-border:color_secondary_border,--color-secondary-background-hover:color_secondary_background_hover,--color-secondary-text-hover:color_secondary_text_hover,--color-secondary-border-hover:color_secondary_border_hover,--color-special-text:color_special_text,--color-special-text-hover:color_special_text_hover'
+  assign colors_forms = '--color-input-background:color_input_background,--color-input-text:color_input_text,--color-input-placeholder:color_input_placeholder,--color-input-border:color_input_border,--color-option-bg:color_option_background,--color-option-text:color_option_text,--color-option-bg-hover:color_option_background_hover,--color-option-text-hover:color_option_text_hover,--color-option-border:color_option_border,--color-option-bg-selected:color_option_background_selected,--color-option-text-selected:color_option_text_selected,--color-swatch-selected-border:color_swatch_selected_border'
+  assign colors_cards = '--color-card-background:color_card_background,--color-card-image-background:color_card_image_background,--color-card-text:color_card_text,--color-card-action-bg:color_card_action_background,--color-card-action-text:color_card_action_text,--color-card-action-bg-hover:color_card_action_background_hover,--color-card-action-text-hover:color_card_action_text_hover,--color-placeholder-bg:color_placeholder_background,--color-placeholder-fill:color_placeholder_illustration,--color-badge-sale-bg:color_badge_sale_background,--color-badge-sale-text:color_badge_sale_text,--color-badge-sold-out-bg:color_badge_sold_out_background,--color-badge-sold-out-text:color_badge_sold_out_text,--color-badge-low-stock-bg:color_badge_low_stock_background,--color-badge-low-stock-text:color_badge_low_stock_text,--color-pagination-active-bg:color_pagination_active_background,--color-pagination-active-text:color_pagination_active_text'
+  assign colors_overlays = '--color-drawer-background:color_drawer_background,--color-slider-arrow-icon:color_slider_arrow_icon,--color-slider-arrow-bg:color_slider_arrow_background,--color-slider-arrow-border:color_slider_arrow_border,--color-slider-scrollbar-track:color_slider_scrollbar_track,--color-slider-scrollbar-drag:color_slider_scrollbar_drag'
+  assign button_styles = 'primary,secondary,text,special' | split: ','
+-%}
+
+<div class="<% style.root %>">
+  <header class="<% style.header %>">
+    <div class="<% style.header__inner %>">
+      <h2 class="<% style.header__title %>">{{ 'title' | t }}</h2>
+      <nav aria-label="{{ 'nav_label' | t }}">
+        <ul class="<% style.nav %>" role="list">
+          <li><a class="<% style.nav__link %>" href="#tokens-colors">{{ 'colors_title' | t }}</a></li>
+          <li><a class="<% style.nav__link %>" href="#tokens-typography">{{ 'typography_title' | t }}</a></li>
+          <li><a class="<% style.nav__link %>" href="#tokens-buttons">{{ 'buttons_title' | t }}</a></li>
+          <li><a class="<% style.nav__link %>" href="#tokens-shape">{{ 'shape_title' | t }}</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="tokens-colors" class="<% style.group %>" aria-labelledby="tokens-colors-title">
+    <h2 id="tokens-colors-title" class="<% style.group__title %>">{{ 'colors_title' | t }}</h2>
+    {%- for group in color_groups -%}
+      {%- liquid
+        case group
+          when 'general'
+            assign pairs = colors_general | split: ','
+          when 'buttons'
+            assign pairs = colors_buttons | split: ','
+          when 'forms'
+            assign pairs = colors_forms | split: ','
+          when 'cards'
+            assign pairs = colors_cards | split: ','
+          when 'overlays'
+            assign pairs = colors_overlays | split: ','
+        endcase
+        assign group_key = 'colors_' | append: group
+      -%}
+      <h3 class="<% style.group__subtitle %>">{{ group_key | t }}</h3>
+      <ul class="<% style.swatches %>" role="list">
+        {%- for pair in pairs -%}
+          {%- liquid
+            assign token = pair | split: ':' | first
+            assign setting_id = pair | split: ':' | last
+          -%}
+          <li class="<% style.swatch %>">
+            <span class="<% style.swatch__chip %>" style="background: var({{ token }})"></span>
+            <code class="<% style.swatch__token %>">{{ token }}</code>
+            <span class="<% style.swatch__value %>">{{ settings[setting_id] }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endfor -%}
+  </section>
+
+  <section id="tokens-typography" class="<% style.group %>" aria-labelledby="tokens-typography-title">
+    <h2 id="tokens-typography-title" class="<% style.group__title %>">{{ 'typography_title' | t }}</h2>
+    <dl class="<% style.facts %>">
+      <div>
+        <dt><code>--font-heading</code></dt>
+        <dd>{{ settings.heading_font.family }} {{ settings.heading_font.weight }}</dd>
+      </div>
+      <div>
+        <dt><code>--font-heading-transform</code></dt>
+        <dd>{{ settings.heading_text_transform }}</dd>
+      </div>
+      <div>
+        <dt><code>--font-heading-letter-spacing</code></dt>
+        <dd>{{ settings.heading_letter_spacing }}%</dd>
+      </div>
+      <div>
+        <dt><code>--font-heading-line-height</code></dt>
+        <dd>{{ settings.heading_line_height }}</dd>
+      </div>
+      <div>
+        <dt><code>--font-body</code></dt>
+        <dd>{{ settings.body_font.family }} {{ settings.body_font.weight }}</dd>
+      </div>
+    </dl>
+    <div class="<% style.type %>">
+      {%- for i in (1..6) -%}
+        <p class="<% style.type__heading %> <% style.type__heading %>--h{{ i }}">
+          {{ 'heading_sample' | t: level: i }}
+        </p>
+      {%- endfor -%}
+      <p class="<% style.type__body %>">{{ 'body_sample' | t }}</p>
+      <p class="<% style.type__small %>">{{ 'small_sample' | t }}</p>
+    </div>
+  </section>
+
+  <section id="tokens-buttons" class="<% style.group %>" aria-labelledby="tokens-buttons-title">
+    <h2 id="tokens-buttons-title" class="<% style.group__title %>">{{ 'buttons_title' | t }}</h2>
+    <ul class="<% style.buttons %>" role="list">
+      {%- for button_style in button_styles -%}
+        {%- liquid
+          assign label_key = 'button_' | append: button_style
+          assign size_key = 'button_' | append: button_style | append: '_font_size'
+          assign radius_key = 'button_' | append: button_style | append: '_border_radius'
+        -%}
+        <li class="<% style.buttons__item %>">
+          <button type="button" class="btn btn--{{ button_style }}">{{ label_key | t }}</button>
+          <code class="<% style.swatch__token %>">.btn--{{ button_style }}</code>
+          <span class="<% style.swatch__value %>">{{ settings[size_key] }}px · {{ 'radius' | t }} {{ settings[radius_key] }}px</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+
+  <section id="tokens-shape" class="<% style.group %>" aria-labelledby="tokens-shape-title">
+    <h2 id="tokens-shape-title" class="<% style.group__title %>">{{ 'shape_title' | t }}</h2>
+    <ul class="<% style.shapes %>" role="list">
+      <li class="<% style.shapes__item %>">
+        <span class="<% style.shapes__card %>"></span>
+        <code class="<% style.swatch__token %>">--theme-card-image-ratio</code>
+        <span class="<% style.swatch__value %>">{{ settings.card_image_ratio }}</span>
+        <code class="<% style.swatch__token %>">--theme-card-radius</code>
+        <span class="<% style.swatch__value %>">{{ settings.card_corner_radius }}px</span>
+      </li>
+      <li class="<% style.shapes__item %>">
+        <label class="visually-hidden" for="TokensInput-{{ section.id }}">{{ 'input_sample' | t }}</label>
+        <input
+          id="TokensInput-{{ section.id }}"
+          class="<% style.shapes__input %>"
+          type="text"
+          placeholder="{{ 'input_sample' | t }}"
+        >
+        <code class="<% style.swatch__token %>">--theme-input-radius</code>
+        <span class="<% style.swatch__value %>">{{ settings.input_border_radius }}px</span>
+      </li>
+      <li class="<% style.shapes__item %>">
+        <span class="<% style.shapes__badges %>">
+          <span class="<% style.shapes__badge %> <% style.shapes__badge %>--sale">{{ 'badge_sale' | t }}</span>
+          <span class="<% style.shapes__badge %> <% style.shapes__badge %>--sold-out">{{ 'badge_sold_out' | t }}</span>
+          <span class="<% style.shapes__badge %> <% style.shapes__badge %>--low-stock">{{ 'badge_low_stock' | t }}</span>
+        </span>
+        <code class="<% style.swatch__token %>">--theme-badge-radius</code>
+        <span class="<% style.swatch__value %>">{{ settings.badge_corner_radius }}px</span>
+      </li>
+      <li class="<% style.shapes__item %>">
+        <span class="<% style.shapes__container %>"></span>
+        <code class="<% style.swatch__token %>">--theme-container</code>
+        <span class="<% style.swatch__value %>">{{ settings.container_width }}px</span>
+      </li>
+    </ul>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Style Guide",
+  "disabled_on": { "groups": ["*"] },
+  "tag": "section",
+  "class": "<% style.wrapper %>",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Every value on this page comes from Theme settings. Change a setting to see its token update here."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Style Guide",
+      "category": "Developer"
+    }
+  ],
+  "locales": {
+    "en": {
+      "title": "Design tokens",
+      "nav_label": "Token groups",
+      "colors_title": "Colors",
+      "colors_general": "General",
+      "colors_buttons": "Buttons",
+      "colors_forms": "Forms and options",
+      "colors_cards": "Cards, badges and pagination",
+      "colors_overlays": "Drawers and sliders",
+      "typography_title": "Typography",
+      "heading_sample": "Heading {{ level }}",
+      "body_sample": "Body text sets the reading rhythm of the store. It should stay comfortable at long line lengths and support bold, italic and linked text.",
+      "small_sample": "Small text for captions, help text and metadata.",
+      "buttons_title": "Buttons",
+      "button_primary": "Primary",
+      "button_secondary": "Secondary",
+      "button_text": "Text",
+      "button_special": "Special",
+      "radius": "radius",
+      "shape_title": "Shape and layout",
+      "input_sample": "Form field",
+      "badge_sale": "Sale",
+      "badge_sold_out": "Sold out",
+      "badge_low_stock": "Low stock"
+    },
+    "es": {
+      "title": "Tokens de diseño",
+      "nav_label": "Grupos de tokens",
+      "colors_title": "Colores",
+      "colors_general": "General",
+      "colors_buttons": "Botones",
+      "colors_forms": "Formularios y opciones",
+      "colors_cards": "Tarjetas, insignias y paginación",
+      "colors_overlays": "Paneles y carruseles",
+      "typography_title": "Tipografía",
+      "heading_sample": "Encabezado {{ level }}",
+      "body_sample": "El texto de cuerpo marca el ritmo de lectura de la tienda. Debe ser cómodo en líneas largas y admitir negrita, cursiva y enlaces.",
+      "small_sample": "Texto pequeño para pies de foto, ayuda y metadatos.",
+      "buttons_title": "Botones",
+      "button_primary": "Principal",
+      "button_secondary": "Secundario",
+      "button_text": "Texto",
+      "button_special": "Especial",
+      "radius": "radio",
+      "shape_title": "Forma y diseño",
+      "input_sample": "Campo de formulario",
+      "badge_sale": "Oferta",
+      "badge_sold_out": "Agotado",
+      "badge_low_stock": "Pocas unidades"
+    }
+  }
+}
+{% endschema %}

@@ -1,0 +1,92 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  display: var(--hl-display-mob, inline-flex);
+  align-items: center;
+  font-family: var(--hl-font-family, inherit);
+  letter-spacing: var(--hl-letter-spacing, inherit);
+  text-transform: var(--hl-text-transform, inherit);
+  font-size: var(--hl-font-size-mob, inherit);
+  line-height: var(--hl-line-height-mob, inherit);
+  padding-block: var(--hl-padding-block-mob, 0);
+  padding-inline: var(--hl-padding-inline-mob, 0);
+  border: var(--hl-border-width, 0) solid var(--hl-custom-border, transparent);
+  border-radius: var(--hl-border-radius, 0);
+  background-color: var(--hl-custom-bg, transparent);
+  color: var(--hl-custom-text, inherit);
+  text-decoration: none;
+  // No inherited-color transition: it lags a parent that is already animating
+  // (e.g. the header fade).
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+
+  &--custom-colors {
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  // No opacity transition: Safari then stops animating this element's
+  // ::before/::after brackets.
+  &:hover {
+    background-color: var(
+      --hl-custom-hover-bg,
+      var(--hl-custom-bg, transparent)
+    );
+    border-color: var(
+      --hl-custom-hover-border,
+      var(--hl-custom-border, transparent)
+    );
+    color: var(--hl-custom-hover-text, var(--hl-custom-text, inherit));
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  &::before,
+  &::after {
+    display: inline-block;
+    transition: transform 0.15s ease;
+  }
+
+  &::before {
+    content: var(--hl-bracket-open, '');
+    margin-right: var(--hl-bracket-gap, 0);
+  }
+
+  &::after {
+    content: var(--hl-bracket-close, '');
+    margin-left: var(--hl-bracket-gap, 0);
+  }
+
+  &:hover,
+  &:focus-visible {
+    &::before {
+      transform: translateX(var(--hl-bracket-hover-offset, 0));
+    }
+
+    &::after {
+      transform: translateX(calc(-1 * var(--hl-bracket-hover-offset, 0)));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &::before,
+    &::after {
+      transition: none;
+    }
+  }
+
+  @include mq.media-laptop {
+    display: var(--hl-display, var(--hl-display-mob, inline-flex));
+    font-size: var(--hl-font-size, var(--hl-font-size-mob, inherit));
+    line-height: var(--hl-line-height, var(--hl-line-height-mob, inherit));
+    padding-block: var(--hl-padding-block, var(--hl-padding-block-mob, 0));
+    padding-inline: var(--hl-padding-inline, var(--hl-padding-inline-mob, 0));
+  }
+}

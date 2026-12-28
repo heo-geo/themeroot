@@ -1,0 +1,49 @@
+{% doc %}
+Renders the add to cart icon button for a product card, reading
+`closest.product` from its parent card. It adds the product's first
+available variant and never opens quick shop, whatever Theme settings >
+Product cards > Enable quick shop says.
+
+Intentionally not registered in the Builder — it needs a parent
+`_tr-block-product-card-root`/`_tr-block-product-card-mini` block's product
+context to render meaningfully, same as `_tr-block-product-card-content`.
+{% enddoc %}
+
+{% liquid
+  assign card_product = closest.product | default: product
+  assign selected_variant = card_product.selected_or_first_available_variant
+  assign css_vars = '--product-card-mini-action-size: ' | append: block.settings.size | append: 'px'
+  # Blank colors fall back to the theme's card colors.
+  if block.settings.background_color != blank
+    assign css_vars = css_vars | append: '; --product-card-mini-action-bg: ' | append: block.settings.background_color
+  endif
+  if block.settings.background_color_hover != blank
+    assign css_vars = css_vars | append: '; --product-card-mini-action-bg-hover: ' | append: block.settings.background_color_hover
+  endif
+  if block.settings.icon_color_hover != blank
+    assign css_vars = css_vars | append: '; --product-card-mini-action-icon-hover: ' | append: block.settings.icon_color_hover
+  endif
+%}
+
+{% if card_product != blank %}
+  <tr-product-card-mini-action class="tr-block-product-card-action" style="{{ css_vars }}" {{ block.shopify_attributes }}>
+    <script class="js-product-card-mini-data" type="application/json">
+      { "id": {{ card_product.id }}, "title": {{ card_product.title | json }}, "handle": {{ card_product.handle | json }}, "variants": {{ card_product.variants | json }}, "options": {{ card_product.options | json }}, "options_with_values": {{ card_product.options_with_values | json }}, "has_only_default_variant": {{ card_product.has_only_default_variant | json }}, "selected_or_first_available_variant": {{ selected_variant | json }} }
+    </script>
+    <noscript><a href="{{ card_product.url }}" class="tr-block-product-card-action-link"><span class="visually-hidden">{{ 'general.product_card.view_product' | t }}</span>{% render 'tr-snippet-icon-bag' %}</a></noscript>
+  </tr-product-card-mini-action>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product card action",
+  "tag": null,
+  "settings": [
+    { "type": "range", "id": "size", "label": "Size", "min": 24, "max": 80, "step": 2, "unit": "px", "default": 36 },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#f2f2f2" },
+    { "type": "color", "id": "background_color_hover", "label": "Hover background color", "default": "#111111" },
+    { "type": "color", "id": "icon_color_hover", "label": "Hover icon color", "default": "#ffffff" }
+  ],
+  "presets": [{ "name": "Product card action" }]
+}
+{% endschema %}

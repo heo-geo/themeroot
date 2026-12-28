@@ -1,0 +1,55 @@
+@use '../functions/units';
+@use '../abstracts/settings';
+@use '../abstracts/theme-colors' as colors;
+@use '../mixins/mq';
+@use '../mixins/buttons' as btn;
+
+#MainContent:has(.shopify-challenge__container) {
+  display: grid;
+  place-items: center;
+  min-height: 50svh;
+  padding: units.rem-calc(32) units.rem-calc(16);
+}
+
+#MainContent .shopify-challenge {
+  &__container {
+    width: min(100%, units.rem-calc(520));
+    padding: units.rem-calc(24);
+    margin: 0;
+    color: colors.$color-text-primary;
+    background: colors.$color-bg-default;
+    border: 1px solid colors.$color-border-default;
+    border-radius: units.rem-calc(8);
+    box-shadow: 0 units.rem-calc(12) units.rem-calc(32) rgb(0 0 0 / 10%);
+    font-family: settings.$font-body;
+
+    @include mq.media-laptop {
+      padding: units.rem-calc(40);
+    }
+  }
+
+  &__message {
+    margin: 0 0 units.rem-calc(24);
+    font-family: settings.$font-heading;
+    font-size: clamp(units.rem-calc(24), 5vw, units.rem-calc(36));
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  &__button {
+    @include btn.primary;
+    width: 100%;
+    margin-block-start: units.rem-calc(24);
+  }
+}
+
+#captcha_form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#h-captcha {
+  max-width: 100%;
+  overflow-x: auto;
+}

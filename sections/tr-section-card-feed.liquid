@@ -1,0 +1,22 @@
+{%- comment -%} Fetched, never placed: rails request it with section_id=tr-section-card-feed on a product URL (one card) or the recommendations endpoint. {%- endcomment -%}
+<ul data-card-feed>
+  {%- if recommendations.performed? -%}
+    {%- for recommendation in recommendations.products -%}
+      <li class="scroll-rail__item" data-product-id="{{ recommendation.id }}">
+        {%- render 'tr-snippet-upsell-card', card_product: recommendation -%}
+      </li>
+    {%- endfor -%}
+  {%- elsif product -%}
+    <li class="scroll-rail__item" data-product-id="{{ product.id }}">
+      {%- render 'tr-snippet-upsell-card', card_product: product -%}
+    </li>
+  {%- endif -%}
+</ul>
+
+{% schema %}
+{
+  "name": "Card feed",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

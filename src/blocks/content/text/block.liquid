@@ -1,0 +1,104 @@
+{% doc %}
+Renders rich-text body copy with configurable font size, line height,
+alignment, max width, color, and padding, per breakpoint.
+
+{% render 'tr-block-content-text' %}
+{% enddoc %}
+
+{% liquid
+  assign max_width = block.settings.max_width
+  assign max_width_mob = block.settings.max_width_mobile
+
+  if max_width == 0
+    assign max_width_val = 'initial'
+  else
+    assign max_width_val = max_width | append: 'px'
+  endif
+
+  if max_width_mob == 0
+    assign max_width_mob_val = 'initial'
+  else
+    assign max_width_mob_val = max_width_mob | append: 'px'
+  endif
+
+  assign color = block.settings.color
+
+  assign css_vars = '--text-align-mob: ' | append: block.settings.alignment_mobile
+  assign css_vars = css_vars | append: '; --text-align: ' | append: block.settings.alignment
+  assign css_vars = css_vars | append: '; --text-font-size-mob: ' | append: block.settings.font_size_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --text-font-size: ' | append: block.settings.font_size | append: 'px'
+  assign css_vars = css_vars | append: '; --text-line-height-mob: ' | append: block.settings.line_height_mobile
+  assign css_vars = css_vars | append: '; --text-line-height: ' | append: block.settings.line_height
+  assign css_vars = css_vars | append: '; --text-max-width-mob: ' | append: max_width_mob_val
+  assign css_vars = css_vars | append: '; --text-max-width: ' | append: max_width_val
+  if color != blank
+    assign css_vars = css_vars | append: '; --text-color: ' | append: color
+  endif
+%}
+
+<div
+  class="<% style.Root %> o-rte"
+  style="{{ css_vars }}; <% fragments.css %>"
+  {{ block.shopify_attributes }}
+>
+  {{ block.settings.text }}
+</div>
+
+{% schema %}
+{
+  "name": "Text",
+  "tag": null,
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Use this text block to share information about your products, brand, or services.</p>"
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Color"
+    },
+    {
+      "type": "header",
+      "content": "Desktop"
+    },
+    {"$fragment": "typography", "var": "text", "size_min": 10, "size_max": 80, "size_step": 1, "size_default": 16, "line_height_default": 1.6, "css": false},
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max width",
+      "min": 0,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = no limit"
+    },
+    {"$fragment": "padding", "var": "text"},
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {"$fragment": "typography", "var": "text", "breakpoint": "mobile", "size_min": 10, "size_max": 80, "size_step": 1, "size_default": 16, "line_height_default": 1.6, "css": false},
+    {
+      "type": "range",
+      "id": "max_width_mobile",
+      "label": "Max width",
+      "min": 0,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = no limit"
+    },
+    {"$fragment": "padding", "var": "text", "breakpoint": "mobile"}
+  ],
+  "presets": [
+    {
+      "name": "Text"
+    }
+  ]
+}
+{% endschema %}

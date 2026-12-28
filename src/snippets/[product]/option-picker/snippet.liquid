@@ -1,0 +1,84 @@
+{% doc %}
+  One fieldset of native radios per product option, with Shopify swatches.
+  Each radio carries its option value id: `<tr-product-form>` re-renders the
+  form for `?option_values=` and Shopify resolves the variant and each
+  value's availability, so products with up to 2,048 variants work.
+  Without JS the form's variant select is used instead.
+
+  @param {product} form_product - The product whose options to render
+  @param {string} form_id - The product form's id, used to make input ids unique
+  @param {boolean} [show_option_labels] - Show "Color: Red" above each option. Default: true
+  @param {boolean} [no_selection] - Render every value unchecked (quick shop before the first choice). Default: false
+
+  @example
+  {% render 'tr-snippet-product-option-picker', form_product: product, form_id: 'ProductForm-1' %}
+{% enddoc %}
+
+{%- liquid
+  assign show_option_labels = show_option_labels | default: true, allow_false: true
+  assign sold_out_label = 'products.form.sold_out' | t
+  assign swatch_titles = settings.swatch_option_titles | split: ','
+-%}
+
+<div class="product-form__options" data-option-picker data-product-region="options">
+  {%- for option in form_product.options_with_values -%}
+    {%- liquid
+      # <tr-product-form> colors theme-catalog swatches; until then they're hidden swatch-shaped buttons, not text pills that jump
+      assign option_key = option.name | handleize
+      assign catalog_option = false
+      for title in swatch_titles
+        assign title_key = title | handleize
+        if title_key != blank and title_key == option_key
+          assign catalog_option = true
+          break
+        endif
+      endfor
+    -%}
+    <fieldset class="product-form__option-group" data-option-name="{{ option.name | escape }}">
+      <legend class="{% if show_option_labels %}product-form__option-label{% else %}visually-hidden{% endif %}">
+        <span>{{ option.name }}:</span>
+        <span class="product-form__option-value" data-option-selected>{% unless no_selection %}{{ option.selected_value }}{% endunless %}</span>
+      </legend>
+      <div class="product-form__option-values">
+        {%- for value in option.values -%}
+          {%- liquid
+            assign input_id = form_id | append: '-' | append: option.position | append: '-' | append: forloop.index
+            assign swatch_style = ''
+            if value.swatch.image != blank
+              assign swatch_url = value.swatch.image | image_url: width: 96
+              assign swatch_style = 'background-image: url(' | append: swatch_url | append: '); background-size: cover'
+            elsif value.swatch.color != blank
+              assign swatch_style = 'background-color: ' | append: value.swatch.color
+            endif
+            assign value_selected = value.selected
+            if no_selection
+              assign value_selected = false
+            endif
+            assign swatch_pending = false
+            if swatch_style == blank and catalog_option
+              assign swatch_pending = true
+            endif
+          -%}
+          <label
+            for="{{ input_id }}"
+            class="product-form__option-btn{% if swatch_style != blank or swatch_pending %} product-form__option-btn--swatch{% endif %}{% if swatch_pending %} product-form__option-btn--pending{% endif %}{% if value_selected %} product-form__option-btn--selected{% endif %}{% unless value.available %} product-form__option-btn--unavailable{% endunless %}"
+            {% if swatch_style != blank %}style="{{ swatch_style }}"{% endif %}
+            data-option-value="{{ value | escape }}"
+          >
+            <input
+              type="radio"
+              class="visually-hidden"
+              id="{{ input_id }}"
+              name="{{ form_id }}-option-{{ option.position }}"
+              value="{{ value | escape }}"
+              data-option-value-id="{{ value.id }}"
+              {% if value_selected %}checked{% endif %}
+            >
+            <span{% if swatch_style != blank or swatch_pending %} class="visually-hidden"{% endif %} data-option-text>{{ value }}</span>
+            <span class="visually-hidden" data-sold-out {% if value.available %}hidden{% endif %}>({{ sold_out_label }})</span>
+          </label>
+        {%- endfor -%}
+      </div>
+    </fieldset>
+  {%- endfor -%}
+</div>

@@ -1,0 +1,382 @@
+{% doc %}
+A countdown to a date and time in a chosen time zone, with optional
+heading, plain or boxed digits and unit labels per breakpoint.
+`<tr-countdown>` fills in the time left every second and, at the end,
+hides the block or shows its message.
+
+{% render 'tr-block-content-countdown' %}
+{% enddoc %}
+
+{%- liquid
+  assign s = block.settings
+
+  assign units = ''
+  if s.show_days
+    assign units = 'days,'
+  endif
+  assign units = units | append: 'hours,minutes'
+  if s.show_seconds
+    assign units = units | append: ',seconds'
+  endif
+  assign units = units | split: ','
+
+  assign css_vars = '--countdown-label-size-mob: ' | append: s.label_size_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --countdown-label-size: ' | append: s.label_size | append: 'px'
+  assign css_vars = css_vars | append: '; --countdown-heading-size-mob: ' | append: s.heading_size_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --countdown-heading-size: ' | append: s.heading_size | append: 'px'
+  assign css_vars = css_vars | append: '; --countdown-gap-mob: ' | append: s.gap_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --countdown-gap: ' | append: s.gap | append: 'px'
+  if s.digits_color != blank
+    assign css_vars = css_vars | append: '; --countdown-digits-color: ' | append: s.digits_color
+  endif
+  if s.label_color != blank
+    assign css_vars = css_vars | append: '; --countdown-label-color: ' | append: s.label_color
+  endif
+  if s.box_background != blank
+    assign css_vars = css_vars | append: '; --countdown-box-background: ' | append: s.box_background
+  endif
+-%}
+
+<tr-countdown
+  class="<% style.Root %>"
+  style="{{ css_vars }}; <% fragments.css %>"
+  data-style="{{ s.style }}"
+  data-labels="{{ s.labels }}"
+  data-label-position="{{ s.label_position }}"
+  data-end-date="{{ s.end_date | escape }}"
+  data-end-time="{{ s.end_time | escape }}"
+  data-zone="{{ s.time_zone }}"
+  data-store-offset="{{ 'now' | date: '%z' }}"
+  data-on-end="{{ s.on_end }}"
+  data-show-days="{{ s.show_days }}"
+  data-show-seconds="{{ s.show_seconds }}"
+  {{ block.shopify_attributes }}
+>
+  {%- if s.heading != blank -%}
+    <p class="<% style.Heading %>">{{ s.heading }}</p>
+  {%- endif -%}
+  <div class="<% style.Units %>" role="timer" aria-hidden="true" data-countdown-units>
+    {%- for unit in units -%}
+      {%- if s.show_separator and forloop.first == false -%}
+        <span class="<% style.Separator %>">:</span>
+      {%- endif -%}
+      <span class="<% style.Unit %>">
+        <span class="<% style.Value %>" data-countdown-value="{{ unit }}">00</span>
+        {%- if s.labels == 'full' -%}
+          <span class="<% style.Label %>">
+            {%- case unit -%}
+              {%- when 'days' -%}
+                {{- 'general.countdown.days' | t -}}
+              {%- when 'hours' -%}
+                {{- 'general.countdown.hours' | t -}}
+              {%- when 'minutes' -%}
+                {{- 'general.countdown.minutes' | t -}}
+              {%- else -%}
+                {{- 'general.countdown.seconds' | t -}}
+            {%- endcase -%}
+          </span>
+        {%- elsif s.labels == 'short' -%}
+          <span class="<% style.Label %>">
+            {%- case unit -%}
+              {%- when 'days' -%}
+                {{- 'general.countdown.days_short' | t -}}
+              {%- when 'hours' -%}
+                {{- 'general.countdown.hours_short' | t -}}
+              {%- when 'minutes' -%}
+                {{- 'general.countdown.minutes_short' | t -}}
+              {%- else -%}
+                {{- 'general.countdown.seconds_short' | t -}}
+            {%- endcase -%}
+          </span>
+        {%- endif -%}
+      </span>
+    {%- endfor -%}
+  </div>
+  <p class="visually-hidden" data-countdown-ends>
+    {{- 'general.countdown.ends' | t: date: s.end_date, time: s.end_time -}}
+  </p>
+  {%- if s.on_end == 'message' and s.end_message != blank -%}
+    <p class="<% style.Message %>" data-countdown-message hidden>{{ s.end_message }}</p>
+  {%- endif -%}
+  {%- if request.design_mode -%}
+    <p class="<% style.Notice %>" data-countdown-invalid hidden>
+      {{- 'general.countdown.invalid' | t -}}
+    </p>
+    <p class="<% style.Notice %>" data-countdown-hidden-note hidden>
+      {{- 'general.countdown.hidden_after_end' | t -}}
+    </p>
+  {%- endif -%}
+</tr-countdown>
+
+{% schema %}
+{
+  "name": "Countdown",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End date",
+      "placeholder": "2026-12-31",
+      "info": "Year-month-day, for example 2026-12-31."
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "End time",
+      "default": "23:59",
+      "info": "24-hour time, for example 18:30."
+    },
+    {
+      "type": "select",
+      "id": "time_zone",
+      "label": "Time zone",
+      "options": [
+        { "value": "store", "label": "Store time zone" },
+        { "value": "local", "label": "Shopper's time zone" },
+        { "value": "UTC", "label": "UTC" },
+        { "value": "Pacific/Honolulu", "label": "Honolulu" },
+        { "value": "America/Anchorage", "label": "Anchorage" },
+        { "value": "America/Los_Angeles", "label": "Los Angeles" },
+        { "value": "America/Denver", "label": "Denver" },
+        { "value": "America/Chicago", "label": "Chicago" },
+        { "value": "America/New_York", "label": "New York" },
+        { "value": "America/Toronto", "label": "Toronto" },
+        { "value": "America/Mexico_City", "label": "Mexico City" },
+        { "value": "America/Sao_Paulo", "label": "São Paulo" },
+        { "value": "Europe/London", "label": "London" },
+        { "value": "Europe/Dublin", "label": "Dublin" },
+        { "value": "Europe/Lisbon", "label": "Lisbon" },
+        { "value": "Europe/Madrid", "label": "Madrid" },
+        { "value": "Europe/Paris", "label": "Paris" },
+        { "value": "Europe/Berlin", "label": "Berlin" },
+        { "value": "Europe/Rome", "label": "Rome" },
+        { "value": "Europe/Amsterdam", "label": "Amsterdam" },
+        { "value": "Europe/Stockholm", "label": "Stockholm" },
+        { "value": "Europe/Warsaw", "label": "Warsaw" },
+        { "value": "Europe/Athens", "label": "Athens" },
+        { "value": "Europe/Kyiv", "label": "Kyiv" },
+        { "value": "Europe/Istanbul", "label": "Istanbul" },
+        { "value": "Asia/Dubai", "label": "Dubai" },
+        { "value": "Asia/Kolkata", "label": "India" },
+        { "value": "Asia/Bangkok", "label": "Bangkok" },
+        { "value": "Asia/Singapore", "label": "Singapore" },
+        { "value": "Asia/Hong_Kong", "label": "Hong Kong" },
+        { "value": "Asia/Shanghai", "label": "Shanghai" },
+        { "value": "Asia/Tokyo", "label": "Tokyo" },
+        { "value": "Asia/Seoul", "label": "Seoul" },
+        { "value": "Australia/Perth", "label": "Perth" },
+        { "value": "Australia/Sydney", "label": "Sydney" },
+        { "value": "Pacific/Auckland", "label": "Auckland" }
+      ],
+      "default": "store",
+      "info": "Store time zone uses today's offset, so an end date after a daylight saving change can be an hour off. Pick a city to follow daylight saving."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_days",
+      "label": "Show days",
+      "default": true,
+      "info": "When off, days are counted as hours."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_seconds",
+      "label": "Show seconds",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Optional line above the timer."
+    },
+    {
+      "type": "select",
+      "id": "on_end",
+      "label": "When the timer ends",
+      "options": [
+        { "value": "hide", "label": "Hide the block" },
+        { "value": "message", "label": "Show a message" }
+      ],
+      "default": "hide"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "end_message",
+      "label": "Message",
+      "default": "This offer has ended.",
+      "visible_if": "{{ block.settings.on_end == 'message' }}"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "plain", "label": "Plain" },
+        { "value": "boxed", "label": "Boxed" }
+      ],
+      "default": "plain"
+    },
+    {
+      "type": "select",
+      "id": "labels",
+      "label": "Unit labels",
+      "options": [
+        { "value": "full", "label": "Full (Days)" },
+        { "value": "short", "label": "Short (d)" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "select",
+      "id": "label_position",
+      "label": "Label position",
+      "options": [
+        { "value": "below", "label": "Below the number" },
+        { "value": "beside", "label": "Beside the number" }
+      ],
+      "default": "below",
+      "visible_if": "{{ block.settings.labels != 'none' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_separator",
+      "label": "Show colon between units",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "digits_color",
+      "label": "Digits color"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Label color",
+      "info": "Leave blank for a muted text color."
+    },
+    {
+      "type": "color",
+      "id": "box_background",
+      "label": "Box background",
+      "visible_if": "{{ block.settings.style == 'boxed' }}"
+    },
+    {
+      "type": "header",
+      "content": "Desktop"
+    },
+    {
+      "$fragment": "typography",
+      "var": "countdown",
+      "size_min": 12,
+      "size_max": 120,
+      "size_step": 2,
+      "size_default": 40,
+      "line_height_default": 1.1
+    },
+    {
+      "type": "range",
+      "id": "label_size",
+      "label": "Label size",
+      "min": 8,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between units",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "$fragment": "padding",
+      "var": "countdown"
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "$fragment": "typography",
+      "var": "countdown",
+      "breakpoint": "mobile",
+      "size_min": 12,
+      "size_max": 120,
+      "size_step": 2,
+      "size_default": 28,
+      "line_height_default": 1.1
+    },
+    {
+      "type": "range",
+      "id": "label_size_mobile",
+      "label": "Label size",
+      "min": 8,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size",
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Gap between units",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "$fragment": "padding",
+      "var": "countdown",
+      "breakpoint": "mobile"
+    },
+    {
+      "$fragment": "border",
+      "var": "countdown-box",
+      "heading": "Box border"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Countdown"
+    }
+  ]
+}
+{% endschema %}

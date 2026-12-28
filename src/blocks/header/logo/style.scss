@@ -1,0 +1,34 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  display: inline-flex;
+  flex-shrink: 0;
+
+  &__img {
+    display: block;
+    width: var(--header-logo-width-mob, 100px);
+    height: auto;
+
+    @include mq.media-laptop {
+      width: var(--header-logo-width, var(--header-logo-width-mob, 140px));
+    }
+  }
+
+  &__img--white {
+    display: none;
+  }
+
+  &--single-variant &__img--white {
+    display: block;
+  }
+
+  :global(.js-header-wrapper.is-transparent) & {
+    &__img--default {
+      display: none;
+    }
+
+    &__img--white {
+      display: block;
+    }
+  }
+}

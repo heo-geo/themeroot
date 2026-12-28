@@ -1,0 +1,370 @@
+{
+  "date_formats": {
+    "month_day_year": "%B %d, %Y"
+  },
+  "accessibility": {
+    "account": "Customer account",
+    "logo_alt": "Logo",
+    "skip_to_content": "Skip to main content",
+    "carousel": {
+      "label": "Carousel",
+      "previous_slide": "Previous slide",
+      "next_slide": "Next slide",
+      "start_rotation": "Start slide rotation",
+      "stop_rotation": "Stop slide rotation",
+      "slide": "Slide {{ index }} of {{ total }}"
+    },
+    "new_window": "Opens in a new tab"
+  },
+  "actions": {
+    "close": "Close",
+    "submit": "Submit"
+  },
+  "contact": {
+    "form": {
+      "post_success": "Thank you for contacting us. We will be in touch shortly.",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone number (optional)",
+      "message": "Message",
+      "send": "Send message"
+    }
+  },
+  "general": {
+    "breadcrumbs": {
+      "label": "Breadcrumb",
+      "home": "Home"
+    },
+    "search": {
+      "title": "Search",
+      "search": "Search",
+      "placeholder": "Search our store",
+      "results_for": "Search results for \"{{ terms }}\"",
+      "no_results_html": "No results found for &ldquo;{{ terms }}&rdquo;.",
+      "results_count": {
+        "one": "{{ count }} result for \"{{ terms }}\"",
+        "other": "{{ count }} results for \"{{ terms }}\""
+      },
+      "hint": "Enter a word or phrase to search products, articles and pages.",
+      "types": {
+        "page": "Page"
+      },
+      "from_blog": "From the blog",
+      "try_instead": "Try one of these"
+    },
+    "password_page": {
+      "login_form_error": "The password you entered is incorrect.",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "enter_using_password": "Enter using password",
+      "admin_link_html": "Are you the store owner? <a href=\"/admin\">Log in here</a>"
+    },
+    "notification": {
+      "welcome": "Welcome to our store!",
+      "message": "This is a notification message. \"{{ name }}\" "
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{ number }}",
+      "load_more": "Load more"
+    },
+    "hotspot_locator": {
+      "toggle_label": "Find hotspot position",
+      "toggle_label_active": "Click the image to read its position",
+      "readout": "X: {{ x }}%, Y: {{ y }}% — enter these into the block's Position settings",
+      "json_label": "{{ json }}"
+    },
+    "hotspot_point": {
+      "default_label": "View details",
+      "default_arrow_label": "Next"
+    },
+    "overlay": {
+      "drawer_default_title": "Drawer",
+      "modal_default_title": "Modal",
+      "drawer_content_empty_placeholder": "Pick a content entry from the block settings."
+    },
+    "product_card": {
+      "view_product": "View product",
+      "from": "From",
+      "sale": "Sale",
+      "sale_percent": "-{{ percent }}%",
+      "sale_amount": "Save {{ amount }}",
+      "low_stock": "Last {{ quantity }}"
+    },
+    "gift_card": {
+      "title": "Here is your {{ value }} gift card for {{ shop }}!",
+      "balance": "Balance",
+      "initial_value": "Initial value: {{ value }}",
+      "expires_on": "Expires on {{ date }}",
+      "expired": "Expired",
+      "disabled": "Disabled",
+      "code": "Gift card code",
+      "copy_code": "Copy code",
+      "qr_image_alt": "QR code — scan to redeem the gift card",
+      "shop_link": "Start shopping",
+      "print": "Print gift card",
+      "add_to_apple_wallet": "Add to Apple Wallet",
+      "for_recipient": "For {{ name }}",
+      "send_on": "Delivery scheduled for {{ date }}"
+    },
+    "copy": {
+      "success": "Copied to clipboard",
+      "error": "Copy failed — select the code and copy it manually"
+    },
+    "countdown": {
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "seconds": "Seconds",
+      "days_short": "d",
+      "hours_short": "h",
+      "minutes_short": "m",
+      "seconds_short": "s",
+      "ends": "Ends {{ date }} {{ time }}",
+      "invalid": "Enter an end date as year-month-day, for example 2026-12-31, and a 24-hour end time.",
+      "hidden_after_end": "This timer has ended. It's hidden on your online store."
+    }
+  },
+  "collections": {
+    "general": {
+      "no_matches": "No products found in this collection.",
+      "products_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      },
+      "products_count_of": "{{ shown }} of {{ total }} products"
+    },
+    "sorting": {
+      "title": "Sort by",
+      "label": "Sort"
+    },
+    "filters": {
+      "title": "Filter",
+      "apply": "Apply",
+      "reset": "Reset",
+      "clear_all": "Clear all",
+      "clear_filter": "Clear {{ name }}",
+      "from": "From",
+      "to": "To",
+      "price_range": "Price range",
+      "max_price": "The highest price is {{ price }}",
+      "active_count": {
+        "one": "{{ count }} active filter",
+        "other": "{{ count }} active filters"
+      },
+      "view_results": {
+        "one": "Show {{ count }} product",
+        "other": "Show {{ count }} products"
+      },
+      "in_stock_only": "In stock only"
+    },
+    "list": {
+      "empty": "No collections yet."
+    },
+    "links": {
+      "label": "Collections",
+      "placeholder": "Collection"
+    }
+  },
+  "blogs": {
+    "article": {
+      "no_articles": "There are no articles in this blog.",
+      "back_to_blog": "Back to blog",
+      "on_this_page": "On this page",
+      "comments": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      },
+      "comment_form_title": "Leave a comment",
+      "success": "Your comment was posted successfully. Thank you!",
+      "name": "Name",
+      "email": "Email",
+      "message": "Comment",
+      "post": "Post comment",
+      "tags": "Tags",
+      "more_articles": "More articles",
+      "previous": "Previous article",
+      "next": "Next article",
+      "success_moderated": "Thanks! Your comment will appear once it is approved.",
+      "moderated": "Comments are reviewed before they are published.",
+      "read_time": "{{ minutes }} min read",
+      "words_by": "Words by {{ author }}",
+      "share": "Share"
+    },
+    "grid": {
+      "no_blog_selected": "Select a blog in the section settings to display articles.",
+      "tablist_label": "Filter articles by tag",
+      "tab_all": "All",
+      "read_article": "Read article"
+    }
+  },
+  "cart": {
+    "header": {
+      "title": "Your cart",
+      "close": "Close cart"
+    },
+    "empty_message": "Your cart is empty.",
+    "loading": "Loading cart",
+    "empty_cta": "Continue shopping",
+    "footer": {
+      "subtotal": "Subtotal",
+      "total": "Total",
+      "checkout": "Check out",
+      "taxes_included": "Taxes included. Shipping calculated at checkout.",
+      "taxes_at_checkout": "Taxes and shipping calculated at checkout.",
+      "view_cart": "View cart",
+      "share_cart": "Share cart"
+    },
+    "share": {
+      "copied": "Link copied",
+      "copy_failed": "Copy the link below to share your cart",
+      "link_label": "Cart link"
+    },
+    "item": {
+      "decrease_qty": "Decrease quantity for {{ title }}",
+      "increase_qty": "Increase quantity for {{ title }}",
+      "remove": "Remove {{ title }}",
+      "update_error": "Couldn't update the quantity. Try again."
+    },
+    "note": {
+      "label": "Order note",
+      "apply": "Apply",
+      "error": "Couldn't save the note. Try again."
+    },
+    "discount": {
+      "label": "Discount code",
+      "placeholder": "Enter code",
+      "apply": "Apply",
+      "remove_aria": "Remove discount",
+      "not_applicable": "This code can't be applied to your cart. If it's a gift card, enter it at checkout.",
+      "error": "Couldn't apply the code. Try again.",
+      "remove_error": "Couldn't remove the code. Try again.",
+      "pending": "Not applied"
+    },
+    "actions": {
+      "remove_all": "Remove all",
+      "remove_all_error": "Couldn't empty the cart. Try again."
+    }
+  },
+  "products": {
+    "gift": {
+      "redirect": "Continue to the home page"
+    },
+    "form": {
+      "add_to_cart": "Add to cart",
+      "adding": "Adding...",
+      "added": "Added",
+      "swatch_count": "{{ count }} colors",
+      "sticky_add": "Add",
+      "view_options": "View options",
+      "choose_options": "Choose options",
+      "choose_option": "Choose {{ option }}",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "error": "Couldn't add to cart. Try again.",
+      "option_error": "Couldn't load this option. Try again.",
+      "variant": "Variant",
+      "sale_price": "Sale price",
+      "regular_price": "Regular price",
+      "unit_price": "Unit price",
+      "unit_price_separator": "per",
+      "taxes_included": "Taxes included.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+      "quantity": "Quantity",
+      "decrease_quantity": "Decrease quantity",
+      "increase_quantity": "Increase quantity",
+      "quantity_increment": "Increments of {{ quantity }}.",
+      "quantity_min": "Minimum of {{ quantity }}.",
+      "quantity_max": "Maximum of {{ quantity }}."
+    },
+    "gift_card_recipient": {
+      "checkbox": "I want to send this as a gift",
+      "email_label": "Recipient email",
+      "name_label": "Recipient name (optional)",
+      "message_label": "Message (optional)",
+      "characters_left": "{{ count }} characters left",
+      "send_on_label": "Send on (optional)",
+      "send_on_hint": "Leave blank to send it right away. Up to 90 days ahead.",
+      "email_required": "Enter the recipient's email",
+      "email_invalid": "Enter a valid email address",
+      "name_too_long": "Use 255 characters or fewer",
+      "message_too_long": "Use 200 characters or fewer",
+      "send_on_range": "Pick a date from today to 90 days ahead",
+      "error": "Check the gift details and try again."
+    },
+    "selling_plans": {
+      "title": "Purchase options",
+      "one_time": "One-time purchase"
+    },
+    "pickup": {
+      "available_at_html": "Pickup available at <strong>{{ location }}</strong>",
+      "unavailable_at_html": "Pickup currently unavailable at <strong>{{ location }}</strong>",
+      "view_store_info": "View store information",
+      "check_other_stores": "Check availability at other stores",
+      "pick_up_available": "Pickup available",
+      "pick_up_unavailable": "Pickup currently unavailable"
+    },
+    "media": {
+      "gallery_label": "{{ title }} media",
+      "show_media": "Show media {{ index }}",
+      "play_video": "Play video",
+      "view_model": "View in 3D"
+    },
+    "featured": {
+      "view_details": "View full details",
+      "placeholder_title": "Your product"
+    },
+    "description": {
+      "heading": "Description"
+    },
+    "sku": {
+      "label": "SKU"
+    },
+    "rail_tabs": {
+      "label": "More products"
+    },
+    "quick_shop": {
+      "view_details": "View full details"
+    }
+  },
+  "header": {
+    "menu": "Menu",
+    "menu_label": "Main menu",
+    "close_menu": "Close menu",
+    "back": "Back to main menu",
+    "search": "Search",
+    "search_placeholder": "Search for a product",
+    "close_search": "Close search",
+    "account": "Account",
+    "cart_count": {
+      "one": "Cart, {{ count }} item",
+      "other": "Cart, {{ count }} items"
+    },
+    "search_suggestions": "Suggestions",
+    "search_popular": "Popular searches",
+    "search_products": "Products",
+    "search_view_all": "View all results for “{{ terms }}”",
+    "search_no_results": "No results for “{{ terms }}”",
+    "search_results_count": {
+      "one": "{{ count }} result",
+      "other": "{{ count }} results"
+    },
+    "search_collections": "Collections",
+    "search_articles": "Articles",
+    "search_pages": "Pages",
+    "search_error": "Search isn't available right now. Try again."
+  },
+  "footer": {
+    "menu_label": "Footer",
+    "legal_label": "Legal",
+    "social_label": "Social media",
+    "payment_methods": "Payment methods"
+  },
+  "localization": {
+    "country": "Country/region",
+    "language": "Language"
+  }
+}

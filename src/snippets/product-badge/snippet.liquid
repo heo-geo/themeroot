@@ -1,0 +1,96 @@
+{% doc %}
+  Renders the Theme settings > Badges badge for a product: Sold out, then
+  Sale, then Low stock. The data- attributes let initProductCard and the
+  product page re-render it when the variant changes.
+
+  @param {product} product - The product the badge describes.
+  @param {object} [variant] - The variant to judge sale and stock by. Default: the product's selected or first available variant.
+  @param {string} [class] - Extra classes for the badge.
+
+  @example
+  {% render 'tr-snippet-product-badge', product: card_product, variant: selected_variant %}
+{% enddoc %}
+
+{%- liquid
+  assign badge_variant = variant | default: product.selected_or_first_available_variant
+  assign low_threshold = settings.low_stock_threshold | default: 5
+
+  assign badge = ''
+  if product.available == false
+    if settings.show_sold_out_badge
+      assign badge = 'sold_out'
+    endif
+  elsif settings.show_sale_badge and product.compare_at_price > product.price
+    assign badge = 'sale'
+  elsif settings.show_low_stock_badge and badge_variant.inventory_management == 'shopify' and badge_variant.inventory_policy == 'deny' and badge_variant.inventory_quantity > 0 and badge_variant.inventory_quantity <= low_threshold
+    assign badge = 'low_stock'
+  endif
+
+  assign badge_text = ''
+  case badge
+    when 'sold_out'
+      assign badge_text = 'products.form.sold_out' | t
+      if settings.sold_out_badge_label != blank
+        assign badge_text = settings.sold_out_badge_label
+      endif
+    when 'sale'
+      if badge_variant.compare_at_price > badge_variant.price
+        assign sale_compare = badge_variant.compare_at_price
+        assign sale_price = badge_variant.price
+      else
+        assign sale_compare = product.compare_at_price
+        assign sale_price = product.price
+      endif
+      assign sale_saving = sale_compare | minus: sale_price
+      case settings.sale_badge_style
+        when 'percent'
+          assign sale_percent = sale_saving | times: 100.0 | divided_by: sale_compare | round
+          assign badge_text = 'general.product_card.sale_percent' | t: percent: sale_percent
+        when 'amount'
+          capture sale_amount
+            render 'tr-snippet-money', amount: sale_saving
+          endcapture
+          assign badge_text = 'general.product_card.sale_amount' | t: amount: sale_amount
+        else
+          assign badge_text = 'general.product_card.sale' | t
+          if settings.sale_badge_label != blank
+            assign badge_text = settings.sale_badge_label
+          endif
+      endcase
+    when 'low_stock'
+      assign low_quantity = badge_variant.inventory_quantity | append: ''
+      if settings.low_stock_badge_label != blank
+        assign badge_text = settings.low_stock_badge_label | replace: '[count]', low_quantity
+      else
+        assign badge_text = 'general.product_card.low_stock' | t: quantity: low_quantity
+      endif
+  endcase
+
+  # Only variants at or below the threshold, so stock levels above it stay private.
+  assign low_stock_map = ''
+  if settings.show_low_stock_badge
+    for v in product.variants
+      if v.inventory_management == 'shopify' and v.inventory_policy == 'deny' and v.inventory_quantity > 0 and v.inventory_quantity <= low_threshold
+        assign low_stock_map = low_stock_map | append: '"' | append: v.id | append: '":' | append: v.inventory_quantity | append: ','
+      endif
+    endfor
+  endif
+  assign low_stock_json = low_stock_map | remove_last: ',' | prepend: '{' | append: '}'
+-%}
+<span
+  class="product-card-media__badge product-card-media__badge--{{ settings.badge_position | default: 'top-left' }}{% if badge == 'sold_out' %} product-card-media__badge--sold-out{% elsif badge == 'low_stock' %} product-card-media__badge--low-stock{% endif %} {{ class }}"
+  data-card-badge
+  data-show-sale="{{ settings.show_sale_badge }}"
+  data-show-sold-out="{{ settings.show_sold_out_badge }}"
+  data-sale-style="{{ settings.sale_badge_style | default: 'text' }}"
+  {% if settings.sale_badge_label != blank %}data-sale-label="{{ settings.sale_badge_label | escape }}"{% endif %}
+  {% if settings.sold_out_badge_label != blank %}data-sold-out-label="{{ settings.sold_out_badge_label | escape }}"{% endif %}
+  {% if settings.show_low_stock_badge %}
+    data-show-low-stock="true"
+    data-low-stock="{{ low_stock_json | escape }}"
+    {% if settings.low_stock_badge_label != blank %}data-low-stock-label="{{ settings.low_stock_badge_label | escape }}"{% endif %}
+  {% endif %}
+  {% if badge == blank %}hidden{% endif %}
+>
+  {{- badge_text -}}
+</span>

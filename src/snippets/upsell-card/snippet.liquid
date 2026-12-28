@@ -1,0 +1,82 @@
+{% doc %}
+  A lean product card for upsells (cart drawer, Pairs well with, product
+  rails): image, title, price and one action. A single-variant product adds
+  to cart from a native product form; a product with options shows View
+  options, a link to the product that tr-upsell-card opens in quick shop
+  when Theme settings > Product cards > Enable quick shop is on.
+
+  @param {product} card_product - The product to show
+  @param {string} [image_loading] - 'lazy' or 'eager'. Default: 'lazy'
+
+  @example
+  {% render 'tr-snippet-upsell-card', card_product: product %}
+{% enddoc %}
+
+{%- liquid
+  assign variant = card_product.selected_or_first_available_variant
+  assign image = card_product.featured_media.preview_image
+  assign image_loading = image_loading | default: 'lazy'
+  assign quick_shop_enabled = settings.quick_shop_enable | default: true, allow_false: true
+-%}
+
+<tr-upsell-card class="upsell-card" data-product-id="{{ card_product.id }}" data-product-handle="{{ card_product.handle }}">
+  <a href="{{ card_product.url }}" class="upsell-card__media" tabindex="-1" aria-hidden="true">
+    {%- if image -%}
+      {%- comment -%} sizes fits the default 5-across desktop / 2.3-across mobile rail; tr-upsell-card measures the real one {%- endcomment -%}
+      {%- render 'tr-snippet-picture',
+        desktop: image,
+        alt: '',
+        loading: image_loading,
+        widths: '240,360,480,640,800,1080,1440',
+        sizes: '(min-width: 1024px) 20vw, 45vw',
+        class: 'upsell-card__picture',
+        classImg: 'upsell-card__image'
+      -%}
+    {%- else -%}
+      {{- 'product-1' | placeholder_svg_tag: 'placeholder-svg upsell-card__image' -}}
+    {%- endif -%}
+  </a>
+  <div class="upsell-card__body">
+    <a href="{{ card_product.url }}" class="upsell-card__title">{{ card_product.title }}</a>
+    <p class="upsell-card__price">
+      {%- if card_product.variants_count == 1 -%}
+        {%- render 'tr-snippet-money', amount: variant.price -%}
+      {%- else -%}
+        {%- if card_product.price_varies %}{{ 'general.product_card.from' | t }} {% endif -%}
+        {%- render 'tr-snippet-money', amount: card_product.price_min -%}
+      {%- endif -%}
+    </p>
+    {%- if card_product.available == false -%}
+      <span class="upsell-card__action upsell-card__action--disabled" data-upsell-action>
+        {%- render 'tr-snippet-icon-bag', icon_class: 'upsell-card__action-icon' -%}
+        <span class="upsell-card__action-label">{{ 'products.form.sold_out' | t }}</span>
+      </span>
+    {%- elsif card_product.variants_count == 1 -%}
+      {%- form 'product', card_product, class: 'upsell-card__form', data-upsell-add: '', data-upsell-action: '' -%}
+        <input type="hidden" name="id" value="{{ variant.id }}">
+        <button type="submit" class="upsell-card__action" data-upsell-button>
+          {%- render 'tr-snippet-icon-bag', icon_class: 'upsell-card__action-icon' -%}
+          <span class="upsell-card__action-label">
+            {{- 'products.form.add_to_cart' | t -}}
+            <span class="visually-hidden">: {{ card_product.title }}</span>
+          </span>
+        </button>
+      {%- endform -%}
+    {%- else -%}
+      <div class="upsell-card__form" data-upsell-action>
+        <a
+          href="{{ card_product.url }}"
+          class="upsell-card__action"
+          data-upsell-options
+          {% if quick_shop_enabled %}aria-haspopup="dialog"{% endif %}
+        >
+          {%- render 'tr-snippet-icon-bag', icon_class: 'upsell-card__action-icon' -%}
+          <span class="upsell-card__action-label">
+            {{- 'products.form.view_options' | t -}}
+            <span class="visually-hidden">: {{ card_product.title }}</span>
+          </span>
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</tr-upsell-card>

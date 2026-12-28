@@ -1,0 +1,334 @@
+{% doc %}
+Renders a horizontal or vertical rule (`role="separator"`) with solid,
+dashed, or dotted line style, configurable opacity/thickness/margin, and an
+optional nested `_tr-block-layout-divider-icon` accent.
+
+{% render 'tr-block-layout-divider' %}
+{% enddoc %}
+
+{% liquid
+  assign orientation = block.settings.orientation
+  assign mobile_orientation = block.settings.orientation_mobile
+  if mobile_orientation == 'same_as_desktop'
+    assign mobile_orientation = orientation
+  endif
+  assign opacity = block.settings.opacity | divided_by: 100.0
+
+  assign css_vars = '--divider-opacity: ' | append: opacity
+  assign css_vars = css_vars | append: '; --divider-margin: ' | append: block.settings.margin | append: 'px'
+  assign css_vars = css_vars | append: '; --divider-margin-mob: ' | append: block.settings.margin_mobile | append: 'px'
+  if block.settings.color != blank
+    assign css_vars = css_vars | append: '; --divider-color: ' | append: block.settings.color
+  endif
+
+  if block.settings.max_width == 0
+    assign divider_max_w = 'initial'
+  else
+    assign divider_max_w = block.settings.max_width | append: 'px'
+  endif
+  if block.settings.max_width_mobile == 0
+    assign divider_max_w_mob = 'initial'
+  else
+    assign divider_max_w_mob = block.settings.max_width_mobile | append: 'px'
+  endif
+  assign css_vars = css_vars | append: '; --divider-max-w: ' | append: divider_max_w
+  assign css_vars = css_vars | append: '; --divider-max-w-mob: ' | append: divider_max_w_mob
+
+  if orientation == 'vertical'
+    assign css_vars = css_vars | append: '; --divider-width: ' | append: block.settings.vertical_width | append: 'px'
+  endif
+  if mobile_orientation == 'vertical'
+    assign css_vars = css_vars | append: '; --divider-width-mob: ' | append: block.settings.vertical_width_mobile | append: 'px'
+  endif
+
+  if block.settings.line_style == 'dashed'
+    assign css_vars = css_vars | append: '; --divider-dash-mob: ' | append: block.settings.dash_length_mobile | append: 'px'
+    assign css_vars = css_vars | append: '; --divider-dash: ' | append: block.settings.dash_length | append: 'px'
+    assign css_vars = css_vars | append: '; --divider-dash-gap-mob: ' | append: block.settings.dash_gap_mobile | append: 'px'
+    assign css_vars = css_vars | append: '; --divider-dash-gap: ' | append: block.settings.dash_gap | append: 'px'
+  endif
+  if block.settings.line_style == 'dotted'
+    assign css_vars = css_vars | append: '; --divider-dot-mob: ' | append: block.settings.dot_size_mobile | append: 'px'
+    assign css_vars = css_vars | append: '; --divider-dot: ' | append: block.settings.dot_size | append: 'px'
+    assign css_vars = css_vars | append: '; --divider-dot-gap-mob: ' | append: block.settings.dot_gap_mobile | append: 'px'
+    assign css_vars = css_vars | append: '; --divider-dot-gap: ' | append: block.settings.dot_gap | append: 'px'
+  endif
+%}
+
+<div
+  class="<% style.Root %>"
+  style="{{ css_vars }}"
+  role="separator"
+  {% if orientation == 'vertical' %}aria-orientation="vertical"{% endif %}
+  data-orientation="{{ orientation }}"
+  data-orientation-mobile="{{ mobile_orientation }}"
+  data-line-style="{{ block.settings.line_style }}"
+  {{ block.shopify_attributes }}
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Divider",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "orientation",
+      "label": "Orientation",
+      "options": [
+        { "value": "horizontal", "label": "Horizontal" },
+        { "value": "vertical",   "label": "Vertical" }
+      ],
+      "default": "horizontal",
+      "info": "Vertical dividers stretch to fill the height of their parent — place inside a container with a defined height (e.g. a Group with Full height enabled)."
+    },
+    {
+      "type": "select",
+      "id": "orientation_mobile",
+      "label": "Orientation (mobile)",
+      "options": [
+        { "value": "same_as_desktop", "label": "Same as desktop" },
+        { "value": "horizontal", "label": "Horizontal" },
+        { "value": "vertical",   "label": "Vertical" }
+      ],
+      "default": "same_as_desktop"
+    },
+    {
+      "type": "select",
+      "id": "line_style",
+      "label": "Line style",
+      "options": [
+        { "value": "solid",  "label": "Solid" },
+        { "value": "dashed", "label": "Dashed" },
+        { "value": "dotted", "label": "Dotted" }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Color"
+    },
+    {
+      "type": "range",
+      "id": "opacity",
+      "label": "Opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Dash spacing (desktop)",
+      "visible_if": "{{ block.settings.line_style == 'dashed' }}"
+    },
+    {
+      "type": "range",
+      "id": "dash_length",
+      "label": "Dash length",
+      "min": 2,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8,
+      "visible_if": "{{ block.settings.line_style == 'dashed' }}"
+    },
+    {
+      "type": "range",
+      "id": "dash_gap",
+      "label": "Gap between dashes",
+      "min": 2,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8,
+      "visible_if": "{{ block.settings.line_style == 'dashed' }}"
+    },
+    {
+      "type": "header",
+      "content": "Dash spacing (mobile)",
+      "visible_if": "{{ block.settings.line_style == 'dashed' }}"
+    },
+    {
+      "type": "range",
+      "id": "dash_length_mobile",
+      "label": "Dash length",
+      "min": 2,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8,
+      "visible_if": "{{ block.settings.line_style == 'dashed' }}"
+    },
+    {
+      "type": "range",
+      "id": "dash_gap_mobile",
+      "label": "Gap between dashes",
+      "min": 2,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8,
+      "visible_if": "{{ block.settings.line_style == 'dashed' }}"
+    },
+    {
+      "type": "header",
+      "content": "Dot spacing (desktop)",
+      "visible_if": "{{ block.settings.line_style == 'dotted' }}"
+    },
+    {
+      "type": "range",
+      "id": "dot_size",
+      "label": "Dot size",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 4,
+      "visible_if": "{{ block.settings.line_style == 'dotted' }}"
+    },
+    {
+      "type": "range",
+      "id": "dot_gap",
+      "label": "Gap between dots",
+      "min": 2,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8,
+      "visible_if": "{{ block.settings.line_style == 'dotted' }}"
+    },
+    {
+      "type": "header",
+      "content": "Dot spacing (mobile)",
+      "visible_if": "{{ block.settings.line_style == 'dotted' }}"
+    },
+    {
+      "type": "range",
+      "id": "dot_size_mobile",
+      "label": "Dot size",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 4,
+      "visible_if": "{{ block.settings.line_style == 'dotted' }}"
+    },
+    {
+      "type": "range",
+      "id": "dot_gap_mobile",
+      "label": "Gap between dots",
+      "min": 2,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8,
+      "visible_if": "{{ block.settings.line_style == 'dotted' }}"
+    },
+    {
+      "type": "header",
+      "content": "Size (desktop)"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max width",
+      "min": 0,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = no limit. Applies to horizontal dividers only.",
+      "visible_if": "{{ block.settings.orientation == 'horizontal' }}"
+    },
+    {
+      "type": "range",
+      "id": "vertical_width",
+      "label": "Width",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 4,
+      "info": "Line thickness for vertical dividers. Solid and dashed styles only — dotted uses the Dot size setting instead.",
+      "visible_if": "{{ block.settings.orientation == 'vertical' and block.settings.line_style != 'dotted' }}"
+    },
+    {
+      "type": "range",
+      "id": "margin",
+      "label": "Margin",
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 32,
+      "info": "Vertical spacing for horizontal dividers, horizontal spacing for vertical dividers."
+    },
+    {
+      "type": "header",
+      "content": "Size (mobile)"
+    },
+    {
+      "type": "range",
+      "id": "max_width_mobile",
+      "label": "Max width",
+      "min": 0,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = no limit. Applies to horizontal dividers only.",
+      "visible_if": "{{ block.settings.orientation_mobile == 'horizontal' or block.settings.orientation_mobile == 'same_as_desktop' and block.settings.orientation == 'horizontal' }}"
+    },
+    {
+      "type": "range",
+      "id": "vertical_width_mobile",
+      "label": "Width",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 4,
+      "info": "Line thickness for vertical dividers. Solid and dashed styles only — dotted uses the Dot size setting instead.",
+      "visible_if": "{{ block.settings.line_style != 'dotted' and block.settings.orientation_mobile == 'vertical' or block.settings.orientation_mobile == 'same_as_desktop' and block.settings.orientation == 'vertical' }}"
+    },
+    {
+      "type": "range",
+      "id": "margin_mobile",
+      "label": "Margin",
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "blocks": [
+    { "type": "_tr-block-layout-divider-icon" }
+  ],
+  "presets": [
+    {
+      "name": "Divider"
+    },
+    {
+      "name": "Horizontal divider",
+      "category": "Divider",
+      "settings": { "orientation": "horizontal", "line_style": "solid" }
+    },
+    {
+      "name": "Vertical divider",
+      "category": "Divider",
+      "settings": { "orientation": "vertical", "line_style": "solid" }
+    },
+    {
+      "name": "Dashed divider",
+      "category": "Divider",
+      "settings": { "orientation": "horizontal", "line_style": "dashed" }
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,87 @@
+{% doc %}
+Renders the required email field for the contact-form block.
+
+Intentionally not registered in the Builder — it needs the parent
+contact-form block's `form` object to render meaningfully, same as
+`_tr-block-contact-field`.
+{% enddoc %}
+
+{% liquid
+  assign field_id = 'ContactField-' | append: block.id
+  assign error_id = field_id | append: '-error'
+  assign field_value = form.email
+  if field_value == blank and customer
+    assign field_value = customer.email
+  endif
+%}
+
+<div
+  class="tr-block-contact-field-Root"
+  style="--form-field-width: {{ block.settings.width }}; --form-field-width-mob: {{ block.settings.width_mobile }};"
+  data-form-field
+  data-field-name="contact[email]"
+  data-field-required="true"
+  data-field-validation="email"
+  {{ block.shopify_attributes }}
+>
+  <label class="tr-block-contact-field-Root__label" for="{{ field_id }}">
+    {{ block.settings.label | escape }}
+    <span aria-hidden="true">*</span>
+  </label>
+  <input
+    id="{{ field_id }}"
+    class="tr-block-contact-field-Root__control"
+    type="email"
+    name="contact[email]"
+    value="{{ field_value | escape }}"
+    data-form-control
+    aria-describedby="{{ error_id }}"
+    {% if block.settings.placeholder != blank %}placeholder="{{ block.settings.placeholder | escape }}"{% endif %}
+    autocomplete="email"
+    autocapitalize="off"
+    spellcheck="false"
+    required
+  >
+  <p id="{{ error_id }}" class="tr-block-contact-field-Root__error" data-form-error></p>
+</div>
+
+{% schema %}
+{
+  "name": "Contact email field",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Placeholder"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Desktop width",
+      "options": [
+        { "value": "100%", "label": "Full" },
+        { "value": "calc(50% - 8px)", "label": "Half" },
+        { "value": "calc(33.333% - 11px)", "label": "Third" }
+      ],
+      "default": "calc(50% - 8px)"
+    },
+    {
+      "type": "select",
+      "id": "width_mobile",
+      "label": "Mobile width",
+      "options": [
+        { "value": "100%", "label": "Full" },
+        { "value": "calc(50% - 4px)", "label": "Half" }
+      ],
+      "default": "100%"
+    }
+  ]
+}
+{% endschema %}

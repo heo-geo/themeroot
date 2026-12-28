@@ -1,0 +1,84 @@
+{% liquid
+  assign featured = section.settings.product
+  if product and featured and product.id == featured.id
+    assign featured = product
+  endif
+%}
+
+<div class="<% style.Root %>" style="<% fragments.css %>">
+  <div class="<% style.Root__inner %>">
+    {% if featured != blank %}
+      <div class="<% style.Root__media %>">
+        {% render 'tr-snippet-product-media-gallery',
+          gallery_product: featured,
+          id_prefix: section.id,
+          show_thumbnails: section.settings.show_thumbnails,
+          eager: false
+        %}
+      </div>
+
+      <div class="<% style.Root__info %>">
+        <h2 class="<% style.Root__title %>">
+          <a href="{{ featured.url }}" class="<% style.Root__title-link %>">{{ featured.title }}</a>
+        </h2>
+        {% content_for 'blocks', closest.product: featured %}
+        {% render 'tr-snippet-product-form',
+          form_product: featured,
+          section_id: section.id,
+          render_section: 'tr-section-product-main-quick-shop'
+        %}
+        <a href="{{ featured.url }}" class="<% style.Root__details %>">{{ 'products.featured.view_details' | t }}</a>
+      </div>
+    {% else %}
+      <div class="<% style.Root__media %>">
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg <% style.Root__placeholder %>' }}
+      </div>
+      <div class="<% style.Root__info %>">
+        <h2 class="<% style.Root__title %>">{{ 'products.featured.placeholder_title' | t }}</h2>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured product",
+  "tag": "section",
+  "class": "js-featured-product-section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbnails",
+      "label": "Show thumbnails",
+      "default": true
+    },
+    {
+      "$fragment": "section-padding",
+      "var": "featured-product",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    { "type": "_tr-block-product-vendor" },
+    { "type": "_tr-block-product-description" },
+    { "type": "_tr-block-product-sku" },
+    { "type": "_tr-block-product-share" },
+    { "type": "_tr-block-content-heading" },
+    { "type": "_tr-block-content-text" },
+    { "type": "_tr-block-content-button" },
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "Featured product",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

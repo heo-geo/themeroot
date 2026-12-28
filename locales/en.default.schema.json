@@ -1,0 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "names": {
+    "title": "Title",
+    "text": "Text",
+    "content": "Content",
+    "header": "Header",
+    "button": "Button",
+    "image": "Image",
+    "divider": "Divider",
+    "details": "Details",
+    "contact_form": "Contact form",
+    "product_card": "Product card",
+    "product_card_media": "Product media",
+    "product_title": "Product title",
+    "product_price": "Price",
+    "product_list_button": "Button",
+    "product_recommendations": "Product recommendations",
+    "collection_card": "Collection card",
+    "collection_title": "Collection title",
+    "collection_card_image": "Collection image"
+  }
+}

@@ -1,0 +1,13 @@
+@use '../functions/units' as u;
+
+$xxlarge: u.rem-calc(120);
+$xlarge: u.rem-calc(96);
+$large: u.rem-calc(64);
+$mediumlarge: u.rem-calc(32);
+$medium: u.rem-calc(40);
+$regular: u.rem-calc(24);
+$small: u.rem-calc(16);
+$light: u.rem-calc(14);
+$xsmall: u.rem-calc(12);
+$xxsmall: u.rem-calc(8);
+$xxxsmall: u.rem-calc(4);

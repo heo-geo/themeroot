@@ -1,0 +1,515 @@
+{% doc %}
+Renders a single accordion panel (title + expandable content) for
+`_tr-block-disclosure-dropdown`. See docs/a11y/disclosure.md.
+
+{% render 'tr-block-disclosure-dropdown-item' %}
+{% enddoc %}
+
+{% liquid
+  assign item_title = block.settings.title
+  assign initially_expanded = block.settings.initially_expanded
+  assign icon_svg_size_mobile_setting = block.settings.icon_svg_size_mobile | default: 0
+  assign icon_svg_size_setting = block.settings.icon_svg_size | default: 0
+  if icon_svg_size_mobile_setting == 0
+    assign icon_svg_size_mobile = '100%'
+  else
+    assign icon_svg_size_mobile = icon_svg_size_mobile_setting | append: 'px'
+  endif
+  if icon_svg_size_setting == 0
+    assign icon_svg_size = '100%'
+  else
+    assign icon_svg_size = icon_svg_size_setting | append: 'px'
+  endif
+  assign icon_border_width_mobile = block.settings.icon_border_width_mobile | default: 0
+  assign icon_border_width = block.settings.icon_border_width | default: 0
+  assign icon_border_radius_mobile = block.settings.icon_border_radius_mobile | default: 0
+  assign icon_border_radius = block.settings.icon_border_radius | default: 0
+
+  assign css_vars = '--dropdown-title-size-mob: ' | append: block.settings.font_size_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-title-size: ' | append: block.settings.font_size | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-title-offset-mob: ' | append: block.settings.title_offset_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-title-offset: ' | append: block.settings.title_offset | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-padding-top-mob: ' | append: block.settings.padding_top_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-padding-bottom-mob: ' | append: block.settings.padding_bottom_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-padding-top: ' | append: block.settings.padding_top | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-padding-bottom: ' | append: block.settings.padding_bottom | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-icon-size-mob: ' | append: block.settings.icon_size_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-icon-size: ' | append: block.settings.icon_size | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-icon-svg-size-mob: ' | append: icon_svg_size_mobile
+  assign css_vars = css_vars | append: '; --dropdown-icon-svg-size: ' | append: icon_svg_size
+  assign css_vars = css_vars | append: '; --dropdown-icon-border-width-mob: ' | append: icon_border_width_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-icon-border-width: ' | append: icon_border_width | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-icon-radius-mob: ' | append: icon_border_radius_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-icon-radius: ' | append: icon_border_radius | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-content-padding-inline-mob: ' | append: block.settings.content_padding_inline_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-content-padding-inline: ' | append: block.settings.content_padding_inline | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-radius-mob: ' | append: block.settings.border_radius_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-radius: ' | append: block.settings.border_radius | append: 'px'
+  if block.settings.font_family == 'body'
+    assign css_vars = css_vars | append: '; --dropdown-font-family: var(--font-body)'
+  else
+    assign css_vars = css_vars | append: '; --dropdown-font-family: var(--font-heading)'
+  endif
+  assign border_width_mobile = 0
+  assign border_width = 0
+  if block.settings.show_border
+    assign border_width_mobile = block.settings.border_width_mobile | default: 1
+    assign border_width = block.settings.border_width | default: 1
+  endif
+  assign css_vars = css_vars | append: '; --dropdown-border-width-mob: ' | append: border_width_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-border-width: ' | append: border_width | append: 'px'
+
+  assign root_class = '<% style.Root %>'
+  case block.settings.border_position
+    when 'bottom'
+      assign root_class = root_class | append: ' <% style.Root--border-bottom %>'
+      if block.settings.border_closing_line
+        assign root_class = root_class | append: ' <% style.Root--close-first %>'
+      endif
+    when 'top_bottom'
+      assign root_class = root_class | append: ' <% style.Root--border-block %>'
+    when 'all'
+      assign root_class = root_class | append: ' <% style.Root--border-all %>'
+    else
+      if block.settings.border_closing_line
+        assign root_class = root_class | append: ' <% style.Root--close-last %>'
+      endif
+  endcase
+  if block.settings.text_color != blank
+    assign css_vars = css_vars | append: '; --dropdown-text-color: ' | append: block.settings.text_color
+  endif
+  if block.settings.background_color != blank
+    assign css_vars = css_vars | append: '; --dropdown-background-color: ' | append: block.settings.background_color
+  endif
+  if block.settings.border_color != blank
+    assign css_vars = css_vars | append: '; --dropdown-border-color: ' | append: block.settings.border_color
+  endif
+  if block.settings.icon_color != blank
+    assign css_vars = css_vars | append: '; --dropdown-icon-color-desktop: ' | append: block.settings.icon_color
+  endif
+  if block.settings.icon_color_mobile != blank
+    assign css_vars = css_vars | append: '; --dropdown-icon-color-mobile: ' | append: block.settings.icon_color_mobile
+  endif
+  if block.settings.icon_border_color != blank
+    assign css_vars = css_vars | append: '; --dropdown-icon-border-color-desktop: ' | append: block.settings.icon_border_color
+  endif
+  if block.settings.icon_border_color_mobile != blank
+    assign css_vars = css_vars | append: '; --dropdown-icon-border-color-mobile: ' | append: block.settings.icon_border_color_mobile
+  endif
+
+  assign trigger_class = '<% style.Root__trigger %> o-row js-accordion-trigger'
+  if block.settings.font_bold
+    assign trigger_class = trigger_class | append: ' <% style.Root__trigger--bold %>'
+  endif
+
+  assign panel_id   = 'dropdown-panel-'   | append: block.id
+  assign trigger_id = 'dropdown-trigger-' | append: block.id
+%}
+
+{% if item_title != blank %}
+  <tr-dropdown-item
+    class="{{ root_class }}"
+    style="{{ css_vars }}"
+    {{ block.shopify_attributes }}
+  >
+    <{{ block.settings.heading_tag | default: 'h3' }} class="<% style.Root__heading %>">
+      <button
+        id="{{ trigger_id }}"
+        class="{{ trigger_class }}"
+        type="button"
+        aria-expanded="{% if initially_expanded %}true{% else %}false{% endif %}"
+        aria-controls="{{ panel_id }}"
+      >
+        <span>{{ item_title }}</span>
+        <span class="<% style.Root__icon %>" aria-hidden="true">
+          {% render 'tr-snippet-icon-plus', color: 'currentColor' %}
+        </span>
+      </button>
+    </{{ block.settings.heading_tag | default: 'h3' }}>
+
+    <div
+      id="{{ panel_id }}"
+      class="<% style.Root__panel %> js-accordion-panel"
+      role="region"
+      aria-labelledby="{{ trigger_id }}"
+      {% unless initially_expanded %}hidden{% endunless %}
+      {% if initially_expanded %}style="height: auto;"{% endif %}
+    >
+      {% content_for 'blocks' %}
+    </div>
+  </tr-dropdown-item>
+{% endif %}
+
+{% comment %}check-allow: fragment-border — border on by default; radius also shapes the background{% endcomment %}
+{% schema %}
+{
+  "name": "Dropdown Item",
+  "tag": null,
+  "blocks": [
+    { "type": "_tr-block-disclosure-compact-card" },
+    { "type": "_tr-block-layout-simple-group" },
+    { "type": "_tr-block-layout-group" },
+    { "type": "_tr-block-content-heading" },
+    { "type": "_tr-block-content-text" },
+    { "type": "_tr-block-content-button" },
+    { "type": "_tr-block-content-image" },
+    { "type": "_tr-block-layout-spacer" },
+    { "type": "_tr-block-layout-divider" },
+    { "type": "_tr-block-product-sku" }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "info": "Pick the level that fits the page outline: one below the section's heading.",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "p", "label": "Paragraph" }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Title",
+      "default": "What is your question?"
+    },
+    {
+      "type": "checkbox",
+      "id": "initially_expanded",
+      "label": "Expanded on load",
+      "default": false,
+      "info": "Shows this panel when the page loads."
+    },
+    {
+      "type": "header",
+      "content": "Styling"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#e5e5e5",
+      "visible_if": "{{ block.settings.show_border }}"
+    },
+    {
+      "type": "select",
+      "id": "border_position",
+      "label": "Border position",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "bottom", "label": "Bottom" },
+        { "value": "top_bottom", "label": "Top and bottom" },
+        { "value": "all", "label": "All sides" }
+      ],
+      "default": "top",
+      "info": "Set the same position on every item in the list. With a border radius, a top or bottom line curves at its ends.",
+      "visible_if": "{{ block.settings.show_border }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "border_closing_line",
+      "label": "Close the list with a line",
+      "default": true,
+      "info": "Adds the missing line under the last item (Top) or above the first item (Bottom).",
+      "visible_if": "{{ block.settings.show_border and block.settings.border_position == 'top' or block.settings.border_position == 'bottom' }}"
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Font family",
+      "options": [
+        { "value": "heading", "label": "Heading" },
+        { "value": "body", "label": "Body" }
+      ],
+      "default": "body"
+    },
+    {
+      "type": "checkbox",
+      "id": "font_bold",
+      "label": "Bold font weight",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Desktop"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font size",
+      "min": 12,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "title_offset",
+      "label": "Title offset",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "content_padding_inline",
+      "label": "Content side padding",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Border width",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ block.settings.show_border }}"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon container size",
+      "min": 12,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "icon_svg_size",
+      "label": "Icon SVG size",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "info": "0 fills the icon container."
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon color"
+    },
+    {
+      "type": "range",
+      "id": "icon_border_width",
+      "label": "Icon border width",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "icon_border_color",
+      "label": "Icon border color"
+    },
+    {
+      "type": "range",
+      "id": "icon_border_radius",
+      "label": "Icon border radius",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "Font size",
+      "min": 12,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "title_offset_mobile",
+      "label": "Title offset",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "content_padding_inline_mobile",
+      "label": "Content side padding",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "border_radius_mobile",
+      "label": "Border radius",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "border_width_mobile",
+      "label": "Border width",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ block.settings.show_border }}"
+    },
+    {
+      "type": "range",
+      "id": "icon_size_mobile",
+      "label": "Icon container size",
+      "min": 12,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "icon_svg_size_mobile",
+      "label": "Icon SVG size",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "info": "0 fills the icon container."
+    },
+    {
+      "type": "color",
+      "id": "icon_color_mobile",
+      "label": "Icon color"
+    },
+    {
+      "type": "range",
+      "id": "icon_border_width_mobile",
+      "label": "Icon border width",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "icon_border_color_mobile",
+      "label": "Icon border color"
+    },
+    {
+      "type": "range",
+      "id": "icon_border_radius_mobile",
+      "label": "Icon border radius",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dropdown Item",
+      "blocks": [
+        { "type": "_tr-block-content-text", "settings": { "text": "<p>Your answer here.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

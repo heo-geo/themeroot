@@ -1,0 +1,37 @@
+{% liquid
+  assign css_vars = '--drawer-max-width: ' | append: section.settings.max_width | append: 'px'
+%}
+
+<div class="<% style.Root %>" style="{{ css_vars }}">
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Drawers",
+  "enabled_on": { "groups": ["footer"] },
+  "tag": "aside",
+  "class": "js-drawers-section js-hp-section <% style.Root %>",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max width (desktop)",
+      "min": 320,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 420,
+      "info": "Applies from tablet width up. Drawers are always full width on mobile."
+    }
+  ],
+  "blocks": [
+    { "type": "_tr-block-overlay-drawer" }
+  ],
+  "presets": [{ "name": "Drawers", "blocks": [{ "type": "_tr-block-overlay-drawer" }] }]
+}
+{% endschema %}

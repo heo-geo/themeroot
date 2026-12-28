@@ -1,0 +1,186 @@
+@use '../../../scss/abstracts/settings';
+@use '../../../scss/mixins/mq';
+
+// Mobile: the drawer panel is the containing block. Laptop+: the header wrapper
+// is, for __panel-clip (nothing positioned between).
+.Root {
+  display: var(--hmm-display-mob, block);
+
+  @include mq.media-laptop {
+    display: var(--hmm-display, var(--hmm-display-mob, block));
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-block: 14px;
+    color: inherit;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+  }
+
+  &__chevron {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+
+  &__panel {
+    position: absolute;
+    inset: var(--hd-drawer-head-h, 72px) 0 0;
+    z-index: 1;
+    padding: 0 16px var(--hmm-panel-pb-mob, 16px);
+    overflow-y: auto;
+    background-color: var(
+      --hmm-panel-bg,
+      var(--hd-bg, var(--color-bg-default, #ffffff))
+    );
+    color: var(--hd-text, var(--color-text-primary, #111111));
+    font-size: 16px;
+    text-transform: none;
+  }
+
+  &__back {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 0 20px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 22px;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  &__back-icon {
+    width: 16px;
+    height: 16px;
+    transform: rotate(180deg);
+  }
+
+  // Animation hangs off [open]: closed <details> content is style-resolved but
+  // unrendered, so a panel animation would never play.
+  &[open] &__panel {
+    animation: tr-header-megamenu-in 0.25s ease;
+  }
+
+  &:global(.is-closing) &__panel {
+    animation: tr-header-megamenu-out 0.25s ease forwards;
+  }
+
+  @include mq.media-laptop {
+    &__trigger {
+      gap: 6px;
+      padding-block: 0;
+    }
+
+    &__chevron {
+      width: 10px;
+      height: 10px;
+      transform: rotate(90deg);
+      transition: transform 0.2s ease;
+    }
+
+    &[open] &__chevron {
+      transform: rotate(-90deg);
+    }
+
+    // Negative z-index in the header's stacking context: the panel slides out
+    // from behind the bar (its background layer is -1). The unmoving clip keeps it from crossing the
+    // announcement bar mid-slide (same as the header search panel).
+    // Below laptop it's unstyled and unpositioned, so the panel still sizes
+    // against the drawer.
+    &__panel-clip {
+      position: absolute;
+      inset: 100% 0 auto;
+      z-index: -2;
+      clip-path: inset(0 -100px -100px);
+    }
+
+    &__panel {
+      position: relative;
+      inset: auto;
+      z-index: auto;
+      max-height: calc(100vh - var(--hd-height, 72px));
+      padding: var(--hmm-panel-pb, 48px) settings.$gutter;
+      border-radius: 0 0 16px 16px;
+      box-shadow: 0 16px 32px rgb(0 0 0 / 0.08);
+    }
+
+    &[open] &__panel {
+      animation: tr-header-megamenu-down 0.35s ease;
+    }
+
+    // Waits for the header's 0.25s fade while .is-solidifying is set;
+    // `backwards` keeps the panel hidden meanwhile.
+    :global(.js-header-wrapper.is-solidifying)
+      &[open]:not(:global(.is-closing))
+      &__panel {
+      animation-delay: 0.25s;
+      animation-fill-mode: backwards;
+    }
+
+    &:global(.is-closing) &__panel {
+      animation: tr-header-megamenu-up 0.3s ease forwards;
+    }
+
+    &__back {
+      display: none;
+    }
+
+    &__content {
+      max-width: var(--theme-container, 1512px);
+      margin-inline: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__panel,
+    &[open] &__panel,
+    &:global(.is-closing) &__panel {
+      animation: none;
+    }
+  }
+}
+
+@keyframes tr-header-megamenu-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes tr-header-megamenu-out {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes tr-header-megamenu-down {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes tr-header-megamenu-up {
+  to {
+    transform: translateY(-100%);
+  }
+}

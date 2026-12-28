@@ -1,0 +1,4 @@
+.Root {
+  // check-allow: display-contents — the wrapper only hosts position: fixed overlays, so it should not create a box
+  display: contents;
+}

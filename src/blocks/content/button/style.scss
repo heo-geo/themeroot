@@ -1,0 +1,87 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  // Read by Builder columns: keep the button's size unless full width.
+  --column-flex: var(--btn-flex-mob, 0 0 auto);
+
+  display: inline-flex;
+  position: relative;
+  z-index: var(--btn-z, auto);
+  width: var(--btn-w-mob, auto);
+  margin-top: var(--btn-margin-top, 0);
+  margin-right: var(--btn-margin-right, 0);
+  margin-bottom: var(--btn-margin-bottom, 0);
+  margin-left: var(--btn-margin-left, 0);
+
+  @include mq.media-laptop {
+    --column-flex: var(--btn-flex, 0 0 auto);
+
+    width: var(--btn-w, var(--btn-w-mob, auto));
+  }
+
+  // :global: the shared .btn class (_buttons.scss), rendered literally via
+  // btn_class.
+  :global(.btn) {
+    gap: var(--btn-icon-gap, 0);
+    justify-content: var(--btn-justify, center);
+    width: var(--btn-w-mob, auto);
+
+    @include mq.media-laptop {
+      width: var(--btn-w, var(--btn-w-mob, auto));
+    }
+
+    &:global(.btn--custom) {
+      background-color: var(--btn-custom-bg);
+      border-color: var(--btn-custom-border);
+      color: var(--btn-custom-text);
+    }
+
+    &:global(.btn--custom):hover:not(:disabled) {
+      background-color: var(--btn-custom-hover-bg);
+      border-color: var(--btn-custom-hover-border);
+      color: var(--btn-custom-hover-text);
+    }
+
+    &:global(.btn--custom-sizing) {
+      padding-left: var(--btn-padding-left-mob);
+      padding-right: var(--btn-padding-right-mob);
+
+      @include mq.media-laptop {
+        padding-left: var(--btn-padding-left);
+        padding-right: var(--btn-padding-right);
+      }
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--btn-icon-padding-mob, 0);
+    background-color: var(--btn-icon-bg, transparent);
+    color: var(--btn-icon-color, inherit);
+    pointer-events: none;
+
+    :global(.btn:hover:not(:disabled)) & {
+      background-color: var(
+        --btn-icon-hover-bg,
+        var(--btn-icon-bg, transparent)
+      );
+      color: var(
+        --btn-icon-hover-color,
+        var(--btn-icon-default-hover-color, var(--btn-icon-color, inherit))
+      );
+    }
+
+    @include mq.media-laptop {
+      padding: var(--btn-icon-padding, var(--btn-icon-padding-mob, 0));
+    }
+
+    svg {
+      display: block;
+      transition: 0.3s ease-in-out;
+      width: var(--btn-icon-w, 1.2em);
+      height: var(--btn-icon-h, 1.2em);
+    }
+  }
+}

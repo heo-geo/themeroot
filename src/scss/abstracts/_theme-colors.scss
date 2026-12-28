@@ -1,0 +1,87 @@
+// One Sass name per settings.color_* custom property emitted by
+// [layout]/inline-styles.
+
+$color-bg-default: var(--color-bg-default);
+$color-text-primary: var(--color-text-primary);
+$color-text-subdued: var(--color-text-subdued);
+$color-border-default: var(--color-border-default);
+$color-focus: var(--color-focus);
+
+$color-primary: var(--color-primary);
+$color-primary-text: var(--color-primary-text);
+$color-primary-hover-bg: var(--color-primary-hover-bg);
+$color-primary-hover-text: var(--color-primary-hover-text);
+$color-button-text: var(--color-button-text);
+
+$color-secondary-border: var(--color-secondary-border);
+$color-secondary-text: var(--color-secondary-text);
+$color-secondary-border-hover: var(--color-secondary-border-hover);
+$color-secondary-text-hover: var(--color-secondary-text-hover);
+
+$color-link: var(--color-link);
+$color-link-hover: var(--color-link-hover);
+
+$color-special-text: var(--color-special-text);
+$color-special-text-hover: var(--color-special-text-hover);
+
+$color-swatch-selected-border: var(--color-swatch-selected-border);
+$color-option-bg: var(--color-option-bg);
+$color-option-text: var(--color-option-text);
+$color-option-bg-hover: var(--color-option-bg-hover);
+$color-option-text-hover: var(--color-option-text-hover);
+$color-option-border: var(--color-option-border);
+$color-option-bg-selected: var(--color-option-bg-selected);
+$color-option-text-selected: var(--color-option-text-selected);
+
+$color-card-background: var(--color-card-background);
+$color-card-image-background: var(--color-card-image-background);
+$color-card-text: var(--color-card-text);
+$color-card-action-bg: var(--color-card-action-bg);
+$color-card-action-text: var(--color-card-action-text);
+$color-card-action-bg-hover: var(--color-card-action-bg-hover);
+$color-card-action-text-hover: var(--color-card-action-text-hover);
+
+$color-placeholder-bg: var(--color-placeholder-bg);
+$color-placeholder-fill: var(--color-placeholder-fill);
+
+$color-badge-sale-bg: var(--color-badge-sale-bg);
+$color-badge-sale-text: var(--color-badge-sale-text);
+$color-badge-sold-out-bg: var(--color-badge-sold-out-bg);
+$color-badge-sold-out-text: var(--color-badge-sold-out-text);
+$color-badge-low-stock-bg: var(--color-badge-low-stock-bg);
+$color-badge-low-stock-text: var(--color-badge-low-stock-text);
+
+$color-pagination-active-bg: var(--color-pagination-active-bg);
+$color-pagination-active-text: var(--color-pagination-active-text);
+
+$color-input-border: var(--color-input-border);
+$color-input-background: var(--color-input-background);
+$color-input-placeholder: var(--color-input-placeholder);
+
+$color-drawer-background: var(--color-drawer-background);
+$color-drawer-overlay: var(--color-drawer-overlay);
+
+// Emitted only when set, so unset arrows keep their surrounding text color.
+$color-slider-arrow-icon: var(--color-slider-arrow-icon, currentColor);
+$color-slider-arrow-bg: var(--color-slider-arrow-bg);
+$color-slider-arrow-border: var(--color-slider-arrow-border);
+$color-slider-scrollbar-track: var(--color-slider-scrollbar-track);
+$color-slider-scrollbar-drag: var(--color-slider-scrollbar-drag);
+
+$color-text-muted: color-mix(
+  in srgb,
+  var(--color-text-primary) 65%,
+  transparent
+);
+// Swatch rings follow the text color; 55% keeps 3:1 on every preset surface.
+$color-swatch-edge: color-mix(
+  in srgb,
+  var(--color-text-primary) 55%,
+  transparent
+);
+$color-card-swatch-edge: color-mix(
+  in srgb,
+  var(--color-card-text) 55%,
+  transparent
+);
+$color-success: var(--color-success);

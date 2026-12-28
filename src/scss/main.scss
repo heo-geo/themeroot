@@ -1,0 +1,58 @@
+@use 'base/normalize';
+@use 'objects/objects';
+@use 'objects/layout';
+@use 'objects/visually-hidden';
+@use 'objects/skeleton';
+@use 'objects/skip-link';
+@use 'abstracts/settings';
+@use 'abstracts/theme-colors' as colors;
+@use 'components/buttons';
+@use 'components/captcha';
+@use 'components/cart';
+@use 'components/cart-upsell';
+@use 'components/product-form';
+@use 'components/product-card';
+@use 'components/scroll-rail';
+@use 'components/product-media';
+@use 'components/placeholder';
+@use 'components/upsell-card';
+@use 'components/sticky-buy-bar';
+@use 'components/predictive-search';
+@use 'components/blocks';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  font-family: settings.$font-body;
+  background-color: colors.$color-bg-default;
+  color: colors.$color-text-primary;
+}
+
+main {
+  flex: 1;
+}
+
+// Zero specificity: the width/height attributes only supply the aspect ratio,
+// and any component rule still sizes the image.
+:where(.picture__image) {
+  width: 100%;
+  height: auto;
+}
+
+#shop-hcaptcha-badge-container {
+  display: none !important;
+}

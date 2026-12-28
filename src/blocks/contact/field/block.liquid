@@ -1,0 +1,274 @@
+{% doc %}
+Renders a configurable form field for the contact-form block.
+
+Intentionally not registered in the Builder — it needs the parent
+contact-form block's `form` object to render meaningfully, same as
+`_tr-block-contact-email-field`.
+{% enddoc %}
+
+{% liquid
+  assign field_type = block.settings.field_type | default: 'text'
+  assign field_label = block.settings.label | default: 'Field'
+  assign field_key = block.settings.notification_key | default: field_label | handleize | replace: '-', '_'
+  assign field_required = block.settings.required
+  assign field_value = ''
+
+  if field_key == 'name'
+    if form.name
+      assign field_value = form.name
+    elsif customer
+      assign field_value = customer.name
+    endif
+  elsif field_key == 'phone'
+    if form.phone
+      assign field_value = form.phone
+    elsif customer
+      assign field_value = customer.phone
+    endif
+  elsif field_key == 'body' and form.body
+    assign field_value = form.body
+  endif
+
+  assign field_name = 'contact[' | append: field_key | append: ']'
+  assign field_id = 'ContactField-' | append: block.id
+  assign help_id = field_id | append: '-help'
+  assign error_id = field_id | append: '-error'
+  assign field_options = block.settings.options | split: ','
+
+  capture describedby
+    if block.settings.help_text != blank
+      echo help_id | append: ' '
+    endif
+    echo error_id
+  endcapture
+
+  assign width = block.settings.width | default: '100%'
+  assign width_mobile = block.settings.width_mobile | default: '100%'
+  assign css_vars = '--form-field-width: ' | append: width
+  assign css_vars = css_vars | append: '; --form-field-width-mob: ' | append: width_mobile
+  if field_type == 'textarea'
+    assign css_vars = css_vars | append: '; --contact-field-textarea-min-height: ' | append: block.settings.textarea_min_height | append: 'px'
+  endif
+%}
+
+<div
+  class="<% style.Root %>{% if field_type == 'checkbox' %} <% style.Root--checkbox %>{% endif %}"
+  style="{{ css_vars }}"
+  data-form-field
+  data-field-name="{{ field_name | escape }}"
+  data-field-required="{{ field_required }}"
+  data-field-validation="{{ field_type }}"
+  {{ block.shopify_attributes }}
+>
+  {% if field_type == 'radio' %}
+    <fieldset
+      class="<% style.Root__fieldset %>"
+      {% if block.settings.help_text != blank %}aria-describedby="{{ help_id }}"{% endif %}
+    >
+      <legend class="<% style.Root__label %>">
+        {{ field_label | escape }}
+        {% if field_required %}<span aria-hidden="true">*</span>{% endif %}
+      </legend>
+      <div class="<% style.Root__choices %>">
+        {% for option in field_options %}
+          {% assign option_value = option | strip %}
+          {% if option_value != blank %}
+            {% assign option_id = field_id | append: '-' | append: forloop.index %}
+            <div class="<% style.Root__choice %>">
+              <input
+                id="{{ option_id }}"
+                type="radio"
+                name="{{ field_name }}"
+                value="{{ option_value | escape }}"
+                data-form-control
+                aria-describedby="{{ error_id }}"
+                {% if field_required %}required{% endif %}
+              >
+              <label for="{{ option_id }}">{{ option_value | escape }}</label>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </fieldset>
+  {% elsif field_type == 'checkbox' %}
+    <div class="<% style.Root__choice %>">
+      <input
+        id="{{ field_id }}"
+        type="checkbox"
+        name="{{ field_name }}"
+        value="Yes"
+        data-form-control
+        aria-describedby="{{ describedby | strip }}"
+        {% if field_required %}required{% endif %}
+      >
+      <label for="{{ field_id }}">
+        {{ field_label | escape }}
+        {% if field_required %}<span aria-hidden="true">*</span>{% endif %}
+      </label>
+    </div>
+  {% else %}
+    <label class="<% style.Root__label %>" for="{{ field_id }}">
+      {{ field_label | escape }}
+      {% if field_required %}<span aria-hidden="true">*</span>{% endif %}
+    </label>
+
+    {% if field_type == 'textarea' %}
+      <textarea
+        id="{{ field_id }}"
+        class="<% style.Root__control %> <% style.Root__control--textarea %>"
+        name="{{ field_name }}"
+        rows="{{ block.settings.rows }}"
+        data-form-control
+        aria-describedby="{{ describedby | strip }}"
+        {% if block.settings.placeholder != blank %}placeholder="{{ block.settings.placeholder | escape }}"{% endif %}
+        {% if field_required %}required{% endif %}
+      >{{ field_value | escape }}</textarea>
+    {% elsif field_type == 'select' %}
+      <select
+        id="{{ field_id }}"
+        class="<% style.Root__control %> <% style.Root__control--select %>"
+        name="{{ field_name }}"
+        data-form-control
+        aria-describedby="{{ describedby | strip }}"
+        {% if field_required %}required{% endif %}
+      >
+        {% if block.settings.placeholder != blank %}
+          <option value="">{{ block.settings.placeholder | escape }}</option>
+        {% endif %}
+        {% for option in field_options %}
+          {% assign option_value = option | strip %}
+          {% if option_value != blank %}
+            <option value="{{ option_value | escape }}">{{ option_value | escape }}</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+    {% else %}
+      <input
+        id="{{ field_id }}"
+        class="<% style.Root__control %>"
+        type="{{ field_type }}"
+        name="{{ field_name }}"
+        value="{{ field_value | escape }}"
+        data-form-control
+        aria-describedby="{{ describedby | strip }}"
+        {% if block.settings.placeholder != blank %}placeholder="{{ block.settings.placeholder | escape }}"{% endif %}
+        {% if field_type == 'email' %}autocomplete="email" autocapitalize="off" spellcheck="false"{% endif %}
+        {% if field_type == 'tel' %}autocomplete="tel" inputmode="tel"{% endif %}
+        {% if field_required %}required{% endif %}
+      >
+    {% endif %}
+  {% endif %}
+
+  {% if block.settings.help_text != blank %}
+    <p id="{{ help_id }}" class="<% style.Root__help %>">
+      {{ block.settings.help_text | escape }}
+    </p>
+  {% endif %}
+  <p id="{{ error_id }}" class="<% style.Root__error %>" data-form-error></p>
+</div>
+
+{% schema %}
+{
+  "name": "Contact field",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "field_type",
+      "label": "Field type",
+      "options": [
+        { "value": "text", "label": "Text" },
+        { "value": "tel", "label": "Telephone" },
+        { "value": "textarea", "label": "Long text" },
+        { "value": "select", "label": "Select" },
+        { "value": "checkbox", "label": "Checkbox" }
+      ],
+      "default": "text"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Field"
+    },
+    {
+      "type": "text",
+      "id": "notification_key",
+      "label": "Notification key",
+      "default": "field",
+      "info": "Used as the title in the merchant notification. Must be unique."
+    },
+    {
+      "type": "checkbox",
+      "id": "required",
+      "label": "Required",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Placeholder",
+      "visible_if": "{{ block.settings.field_type != 'checkbox' }}"
+    },
+    {
+      "type": "text",
+      "id": "help_text",
+      "label": "Help text"
+    },
+    {
+      "type": "textarea",
+      "id": "options",
+      "label": "Options",
+      "info": "Add a comma-separated list of options.",
+      "visible_if": "{{ block.settings.field_type == 'select' }}"
+    },
+    {
+      "type": "range",
+      "id": "rows",
+      "label": "Rows",
+      "min": 3,
+      "max": 16,
+      "step": 1,
+      "default": 6,
+      "visible_if": "{{ block.settings.field_type == 'textarea' }}"
+    },
+    {
+      "type": "range",
+      "id": "textarea_min_height",
+      "label": "Textarea minimum height",
+      "min": 120,
+      "max": 480,
+      "step": 20,
+      "unit": "px",
+      "default": 180,
+      "visible_if": "{{ block.settings.field_type == 'textarea' }}"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Desktop width",
+      "options": [
+        { "value": "100%", "label": "Full" },
+        { "value": "calc(50% - 8px)", "label": "Half" },
+        { "value": "calc(33.333% - 11px)", "label": "Third" }
+      ],
+      "default": "100%"
+    },
+    {
+      "type": "select",
+      "id": "width_mobile",
+      "label": "Mobile width",
+      "options": [
+        { "value": "100%", "label": "Full" },
+        { "value": "calc(50% - 4px)", "label": "Half" }
+      ],
+      "default": "100%"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact field"
+    }
+  ]
+}
+{% endschema %}

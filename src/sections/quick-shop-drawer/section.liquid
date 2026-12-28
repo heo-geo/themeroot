@@ -1,0 +1,74 @@
+<div
+  class="<% style.Drawer %> js-quick-shop-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="quick-shop-drawer-title"
+  aria-hidden="true"
+>
+  <div class="<% style.Drawer__panel %>">
+    <header class="<% style.Drawer__header %>">
+      <h2 id="quick-shop-drawer-title" class="<% style.Drawer__title %>">
+        {{ 'title' | t }}
+      </h2>
+      <button
+        type="button"
+        class="<% style.Drawer__close %> js-quick-shop-close"
+        aria-label="{{ 'actions.close' | t }}"
+      >
+        <span aria-hidden="true">&#x2715;</span>
+      </button>
+    </header>
+
+    <div class="<% style.Drawer__body %>">
+      <div
+        class="<% style.Drawer__status %> js-quick-shop-loading"
+        role="status"
+        hidden
+      >
+        <span class="skeleton skeleton--line"></span>
+        <span class="skeleton skeleton--full"></span>
+        <span>{{ 'loading' | t }}</span>
+      </div>
+
+      <div
+        class="<% style.Drawer__error %> js-quick-shop-error"
+        hidden
+      >
+        <p
+          class="js-quick-shop-error-message"
+          role="alert"
+          data-message="{{ 'error' | t | escape }}"
+        ></p>
+        <button type="button" class="btn btn--secondary js-quick-shop-retry">
+          {{ 'retry' | t }}
+        </button>
+      </div>
+
+      <div class="<% style.Drawer__content %> js-quick-shop-content"></div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Quick Shop drawer",
+  "disabled_on": { "groups": ["*"] },
+  "tag": "aside",
+  "class": "js-quick-shop-drawer-section js-hp-section <% style.Root %>",
+  "locales": {
+    "en": {
+      "title": "Quick shop",
+      "loading": "Loading product",
+      "error": "We couldn't load this product. Please try again.",
+      "retry": "Try again"
+    },
+    "es": {
+      "title": "Compra rápida",
+      "loading": "Cargando producto",
+      "error": "No hemos podido cargar este producto. Inténtalo de nuevo.",
+      "retry": "Reintentar"
+    }
+  },
+  "settings": []
+}
+{% endschema %}

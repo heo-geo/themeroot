@@ -1,0 +1,4 @@
+interface:
+  display_name: "Get Design Context"
+  short_description: "Fetch and implement a Figma design node"
+  default_prompt: "Use $get-design-context to inspect this Figma node and implement the requested design work."

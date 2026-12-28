@@ -1,0 +1,113 @@
+@use '../../scss/abstracts/spacing';
+@use '../../scss/abstracts/theme-colors' as colors;
+@use '../../scss/mixins/mq';
+@use '../../scss/functions/units';
+
+.SliderNavigation {
+  display: flex;
+  align-items: center;
+  gap: spacing.$small;
+
+  &__arrows {
+    width: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: spacing.$xxsmall;
+  }
+
+  // No stacking context may sit between the arrows and the image (Group, Hero).
+  &--adaptive &__arrow {
+    border-color: transparent;
+    background: transparent;
+    color: #f1eeec;
+    mix-blend-mode: difference;
+  }
+
+  &__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--slider-arrow-size, auto);
+    height: var(--slider-arrow-size, auto);
+    flex-shrink: 0;
+    padding: 0;
+    color: var(
+      --slider-arrow-icon,
+      var(--color-slider-arrow-icon, #{colors.$color-text-primary})
+    );
+    background: var(--slider-arrow-bg, #{colors.$color-slider-arrow-bg});
+    border: var(
+      --slider-arrow-border,
+      1px solid #{colors.$color-slider-arrow-border}
+    );
+    border-radius: spacing.$medium;
+    opacity: var(--slider-arrow-opacity, 1);
+    aspect-ratio: 1;
+    overflow: hidden;
+    cursor: pointer;
+    transition: translate 0.5s ease;
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+
+    &:global(.swiper-button-lock) {
+      display: none;
+    }
+
+    &::after {
+      display: none;
+    }
+
+    svg {
+      width: var(--slider-arrow-icon-size, #{spacing.$regular});
+      height: var(--slider-arrow-icon-size, #{spacing.$regular});
+
+      @include mq.media-laptop {
+        width: var(--slider-arrow-icon-size, #{spacing.$medium});
+        height: var(--slider-arrow-icon-size, #{spacing.$medium});
+      }
+    }
+  }
+
+  &__prev {
+    left: -3.5%;
+    rotate: 180deg;
+
+    @include mq.media-laptop {
+      left: -1.5%;
+    }
+  }
+
+  &__next {
+    right: -3.5%;
+
+    @include mq.media-laptop {
+      right: -1.5%;
+    }
+  }
+
+  &__scrollbar {
+    position: relative !important;
+    width: 100% !important;
+    left: unset !important;
+    top: unset !important;
+    bottom: unset !important;
+    height: units.rem-calc(3) !important;
+    background: var(
+      --slider-scrollbar-track,
+      #{colors.$color-slider-scrollbar-track}
+    ) !important;
+    border-radius: calc(spacing.$xxsmall / 2);
+    opacity: 1;
+
+    :global(.swiper-scrollbar-drag) {
+      height: 100% !important;
+      background: var(
+        --slider-scrollbar-drag,
+        #{colors.$color-slider-scrollbar-drag}
+      ) !important;
+    }
+  }
+}

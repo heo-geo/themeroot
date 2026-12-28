@@ -1,0 +1,18 @@
+{% doc %}
+  Decorative plus icon (24×24 viewBox, aria-hidden).
+
+  @param {string} [icon_class] - Class added to the <svg>
+  @param {string} [color] - Stroke/fill color. Default: currentColor
+
+  @example
+  {% render 'tr-snippet-icon-plus', icon_class: 'my-icon' %}
+{% enddoc %}
+
+{% liquid
+  assign icon_color = color | default: 'currentColor'
+%}
+
+<svg {% if icon_class != blank %}class="{{ icon_class }}"{% endif %} style="--tr-icon-color: {{ icon_color }};" viewBox="0 0 24 24" fill="var(--tr-icon-color)" aria-hidden="true">
+  <rect x="4" y="11" width="16" height="2" />
+  <rect class="vertical-line" x="11" y="4" width="2" height="16" />
+</svg>

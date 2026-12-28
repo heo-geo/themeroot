@@ -1,0 +1,17 @@
+<div class="<% style.Root %>">
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Modals",
+  "enabled_on": { "groups": ["footer"] },
+  "tag": "aside",
+  "class": "js-modals-section js-hp-section <% style.Root %>",
+  "settings": [],
+  "blocks": [
+    { "type": "_tr-block-overlay-modal" }
+  ],
+  "presets": [{ "name": "Modals", "blocks": [{ "type": "_tr-block-overlay-modal" }] }]
+}
+{% endschema %}

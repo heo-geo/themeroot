@@ -1,0 +1,4 @@
+interface:
+  display_name: "Enforce Code Style"
+  short_description: "Review code against project style rules"
+  default_prompt: "Use $enforce-cs to review this code against the project conventions."

@@ -1,0 +1,194 @@
+@use '../../../scss/mixins/mq';
+@use '../../../scss/functions/units';
+@use '../../../scss/abstracts/theme-colors' as colors;
+
+.Root {
+  position: absolute;
+  left: var(--point-x-mob, 50%);
+  top: var(--point-y-mob, 50%);
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  pointer-events: auto;
+
+  @include mq.media-laptop {
+    left: var(--point-x, var(--point-x-mob, 50%));
+    top: var(--point-y, var(--point-y-mob, 50%));
+  }
+
+  &:has(.Root__panel:not([hidden])) {
+    z-index: 10;
+  }
+
+  &__trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: units.rem-calc(24);
+    height: units.rem-calc(24);
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &__dot {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid var(--hotspot-border-color, rgba(0, 0, 0, 0.4));
+    transition:
+      transform 0.2s ease-in-out,
+      opacity 0.2s ease-in-out,
+      background-color 0.2s ease-in-out,
+      border-color 0.2s ease-in-out;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border: 1px solid var(--hotspot-wave-color, rgba(255, 255, 255, 0.8));
+      border-radius: 50%;
+      animation: tr-hotspot-pulse 2s ease-out infinite;
+    }
+  }
+
+  &__close-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      opacity 0.2s ease-in-out,
+      transform 0.2s ease-in-out;
+  }
+
+  &__close-icon-svg {
+    width: units.rem-calc(12);
+    height: units.rem-calc(12);
+  }
+
+  &__trigger[aria-expanded='true'] {
+    .Root__dot {
+      transform: scale(0.85);
+      background: var(--hotspot-open-bg-color, #000);
+      border-color: var(--hotspot-open-bg-color, #000);
+    }
+
+    .Root__dot::after {
+      animation: none;
+      opacity: 0;
+    }
+
+    .Root__close-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes tr-hotspot-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0;
+    }
+    15% {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__dot::after {
+      animation: none;
+    }
+  }
+
+  // transform is reserved for the runtime overflow nudge in
+  // custom-elements/hotspot.
+  &__panel {
+    position: absolute;
+    z-index: 4;
+    width: max-content;
+    max-width: min(90vw, #{units.rem-calc(320)});
+    top: calc(100% + #{units.rem-calc(12)});
+    left: 0;
+    transform: translate(
+      var(--stl-panel-offset-x, 0px),
+      var(--stl-panel-offset-y, 0px)
+    );
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__arrow {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hotspot-arrow-size, #{units.rem-calc(44)});
+    height: var(--hotspot-arrow-size, #{units.rem-calc(44)});
+    padding: 0;
+    color: colors.$color-text-primary;
+    border: 1px solid var(--hotspot-arrow-color, currentColor);
+    border-radius: 50%;
+    background: colors.$color-bg-default;
+    cursor: pointer;
+    transform: translate(30%, -30%);
+
+    &:focus-visible {
+      outline: 2px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &__arrow-svg {
+    width: 40%;
+    height: 40%;
+  }
+
+  &__panel > :global(.tr-block-layout-group-Root) {
+    max-height: var(--stl-panel-max-height, none);
+    overflow-y: auto;
+  }
+
+  &[data-anchor-x-mobile='right'] &__panel {
+    left: auto;
+    right: 0;
+  }
+
+  &[data-anchor-y-mobile='bottom'] &__panel {
+    top: auto;
+    bottom: calc(100% + #{units.rem-calc(12)});
+  }
+
+  @include mq.media-laptop {
+    &[data-anchor-x='right'] &__panel {
+      left: auto;
+      right: 0;
+    }
+
+    &[data-anchor-y='bottom'] &__panel {
+      top: auto;
+      bottom: calc(100% + #{units.rem-calc(12)});
+    }
+  }
+}

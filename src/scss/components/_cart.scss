@@ -1,0 +1,971 @@
+@use '../abstracts/settings';
+@use '../abstracts/theme-colors' as colors;
+@use '../functions/units';
+@use '../mixins/buttons';
+@use '../mixins/mq';
+@use '../mixins/typography';
+
+// Set by the Cart drawer section; blank, they follow the theme Success color.
+$discount-text: var(--cart-discount-text, #{colors.$color-success});
+$discount-tint: var(
+  --cart-discount-background,
+  color-mix(in srgb, #{$discount-text} 12%, #{colors.$color-bg-default})
+);
+$discount-edge: color-mix(
+  in srgb,
+  #{$discount-text} 40%,
+  #{colors.$color-bg-default}
+);
+
+.cart-app {
+  font-family: settings.$font-body;
+  display: flex;
+  flex-direction: column;
+  gap: units.rem-calc(24);
+  padding: units.rem-calc(16);
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+
+  // One centered column: the message, then the drawer's empty-cart copy,
+  // link and products.
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: units.rem-calc(16);
+    width: 100%;
+    padding: units.rem-calc(48) 0;
+    color: colors.$color-text-primary;
+    font-size: units.rem-calc(16);
+    text-align: center;
+
+    &-item {
+      height: 100%;
+      display: flex;
+      flex-flow: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    // With products below, start at the top instead of floating mid-panel.
+    &-item:has(.cart-app__empty-extra) {
+      justify-content: flex-start;
+    }
+
+    &-message {
+      @include typography.font-heading;
+
+      margin: 0;
+      font-size: units.rem-calc(20);
+    }
+
+    &-extra {
+      width: 100%;
+    }
+  }
+
+  &__continue-link {
+    display: inline-block;
+    margin-top: units.rem-calc(12);
+    color: colors.$color-primary;
+    text-decoration: underline;
+  }
+
+  &__skeleton-line-lg {
+    width: units.rem-calc(140);
+    height: units.rem-calc(14);
+  }
+
+  &__skeleton-qty {
+    width: units.rem-calc(84);
+    height: units.rem-calc(28);
+  }
+
+  &__top-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: units.rem-calc(12);
+    flex-shrink: 0;
+  }
+
+  &__remove-all-error {
+    margin: 0;
+    font-size: units.rem-calc(13);
+    text-align: end;
+    color: colors.$color-text-primary;
+  }
+
+  &__remove-all {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: units.rem-calc(13);
+    color: colors.$color-text-subdued;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: units.rem-calc(2);
+
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      color: colors.$color-text-primary;
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: color-mix(
+      in srgb,
+      #{colors.$color-bg-default} 55%,
+      transparent
+    );
+    backdrop-filter: blur(1px);
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+
+    &[data-active] {
+      opacity: 1;
+      pointer-events: all;
+    }
+  }
+
+  &__section-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: units.rem-calc(14) 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: units.rem-calc(14);
+    font-weight: 600;
+    color: colors.$color-text-primary;
+    text-align: left;
+
+    svg {
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    &[aria-expanded='true'] svg {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(20);
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: 100%;
+    flex-shrink: 0;
+  }
+
+  &__item {
+    display: flex;
+    gap: units.rem-calc(16);
+    align-items: flex-start;
+    padding-bottom: units.rem-calc(20);
+    border-bottom: 1px solid #{colors.$color-border-default};
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &-image {
+      flex-shrink: 0;
+    }
+
+    &-image img {
+      width: units.rem-calc(96);
+      height: units.rem-calc(96);
+      object-fit: cover;
+      border-radius: units.rem-calc(6);
+      display: block;
+    }
+
+    &-image-placeholder {
+      width: units.rem-calc(96);
+      height: units.rem-calc(96);
+      border-radius: units.rem-calc(6);
+      background: colors.$color-card-image-background;
+    }
+
+    &-details {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: units.rem-calc(4);
+    }
+
+    &-title {
+      font-size: units.rem-calc(16);
+      font-weight: 500;
+      margin: 0;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    &-title[href]:hover {
+      text-decoration: underline;
+    }
+
+    &-variant {
+      font-size: units.rem-calc(13);
+      color: colors.$color-text-subdued;
+      margin: 0;
+    }
+
+    &-properties {
+      display: flex;
+      flex-direction: column;
+      gap: units.rem-calc(2);
+      margin: 0;
+      font-size: units.rem-calc(13);
+      color: colors.$color-text-muted;
+    }
+
+    &-property {
+      display: flex;
+      flex-wrap: wrap;
+      gap: units.rem-calc(4);
+      min-width: 0;
+    }
+
+    &-property dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    &-price {
+      @include typography.font-label;
+
+      font-size: units.rem-calc(14);
+      color: colors.$color-text-subdued;
+      margin: 0;
+    }
+
+    &-unit-price {
+      margin: 0;
+      font-size: units.rem-calc(13);
+      color: colors.$color-text-muted;
+    }
+
+    &-price-compare {
+      color: colors.$color-text-subdued;
+      margin-right: units.rem-calc(6);
+    }
+
+    &-discounts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: units.rem-calc(6);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    &-discount {
+      display: inline-flex;
+      align-items: center;
+      background: $discount-tint;
+      border: 1px solid $discount-edge;
+      border-radius: units.rem-calc(10);
+      padding: units.rem-calc(2) units.rem-calc(8);
+      font-size: units.rem-calc(11);
+      font-weight: 600;
+      color: $discount-text;
+      white-space: nowrap;
+    }
+
+    // The alert stays in the DOM while empty so screen readers announce it.
+    &-error {
+      display: flex;
+      align-items: flex-start;
+      gap: units.rem-calc(6);
+      margin: 0;
+      font-size: units.rem-calc(13);
+    }
+
+    // Out of the flex flow (no extra gap) but still a live region.
+    &-error:empty {
+      position: absolute;
+    }
+
+    &-error svg {
+      flex-shrink: 0;
+      margin-top: units.rem-calc(2);
+      color: var(--color-error, #b42318);
+    }
+
+    &-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      align-self: stretch;
+      gap: units.rem-calc(8);
+      flex-shrink: 0;
+    }
+
+    &-qty-group {
+      display: flex;
+      align-items: center;
+      gap: units.rem-calc(4);
+      border: 1px solid #{colors.$color-border-default};
+      border-radius: settings.$input-radius;
+    }
+
+    &-qty-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: units.rem-calc(28);
+      height: units.rem-calc(28);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: colors.$color-text-subdued;
+      padding: 0;
+    }
+
+    &-qty-btn:hover {
+      color: colors.$color-text-primary;
+    }
+
+    &-qty-btn:disabled,
+    &-qty-btn[aria-disabled='true'] {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    &-qty-value {
+      min-width: units.rem-calc(20);
+      text-align: center;
+      font-size: units.rem-calc(14);
+      font-variant-numeric: tabular-nums;
+    }
+
+    &-remove {
+      display: flex;
+      align-items: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: colors.$color-text-subdued;
+      padding: 0;
+    }
+
+    &-remove:hover {
+      color: colors.$color-text-primary;
+    }
+
+    &-remove:disabled,
+    &-remove[aria-disabled='true'] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__totals {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(8);
+    padding: units.rem-calc(16) 0;
+    border-top: 1px solid #{colors.$color-border-default};
+  }
+
+  &__totals-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: units.rem-calc(15);
+  }
+
+  // Own color: it sits on the drawer background, not on a discount tag.
+  &__totals-discount {
+    color: var(--cart-discount-amount, #{colors.$color-success});
+  }
+
+  &__totals-total {
+    font-size: units.rem-calc(18);
+    font-weight: 700;
+    padding-top: units.rem-calc(8);
+    border-top: 1px solid #{colors.$color-border-default};
+  }
+
+  &__note {
+    border-top: 1px solid #{colors.$color-border-default};
+  }
+
+  &__note-content {
+    overflow: hidden;
+    height: 0;
+    transition: height 0.35s ease;
+  }
+
+  &__note-inner {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(8);
+    padding-bottom: units.rem-calc(16);
+  }
+
+  &__note-input {
+    width: 100%;
+    padding: units.rem-calc(10) units.rem-calc(14);
+    background: colors.$color-input-background;
+    border: 1px solid colors.$color-input-border;
+    border-radius: min(settings.$input-radius, #{units.rem-calc(12)});
+    font-size: units.rem-calc(14);
+    font-family: inherit;
+    resize: vertical;
+
+    &::placeholder {
+      color: colors.$color-input-placeholder;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: colors.$color-primary;
+    }
+
+    &[readonly] {
+      opacity: 0.5;
+    }
+  }
+
+  &__note-field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__note-error {
+    margin: 0;
+    font-size: units.rem-calc(14);
+    color: colors.$color-text-primary;
+
+    &:not(:empty) {
+      margin-top: units.rem-calc(8);
+    }
+  }
+
+  &__note-btn {
+    align-self: flex-end;
+    padding: units.rem-calc(8) units.rem-calc(18);
+    background: colors.$color-primary;
+    color: colors.$color-button-text;
+    border: none;
+    border-radius: units.rem-calc(6);
+    font-size: units.rem-calc(14);
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__discount {
+    border-top: 1px solid #{colors.$color-border-default};
+  }
+
+  &__discount-content {
+    overflow: hidden;
+    height: 0;
+    transition: height 0.35s ease;
+  }
+
+  &__discount-inner {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(10);
+    padding-bottom: units.rem-calc(16);
+  }
+
+  &__discount-label {
+    font-size: units.rem-calc(14);
+    font-weight: 600;
+    color: colors.$color-text-primary;
+  }
+
+  &__discount-row {
+    display: flex;
+    gap: units.rem-calc(10);
+  }
+
+  &__discount-input {
+    flex: 1;
+    padding: units.rem-calc(10) units.rem-calc(14);
+    background: colors.$color-input-background;
+    border: 1px solid colors.$color-input-border;
+    border-radius: settings.$input-radius;
+    font-size: units.rem-calc(14);
+
+    &::placeholder {
+      color: colors.$color-input-placeholder;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: colors.$color-primary;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--color-error, #b42318);
+    }
+
+    &[readonly] {
+      opacity: 0.5;
+    }
+  }
+
+  // The alert stays in the DOM while empty so screen readers announce it.
+  &__discount-error {
+    display: flex;
+    align-items: flex-start;
+    gap: units.rem-calc(8);
+    margin: 0;
+    font-size: units.rem-calc(14);
+    color: colors.$color-text-primary;
+
+    &:not(:empty) {
+      margin-top: units.rem-calc(10);
+    }
+
+    svg {
+      flex-shrink: 0;
+      margin-top: units.rem-calc(2);
+      color: var(--color-error, #b42318);
+    }
+  }
+
+  &__discount-btn {
+    padding: units.rem-calc(10) units.rem-calc(18);
+    background: colors.$color-primary;
+    color: colors.$color-button-text;
+    border: none;
+    border-radius: settings.$input-radius;
+    font-size: units.rem-calc(14);
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__discount-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: units.rem-calc(8);
+  }
+
+  &__discount-tag {
+    display: flex;
+    align-items: center;
+    gap: units.rem-calc(6);
+    background: $discount-tint;
+    border: 1px solid $discount-edge;
+    border-radius: units.rem-calc(6);
+    padding: units.rem-calc(4) units.rem-calc(10);
+    font-size: units.rem-calc(13);
+    font-weight: 600;
+    color: $discount-text;
+    flex-shrink: 0;
+    white-space: nowrap;
+
+    &--pending {
+      border-style: dashed;
+      background: none;
+    }
+
+    &-status {
+      font-weight: 400;
+      color: colors.$color-text-subdued;
+    }
+
+    &-remove {
+      display: flex;
+      align-items: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: $discount-text;
+      padding: 0;
+      line-height: 1;
+    }
+
+    &-remove:hover {
+      color: colors.$color-text-primary;
+    }
+
+    &-remove:disabled,
+    &-remove[aria-disabled='true'] {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  &__totals-note {
+    margin: 0;
+    font-size: units.rem-calc(13);
+    color: colors.$color-text-muted;
+  }
+
+  &__additional-checkout-slot {
+    margin-top: units.rem-calc(12);
+  }
+
+  &__checkout-btn {
+    display: block;
+    width: 100%;
+    border: 0;
+    // Typeset like the primary button (Theme settings › Typography).
+    font-family: var(--button-primary-font-family, inherit);
+    letter-spacing: var(--button-primary-letter-spacing, normal);
+    text-transform: var(--button-primary-text-transform, none);
+    cursor: pointer;
+    min-height: units.rem-calc(52);
+    padding: units.rem-calc(14) units.rem-calc(32);
+    background: colors.$color-primary;
+    color: colors.$color-button-text;
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--button-primary-border-radius, #{units.rem-calc(6)});
+    font-weight: 700;
+    font-size: units.rem-calc(13);
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background: colors.$color-primary-hover-bg;
+      color: colors.$color-primary-hover-text;
+    }
+
+    @include mq.media-laptop {
+      display: inline-block;
+      width: auto;
+
+      .cart-drawer & {
+        display: block;
+        width: 100%;
+      }
+    }
+  }
+}
+
+.cart-drawer {
+  font-family: settings.$font-body;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  flex-flow: column;
+  align-items: flex-end;
+  z-index: settings.$z-index-cart-drawer;
+
+  // Own solid-color layer: as the section's background it was re-rastered
+  // with the drawer and could drop out for a frame on the first open.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: colors.$color-drawer-overlay;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    will-change: opacity;
+  }
+
+  &.active {
+    display: flex;
+  }
+
+  &.animated::before {
+    opacity: 1;
+  }
+
+  // One frame during an overlay handoff: no backdrop fade, so backdrops never
+  // double-stack.
+  &.no-fade::before {
+    transition: none;
+  }
+
+  // Just off-screen and decelerating, so it moves from the first frame
+  // (200% with ease-in-out spent ~250ms travelling off-screen).
+  &__dialog {
+    max-width: units.rem-calc(480);
+    width: 100%;
+    height: 100%;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    background: colors.$color-drawer-background;
+    will-change: transform;
+
+    &.is-open {
+      transform: translateX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transition: none;
+    }
+
+    &__dialog {
+      transition: none;
+    }
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+
+    .js-cart-drawer-app {
+      flex: 1;
+      overflow-y: auto;
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: units.rem-calc(20) units.rem-calc(24);
+    border-bottom: 1px solid #{colors.$color-border-default};
+    flex-shrink: 0;
+  }
+
+  // Merchant blocks (spend threshold, apps) pinned under the header.
+  &__blocks {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: units.rem-calc(16);
+    padding: units.rem-calc(20) units.rem-calc(16) units.rem-calc(4);
+
+    &:not(:has(> :not([hidden]))) {
+      display: none;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-family: settings.$font-heading;
+    font-size: units.rem-calc(22);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: settings.$font-heading-letter-spacing;
+    text-transform: settings.$font-heading-transform;
+
+    @include mq.media-laptop {
+      font-size: units.rem-calc(26);
+    }
+  }
+
+  &__close-button {
+    @include buttons.close;
+  }
+}
+
+.cart-app {
+  &__secondary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: units.rem-calc(8) units.rem-calc(24);
+    margin-top: units.rem-calc(12);
+  }
+
+  &__view-cart,
+  &__share-btn {
+    padding: 0;
+    font: inherit;
+    font-size: units.rem-calc(14);
+    color: colors.$color-link;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &:hover {
+      color: colors.$color-link-hover;
+    }
+  }
+
+  &__share {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__share-url {
+    width: 100%;
+    margin-top: units.rem-calc(6);
+    padding: units.rem-calc(6) units.rem-calc(8);
+    font-size: units.rem-calc(12);
+    color: colors.$color-text-primary;
+    border: 1px solid colors.$color-border-default;
+    border-radius: units.rem-calc(4);
+  }
+
+  &__share-status {
+    margin: 0;
+    font-size: units.rem-calc(12);
+    color: colors.$color-text-primary;
+
+    &:not(:empty) {
+      margin-top: units.rem-calc(6);
+    }
+  }
+}
+
+.cart-empty-extra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: units.rem-calc(16);
+  width: 100%;
+  text-align: center;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__text {
+    max-width: units.rem-calc(320);
+    margin: 0;
+    color: colors.$color-text-subdued;
+  }
+
+  &__heading {
+    @include typography.font-heading;
+
+    align-self: stretch;
+    margin: units.rem-calc(24) 0 0;
+    padding-top: units.rem-calc(24);
+    border-top: 1px solid colors.$color-border-default;
+    font-size: units.rem-calc(16);
+    text-align: start;
+  }
+
+  // Two cards a row; a lone card keeps its column width.
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: units.rem-calc(16) units.rem-calc(12);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: start;
+  }
+}
+
+.cart-page {
+  max-width: var(--theme-container, 1512px);
+  margin-inline: auto;
+  padding: units.rem-calc(24) settings.$gutter-mob units.rem-calc(56);
+
+  @include mq.media-laptop {
+    padding: units.rem-calc(24) settings.$gutter units.rem-calc(88);
+  }
+
+  &__title {
+    @include typography.font-heading;
+
+    margin: 0 0 units.rem-calc(24);
+    font-size: units.rem-calc(48);
+    line-height: 0.9;
+
+    @include mq.media-laptop {
+      margin-bottom: units.rem-calc(32);
+      font-size: units.rem-calc(88);
+    }
+  }
+
+  &__summary-top[hidden] {
+    display: none;
+  }
+}
+
+.cart-app {
+  &__summary-top {
+    margin-bottom: units.rem-calc(16);
+  }
+}
+
+.cart-page {
+  // Items left; a sticky summary card right.
+  &--columns .cart-app {
+    @include mq.media-laptop {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+      column-gap: units.rem-calc(56);
+      align-items: start;
+
+      > * {
+        grid-column: 1;
+      }
+
+      // An empty cart has no summary column; centre the message on the page.
+      &:has(.cart-app__empty) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      > .cart-app__footer {
+        position: sticky;
+        top: units.rem-calc(24);
+        grid-row: 1 / span 4;
+        grid-column: 2;
+        padding: units.rem-calc(28);
+        border-radius: settings.$card-radius;
+        background: colors.$color-card-image-background;
+      }
+    }
+  }
+}

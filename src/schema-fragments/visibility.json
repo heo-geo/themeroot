@@ -1,0 +1,27 @@
+{
+  "description": "Show/hide per breakpoint. CSS: --<var>-display-mob / --<var>-display, set to `none` or the `display` param.",
+  "params": {
+    "var": null,
+    "heading": "Visibility",
+    "display": "block"
+  },
+  "settings": [
+    { "type": "header", "content": "$heading" },
+    {
+      "type": "checkbox",
+      "id": "show_desktop",
+      "label": "Show on desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile",
+      "label": "Show on mobile",
+      "default": true
+    }
+  ],
+  "css": [
+    "--$var-display-mob: {% if $settings.show_mobile == false %}none{% else %}$display{% endif %};",
+    "--$var-display: {% if $settings.show_desktop == false %}none{% else %}$display{% endif %};"
+  ]
+}

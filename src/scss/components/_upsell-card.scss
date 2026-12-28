@@ -1,0 +1,212 @@
+@use '../abstracts/settings';
+@use '../functions/units';
+@use '../abstracts/theme-colors' as colors;
+@use '../mixins/typography' as typography;
+
+// tr-snippet-upsell-card. Containers restyle it through these properties:
+// --upsell-card-bg, --upsell-card-text, --upsell-card-direction (column/row).
+.upsell-card {
+  display: flex;
+  flex-direction: var(--upsell-card-direction, column);
+  gap: units.rem-calc(12);
+  height: 100%;
+  padding: var(--upsell-card-padding, 0);
+  border-radius: settings.$card-radius;
+  background: var(--upsell-card-bg, #{colors.$color-card-background});
+  color: var(--upsell-card-text, #{colors.$color-card-text});
+
+  &__media {
+    display: block;
+    flex: 0 0 var(--upsell-card-media-width, auto);
+    align-self: var(--upsell-card-media-align, stretch);
+    width: 100%;
+    max-width: var(--upsell-card-media-max, none);
+    overflow: hidden;
+    border-radius: settings.$card-radius;
+    background: colors.$color-card-image-background;
+    aspect-ratio: 1;
+  }
+
+  &__picture {
+    display: block;
+    height: 100%;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: units.rem-calc(6);
+    min-width: 0;
+  }
+
+  &__title {
+    display: -webkit-box;
+    overflow: hidden;
+    color: inherit;
+    font-family: var(--upsell-card-title-font, inherit);
+    letter-spacing: var(--upsell-card-title-spacing, normal);
+    text-transform: var(--upsell-card-title-transform, none);
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__price {
+    @include typography.font-label;
+
+    margin: 0;
+  }
+
+  &__form {
+    margin-top: auto;
+  }
+
+  &__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: units.rem-calc(40);
+    margin-top: auto;
+    padding: units.rem-calc(8) units.rem-calc(16);
+    border: 0;
+    border-radius: var(--button-primary-border-radius, #{units.rem-calc(999)});
+    background: var(--upsell-action-bg, #{colors.$color-primary});
+    color: var(--upsell-action-text, #{colors.$color-button-text});
+    // Typeset like the primary button (Theme settings › Typography).
+    font: inherit;
+    font-family: var(--button-primary-font-family, inherit);
+    font-size: units.rem-calc(12);
+    font-weight: 500;
+    letter-spacing: var(--button-primary-letter-spacing, normal);
+    text-transform: var(--button-primary-text-transform, none);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:disabled,
+    &[aria-disabled='true'],
+    &--disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &__action-icon {
+    display: none;
+    flex: none;
+    width: units.rem-calc(18);
+    height: units.rem-calc(18);
+  }
+}
+
+.upsell-cards {
+  // Small card (Pairs well with): image left, title over price, an icon
+  // button bottom right. Same look as Product Card Mini.
+  &--compact .upsell-card {
+    position: relative;
+    flex-direction: row;
+    align-items: stretch;
+    gap: units.rem-calc(12);
+    padding: units.rem-calc(8);
+    // The card background is the page colour by default; the Line border keeps
+    // it a card (the design's cart upsell card).
+    border: 1px solid colors.$color-border-default;
+    background: colors.$color-card-background;
+    color: colors.$color-card-text;
+    font-size: units.rem-calc(14);
+  }
+
+  &--compact .upsell-card__media {
+    flex: 0 0 units.rem-calc(88);
+    align-self: start;
+    width: units.rem-calc(88);
+    border-radius: calc(#{settings.$card-radius} * 0.6);
+    aspect-ratio: 1 / 1;
+  }
+
+  &--compact .upsell-card__body {
+    gap: units.rem-calc(2);
+    padding-right: units.rem-calc(44);
+  }
+
+  &--compact .upsell-card__title {
+    line-height: 1.35;
+  }
+
+  &--compact .upsell-card__form {
+    margin: 0;
+  }
+
+  &--compact .upsell-card__action {
+    position: absolute;
+    right: units.rem-calc(8);
+    bottom: units.rem-calc(8);
+    width: units.rem-calc(36);
+    min-height: 0;
+    height: units.rem-calc(36);
+    padding: 0;
+    border-radius: var(--button-primary-border-radius, #{units.rem-calc(4)});
+    // Theme settings › Product Card button colors, unless the cart drawer
+    // sets its own upsell button colors.
+    background: var(--upsell-action-bg, #{colors.$color-card-action-bg});
+    color: var(--upsell-action-text, #{colors.$color-card-action-text});
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover:not(
+        :disabled,
+        [aria-disabled='true'],
+        .upsell-card__action--disabled
+      ) {
+      background: var(
+        --upsell-action-bg-hover,
+        #{colors.$color-card-action-bg-hover}
+      );
+      color: var(
+        --upsell-action-text-hover,
+        #{colors.$color-card-action-text-hover}
+      );
+    }
+
+    &[data-error] {
+      outline: 2px solid var(--color-error, #b42318);
+      outline-offset: 2px;
+    }
+  }
+
+  &--compact .upsell-card__action-icon {
+    display: block;
+  }
+
+  &--compact .upsell-card__action-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}

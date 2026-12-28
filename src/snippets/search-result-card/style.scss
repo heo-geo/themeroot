@@ -1,0 +1,62 @@
+@use '../../scss/abstracts/spacing';
+@use '../../scss/abstracts/theme-colors' as colors;
+@use '../../scss/functions/units';
+@use '../../scss/mixins/typography' as typography;
+
+.ResultCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: units.rem-calc(spacing.$xxsmall);
+  height: 100%;
+  padding: units.rem-calc(spacing.$regular);
+  border: 1px solid colors.$color-border-default;
+  border-radius: units.rem-calc(8);
+
+  &:focus-within {
+    outline: 3px solid colors.$color-focus;
+    outline-offset: 2px;
+  }
+
+  &__type {
+    @include typography.font-body;
+
+    margin: 0;
+    font-size: units.rem-calc(12);
+    color: colors.$color-text-muted;
+  }
+
+  &__title {
+    @include typography.font-heading;
+
+    margin: 0;
+    font-size: units.rem-calc(20);
+  }
+
+  &__link {
+    color: colors.$color-text-primary;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  &__excerpt {
+    @include typography.font-body;
+
+    margin: 0;
+    font-size: units.rem-calc(14);
+    color: colors.$color-text-muted;
+
+    strong {
+      color: colors.$color-text-primary;
+    }
+  }
+}

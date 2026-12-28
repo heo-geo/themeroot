@@ -1,0 +1,38 @@
+@use '../../scss/abstracts/theme-colors' as colors;
+@use '../../scss/functions/units';
+@use '../../scss/mixins/typography' as typography;
+
+.Breadcrumbs {
+  @include typography.font-label;
+
+  font-size: units.rem-calc(13);
+  line-height: 1.4;
+  color: var(--breadcrumbs-color, #{colors.$color-text-subdued});
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: units.rem-calc(4) units.rem-calc(8);
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: units.rem-calc(8);
+  }
+
+  &__link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: units.rem-calc(3);
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  &__current {
+    color: var(--breadcrumbs-current-color, #{colors.$color-text-primary});
+  }
+}

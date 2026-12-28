@@ -1,0 +1,93 @@
+@use '../../../scss/abstracts/settings';
+@use '../../../scss/abstracts/theme-colors' as colors;
+@use '../../../scss/mixins/mq';
+@use '../../../scss/functions/units';
+
+// The card fills its grid cell or slide, and the last content block (the
+// form) sits at the bottom, so buttons line up whatever the title and
+// price heights.
+.Root {
+  height: 100%;
+  max-width: var(--pc-max-w-mob, initial);
+  border-radius: settings.$card-radius;
+  background-color: colors.$color-card-background;
+  color: colors.$color-card-text;
+
+  @include mq.media-laptop {
+    max-width: var(--pc-max-w, var(--pc-max-w-mob, initial));
+  }
+
+  :global(.tr-block-product-card-content) {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--pc-content-gap-mob, 8px);
+    padding: var(--pc-content-padding-y-mob, 8px)
+      var(--pc-content-padding-mob, 16px);
+
+    @include mq.media-laptop {
+      gap: var(--pc-content-gap, var(--pc-content-gap-mob, 8px));
+      padding: var(--pc-content-padding-y, var(--pc-content-padding-y-mob, 8px))
+        var(--pc-content-padding, var(--pc-content-padding-mob, 16px));
+    }
+
+    > :last-child:not(:first-child) {
+      margin-top: auto;
+    }
+  }
+
+  // Content > Title and price on one row (tablet up; phone cards are too
+  // narrow, so they stack): a price block right after the title sits
+  // beside it, everything else keeps full rows.
+  :global(.tr-block-product-card-content--title-row) {
+    @include mq.media-tablet {
+      display: grid;
+      // The title keeps at least 55% of the row; a long sale price wraps.
+      grid-template-columns: minmax(55%, 1fr) minmax(0, auto);
+      column-gap: units.rem-calc(12);
+      align-items: start;
+      // Rows share the spare height; the last one aligns to the bottom.
+      align-content: stretch;
+
+      > * {
+        grid-column: 1 / -1;
+      }
+
+      // Not a price beside the title: it stays level with the title.
+      > :last-child:not(:first-child, :global(.tr-block-product-card-price)) {
+        align-self: end;
+        margin-top: 0;
+      }
+
+      > :global(.tr-block-product-card-title) {
+        grid-column: 1;
+      }
+
+      > :global(.tr-block-product-card-title + .tr-block-product-card-price) {
+        grid-column: 2;
+        justify-content: flex-end;
+        text-align: end;
+      }
+    }
+  }
+
+  :global(.tr-block-product-card-media) {
+    flex: 0 0 auto;
+  }
+
+  :global(.tr-block-product-card-title) {
+    font-size: var(--pc-title-size-mob, 16px);
+
+    @include mq.media-laptop {
+      font-size: var(--pc-title-size, var(--pc-title-size-mob, 16px));
+    }
+  }
+
+  :global(.product-form__price) {
+    font-size: var(--pc-price-size-mob, 20px);
+
+    @include mq.media-laptop {
+      font-size: var(--pc-price-size, var(--pc-price-size-mob, 20px));
+    }
+  }
+}

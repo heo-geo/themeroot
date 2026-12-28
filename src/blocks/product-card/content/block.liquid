@@ -1,0 +1,56 @@
+{% doc %}
+Padding/gap wrapper for a product card's text content, forwarding
+`closest.product` to its children.
+
+Intentionally not registered in the Builder — it needs a parent
+`_tr-block-product-card-root`/`_tr-block-product-card-mini` block's product
+context to render meaningfully, same as `_tr-block-product-card-action`.
+{% enddoc %}
+
+{% liquid
+  assign card_product = closest.product | default: product
+  assign css_vars = '--pc-content-padding: ' | append: block.settings.padding | append: 'px'
+  assign css_vars = css_vars | append: '; --pc-content-padding-mob: ' | append: block.settings.padding_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --pc-content-padding-y: ' | append: block.settings.padding_vertical | append: 'px'
+  assign css_vars = css_vars | append: '; --pc-content-padding-y-mob: ' | append: block.settings.padding_vertical_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --pc-content-gap: ' | append: block.settings.gap | append: 'px'
+  assign css_vars = css_vars | append: '; --pc-content-gap-mob: ' | append: block.settings.gap_mobile | append: 'px'
+%}
+
+<div class="tr-block-product-card-content{% if block.settings.title_price_row %} tr-block-product-card-content--title-row{% endif %}" style="{{ css_vars }}" {{ block.shopify_attributes }}>
+  {% content_for 'blocks', closest.product: card_product %}
+</div>
+
+{% schema %}
+{
+  "name": "Product card content",
+  "tag": null,
+  "settings": [
+    { "type": "checkbox", "id": "title_price_row", "label": "Title and price on one row", "default": false, "info": "Puts the price beside the title from tablet width up: a Product card price block placed right after the title, otherwise the Product card form's price." },
+    { "type": "header", "content": "Desktop" },
+    { "type": "range", "id": "padding_vertical", "label": "Top and bottom padding", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 8 },
+    { "type": "range", "id": "padding", "label": "Side padding", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "gap", "label": "Gap between content", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 8 },
+    { "type": "header", "content": "Mobile" },
+    { "type": "range", "id": "padding_vertical_mobile", "label": "Top and bottom padding", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 8 },
+    { "type": "range", "id": "padding_mobile", "label": "Side padding", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "gap_mobile", "label": "Gap between content", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 8 }
+  ],
+  "blocks": [
+    { "type": "_tr-block-product-card-title" },
+    { "type": "_tr-block-product-card-price" },
+    { "type": "_tr-block-product-card-form" },
+    { "type": "_tr-block-product-card-action" },
+    { "type": "@app" },
+    { "type": "_tr-block-layout-simple-group" },
+    { "type": "_tr-block-layout-group" }
+  ],
+  "presets": [{
+    "name": "Product card content",
+    "blocks": [
+      { "type": "_tr-block-product-card-title" },
+      { "type": "_tr-block-product-card-price" }
+    ]
+  }]
+}
+{% endschema %}

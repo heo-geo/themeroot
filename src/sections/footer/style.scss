@@ -1,0 +1,355 @@
+@use '../../scss/abstracts/settings';
+@use '../../scss/abstracts/theme-colors' as colors;
+@use '../../scss/functions/units';
+@use '../../scss/mixins/mq';
+@use '../../scss/mixins/typography';
+
+.Root {
+  --ft-divider: var(
+    --ft-border,
+    color-mix(in srgb, currentColor 25%, transparent)
+  );
+
+  color: var(--ft-text, #{colors.$color-text-primary});
+  background-color: var(--ft-bg, #{colors.$color-bg-default});
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    max-width: settings.$container;
+    margin-inline: auto;
+    padding: var(--ft-pt-mob, 40px) settings.$gutter-mob var(--ft-pb-mob, 24px);
+
+    @include mq.media-laptop {
+      padding: var(--ft-pt, 80px) settings.$gutter var(--ft-pb, 32px);
+    }
+  }
+
+  &__top {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(32);
+
+    @include mq.media-laptop {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: units.rem-calc(64);
+    }
+  }
+
+  &__newsletter {
+    flex: 1;
+
+    @include mq.media-laptop {
+      flex: 0 0 units.rem-calc(400);
+      max-width: units.rem-calc(400);
+    }
+  }
+
+  &__newsletter-title {
+    @include typography.font-heading;
+
+    margin: 0 0 units.rem-calc(12);
+    font-size: units.rem-calc(24);
+    line-height: 1;
+
+    @include mq.media-laptop {
+      font-size: units.rem-calc(30);
+    }
+  }
+
+  &__newsletter-text {
+    margin-bottom: units.rem-calc(16);
+    font-size: units.rem-calc(14);
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    flex-direction: column;
+
+    @include mq.media-laptop {
+      display: grid;
+      flex: 1;
+      grid-template-columns: repeat(auto-fit, minmax(units.rem-calc(160), 1fr));
+      gap: units.rem-calc(32);
+    }
+  }
+
+  &__column {
+    border-bottom: 1px solid var(--ft-divider);
+
+    @include mq.media-laptop {
+      border-bottom: 0;
+    }
+  }
+
+  &__column-heading {
+    margin: 0;
+    font-size: units.rem-calc(16);
+    line-height: 1.3;
+  }
+
+  &__column-toggle,
+  &__column-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: units.rem-calc(8);
+    width: 100%;
+    padding: units.rem-calc(14) 0;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    background: none;
+    border: 0;
+
+    @include mq.media-laptop {
+      justify-content: flex-start;
+      padding: 0 0 units.rem-calc(12);
+    }
+  }
+
+  &__column-toggle {
+    cursor: pointer;
+
+    &[aria-disabled='true'] {
+      cursor: default;
+    }
+  }
+
+  &__column-icon {
+    display: flex;
+    width: units.rem-calc(16);
+    height: units.rem-calc(16);
+    transform: rotate(90deg);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 0.3s ease;
+    }
+
+    @include mq.media-laptop {
+      display: none;
+    }
+  }
+
+  &__column-toggle[aria-expanded='true'] &__column-icon {
+    transform: rotate(-90deg);
+  }
+
+  &__panel {
+    overflow: hidden;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: height 0.3s ease;
+    }
+
+    // Pre-JS fallback; index.ts removes `hidden` on desktop.
+    @include mq.media-laptop {
+      &[hidden] {
+        display: block;
+      }
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(10);
+    margin: 0;
+    padding: 0 0 units.rem-calc(16);
+    list-style: none;
+
+    @include mq.media-laptop {
+      padding: 0;
+    }
+  }
+
+  &__link,
+  &__legal-link {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: units.rem-calc(3);
+    }
+  }
+
+  &__link {
+    font-size: units.rem-calc(15);
+  }
+
+  &__logo-row {
+    display: flex;
+    justify-content: center;
+    padding: units.rem-calc(40) 0;
+
+    @include mq.media-laptop {
+      padding: units.rem-calc(64) 0 units.rem-calc(48);
+    }
+  }
+
+  &__logo {
+    display: block;
+    width: 100%;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  &__logo-picture {
+    display: block;
+    width: 100%;
+  }
+
+  // Logo tint: the image becomes a mask filled with the footer's text color;
+  // the transparent img keeps the size and the alt text.
+  &__logo-mask {
+    display: block;
+    background-color: currentColor;
+    mask: var(--footer-logo-mask) center / contain no-repeat;
+  }
+
+  &__logo-picture--tint {
+    opacity: 0;
+  }
+
+  &__logo-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  &__logo-text {
+    font-size: units.rem-calc(32);
+    font-weight: 600;
+  }
+
+  &__logo-row--full {
+    justify-content: flex-start;
+    padding: units.rem-calc(32) 0 units.rem-calc(24);
+
+    .Root__logo {
+      text-align: start;
+    }
+
+    .Root__logo-text {
+      @include typography.font-heading;
+
+      display: block;
+      font-size: clamp(3rem, 19vw, 17.5rem);
+      line-height: 0.8;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(24);
+    padding-top: units.rem-calc(24);
+    border-top: 1px solid var(--ft-divider);
+  }
+
+  // The logo row spaces the divider; without it the divider meets the menus.
+  &__top + &__bottom {
+    margin-top: units.rem-calc(40);
+
+    @include mq.media-laptop {
+      margin-top: units.rem-calc(64);
+    }
+  }
+
+  &__utilities {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: units.rem-calc(24);
+
+    @include mq.media-laptop {
+      justify-content: space-between;
+    }
+  }
+
+  &__social,
+  &__payments,
+  &__legal-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__social {
+    gap: units.rem-calc(4);
+  }
+
+  &__social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: units.rem-calc(44);
+    height: units.rem-calc(44);
+    color: inherit;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  &__social-icon {
+    width: units.rem-calc(20);
+    height: units.rem-calc(20);
+  }
+
+  &__payments {
+    gap: units.rem-calc(8);
+  }
+
+  &__payment-icon {
+    display: block;
+    width: units.rem-calc(38);
+    height: units.rem-calc(24);
+  }
+
+  &__legal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: units.rem-calc(12);
+    font-size: units.rem-calc(13);
+
+    @include mq.media-laptop {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  &__legal-list {
+    justify-content: center;
+    gap: units.rem-calc(4) units.rem-calc(16);
+  }
+
+  &__copyright {
+    margin: 0;
+    text-align: center;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+
+  &__follow-on-shop {
+    display: flex;
+  }
+}

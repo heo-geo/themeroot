@@ -1,0 +1,1287 @@
+{% liquid
+  assign layout = section.settings.layout | default: 'stack'
+  if layout == 'slider'
+    assign layout = 'stack'
+  endif
+
+  if section.settings.enable_container
+    assign css_vars = '--section-container: var(--theme-container, 1512px)'
+  else
+    assign css_vars = '--section-container: none'
+  endif
+  assign css_vars = css_vars | append: '; --section-pt: '     | append: section.settings.padding_top           | append: 'px'
+  assign css_vars = css_vars | append: '; --section-pb: '     | append: section.settings.padding_bottom         | append: 'px'
+  assign css_vars = css_vars | append: '; --section-pl: '     | append: section.settings.padding_left           | append: 'px'
+  assign css_vars = css_vars | append: '; --section-pr: '     | append: section.settings.padding_left           | append: 'px'
+  assign css_vars = css_vars | append: '; --section-pt-mob: ' | append: section.settings.padding_top_mobile     | append: 'px'
+  assign css_vars = css_vars | append: '; --section-pb-mob: ' | append: section.settings.padding_bottom_mobile  | append: 'px'
+  assign css_vars = css_vars | append: '; --section-pl-mob: ' | append: section.settings.padding_left_mobile    | append: 'px'
+  assign css_vars = css_vars | append: '; --section-pr-mob: ' | append: section.settings.padding_left_mobile    | append: 'px'
+  assign css_vars = css_vars | append: '; --section-mt: '     | append: section.settings.margin_top              | append: 'px'
+  assign css_vars = css_vars | append: '; --section-mb: '     | append: section.settings.margin_bottom           | append: 'px'
+  assign css_vars = css_vars | append: '; --section-mx: '     | append: section.settings.margin_horizontal       | append: 'px'
+  assign css_vars = css_vars | append: '; --section-mt-mob: ' | append: section.settings.margin_top_mobile       | append: 'px'
+  assign css_vars = css_vars | append: '; --section-mb-mob: ' | append: section.settings.margin_bottom_mobile    | append: 'px'
+  assign css_vars = css_vars | append: '; --section-mx-mob: ' | append: section.settings.margin_horizontal_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --content-gap: '    | append: section.settings.gap                    | append: 'px'
+  assign css_vars = css_vars | append: '; --content-gap-mob: '| append: section.settings.gap_mobile             | append: 'px'
+  assign css_vars = css_vars | append: '; --content-align-items: '         | append: section.settings.align_items
+  assign css_vars = css_vars | append: '; --content-align-items-mob: '     | append: section.settings.align_items_mobile
+  assign css_vars = css_vars | append: '; --content-justify-content: '     | append: section.settings.justify_content
+  assign css_vars = css_vars | append: '; --content-justify-content-mob: '| append: section.settings.justify_content_mobile
+  assign css_vars = css_vars | append: '; --content-columns-dir: '     | append: section.settings.columns_direction
+  assign css_vars = css_vars | append: '; --content-columns-dir-mob: ' | append: section.settings.columns_direction_mobile
+  assign css_vars = css_vars | append: '; --section-min-h: '     | append: section.settings.min_height        | append: section.settings.min_height_unit
+  assign css_vars = css_vars | append: '; --section-min-h-mob: ' | append: section.settings.min_height_mobile | append: section.settings.min_height_unit_mobile
+  assign css_vars = css_vars | append: '; --container-radius: ' | append: section.settings.container_border_radius | append: 'px'
+  assign css_vars = css_vars | append: '; --container-radius-mob: ' | append: section.settings.container_border_radius_mobile | append: 'px'
+  assign background_color = section.settings.background_color
+  assign contain_background = section.settings.contain_background
+  if layout == 'hero'
+    assign hero_bg_style = ''
+    if background_color != blank
+      if contain_background
+        assign hero_bg_style = 'background-color: ' | append: background_color
+      else
+        assign css_vars = css_vars | append: '; --section-bg: ' | append: background_color
+      endif
+    endif
+    assign css_vars = css_vars | append: '; --hero-radius-mob: ' | append: section.settings.hero_border_radius_mobile | append: 'px'
+    assign css_vars = css_vars | append: '; --hero-radius: '     | append: section.settings.hero_border_radius        | append: 'px'
+  else
+    if background_color != blank
+      if contain_background
+        assign css_vars = css_vars | append: '; --section-content-bg: ' | append: background_color
+      else
+        assign css_vars = css_vars | append: '; --section-bg: ' | append: background_color
+      endif
+    endif
+  endif
+
+  assign media_type          = section.settings.media_type
+  assign desktop_image       = section.settings.desktop_image
+  assign mobile_image        = section.settings.mobile_image
+  assign image_alt_text      = section.settings.image_alt_text
+  assign video               = section.settings.video
+  assign video_mobile        = section.settings.video_mobile
+  assign video_autoplay      = section.settings.video_autoplay
+  assign video_loop          = section.settings.video_loop
+  assign show_video_controls = section.settings.show_video_controls
+  assign enable_overlay      = section.settings.enable_overlay
+  assign overlay_color       = section.settings.overlay_color
+  assign overlay_opacity     = section.settings.overlay_opacity | times: 0.01
+  assign content_align_h     = section.settings.content_align_h | default: 'center'
+  assign content_align_v     = section.settings.content_align_v | default: 'center'
+  assign text_align          = section.settings.text_align      | default: 'center'
+
+  assign fetch_priority = 'auto'
+  assign loading = 'lazy'
+  if section.index == 1
+    assign fetch_priority = 'high'
+    assign loading = 'eager'
+  endif
+%}
+
+{% if layout == 'hero' %}
+  <style>
+    #shopify-section-{{ section.id }} .<% style.hero %> {
+      height: {{ section.settings.section_height_mobile }}px;
+    }
+    #shopify-section-{{ section.id }} .<% style.hero__content %> {
+      max-width: {{ section.settings.content_max_width_mobile }}px;
+    }
+    @media screen and (min-width: 768px) {
+      #shopify-section-{{ section.id }} .<% style.hero %> {
+        height: {{ section.settings.section_height }}px;
+      }
+      #shopify-section-{{ section.id }} .<% style.hero__content %> {
+        max-width: {{ section.settings.content_max_width }}px;
+      }
+    }
+  </style>
+{% endif %}
+
+<div
+  class="<% style.root %> js-builder-section"
+  data-layout="{{ layout }}"
+  data-contain-background="{{ contain_background }}"
+  style="{{ css_vars }}"
+>
+  {% if layout == 'hero' %}
+    <div
+      class="<% style.hero %>{% if section.index == 1 %} banner-at-first-template-position{% endif %}"
+      {% if hero_bg_style != blank %}style="{{ hero_bg_style }}"{% endif %}
+    >
+      {% if enable_overlay %}
+        {%- liquid
+          assign overlay_style = section.settings.overlay_style | default: 'solid'
+        -%}
+        {% if overlay_style == 'solid' %}
+          <div
+            class="<% style.hero__overlay %>"
+            style="background-color: {{ overlay_color }}; opacity: {{ overlay_opacity }};"
+            aria-hidden="true"
+          ></div>
+        {% else %}
+          <div
+            class="<% style.hero__overlay %> {% if overlay_style == 'fade-bottom' %}<% style.hero__overlay--fade-bottom %>{% else %}<% style.hero__overlay--fade-left %>{% endif %}"
+            style="--hero-overlay-color: {{ overlay_color }}; opacity: {{ overlay_opacity }};"
+            aria-hidden="true"
+          ></div>
+        {% endif %}
+      {% endif %}
+      {% if media_type != 'none' %}
+        <div class="<% style.hero__media %>">
+          {% if media_type == 'image' %}
+            {% if desktop_image or mobile_image %}
+              {% render 'tr-snippet-picture',
+                desktop: desktop_image,
+                mobile: mobile_image,
+                alt: image_alt_text,
+                fetch_priority: fetch_priority,
+                loading: loading
+              %}
+            {% endif %}
+          {% elsif media_type == 'video' %}
+            {% if video %}
+              <video
+                class="<% style.hero__video %> <% style.hero__video--desktop %> js-video js-video-desktop"
+                {% if video_autoplay %}autoplay{% endif %}
+                muted="true"
+                {% if video_loop %}loop{% endif %}
+                playsinline
+              >
+                {% for source in video.sources %}<source src="{{ source.url }}" type="{{ source.mime_type }}">{% endfor %}
+              </video>
+            {% endif %}
+            {% if video_mobile %}
+              <video
+                class="<% style.hero__video %> <% style.hero__video--mobile %> js-video js-video-mobile"
+                {% if video_autoplay %}autoplay{% endif %}
+                muted="true"
+                {% if video_loop %}loop{% endif %}
+                playsinline
+              >
+                {% for source in video_mobile.sources %}<source src="{{ source.url }}" type="{{ source.mime_type }}">{% endfor %}
+              </video>
+            {% endif %}
+          {% endif %}
+        </div>
+      {% endif %}
+  {% endif %}
+
+  {% if layout == 'hero' %}
+    <div
+      class="<% style.hero__content-wrapper %>"
+      style="align-items: {{ content_align_v }}; justify-content: {{ content_align_h }};"
+    >
+      {%- liquid
+        assign entrance_class = ''
+        case section.settings.content_entrance
+          when 'fade'
+            assign entrance_class = ' <% style.hero__content--fade %>'
+          when 'fade-up'
+            assign entrance_class = ' <% style.hero__content--fade-up %>'
+        endcase
+        if entrance_class != blank and section.settings.content_entrance_stagger
+          assign entrance_class = entrance_class | append: ' <% style.hero__content--stagger %>'
+        endif
+        assign entrance_style = ''
+        if entrance_class != blank
+          assign entrance_style = ' --hero-entrance-duration: ' | append: section.settings.content_entrance_duration | append: 's;'
+        endif
+      -%}
+      <div
+        class="<% style.hero__content %>{{ entrance_class }}"
+        style="text-align: {{ text_align }}; align-items: {% if text_align == 'center' %}center{% elsif text_align == 'right' %}flex-end{% else %}flex-start{% endif %};{{ entrance_style }}"
+      >
+  {% else %}
+    <div class="<% style.content %> <% style.content %>--{{ layout }}">
+  {% endif %}
+
+  {% content_for 'blocks' %}
+
+  {% if layout == 'hero' %}
+      </div>
+    </div>
+    {% if media_type == 'video' and show_video_controls %}
+      {%- liquid
+        assign current_video_status = 'playing'
+        assign mute_status = 'muted'
+        if video_autoplay == false
+          assign current_video_status = 'paused'
+        endif
+      -%}
+      {% render 'tr-snippet-video-controls-styles' %}
+      <div class="<% style.hero__controls %>">
+        {% render 'tr-snippet-video-controls',
+          class: 'js-video-controls',
+          current_video_status: current_video_status,
+          mute_status: mute_status
+        %}
+      </div>
+    {% endif %}
+    </div>
+  {% else %}
+    </div>
+  {% endif %}
+
+</div>
+
+{% schema %}
+{
+  "name": "Builder",
+  "enabled_on": {
+    "templates": [
+      "*"
+    ],
+    "groups": [
+      "footer"
+    ]
+  },
+  "class": "js-builder-section-wrapper <% style.wrapper %>",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "stack",
+          "label": "Stack (vertical)"
+        },
+        {
+          "value": "columns",
+          "label": "Columns (50/50)"
+        },
+        {
+          "value": "hero",
+          "label": "Hero (background media)"
+        }
+      ],
+      "default": "stack"
+    },
+    {
+      "type": "header",
+      "content": "Column order",
+      "info": "Used in Columns (50/50) layout only",
+      "visible_if": "{{ section.settings.layout == 'columns' }}"
+    },
+    {
+      "type": "select",
+      "id": "columns_direction",
+      "label": "Order (desktop)",
+      "options": [
+        {
+          "value": "row",
+          "label": "Row"
+        },
+        {
+          "value": "row-reverse",
+          "label": "Row reverse"
+        },
+        {
+          "value": "column",
+          "label": "Column"
+        },
+        {
+          "value": "column-reverse",
+          "label": "Column reverse"
+        }
+      ],
+      "default": "row",
+      "visible_if": "{{ section.settings.layout == 'columns' }}"
+    },
+    {
+      "type": "select",
+      "id": "columns_direction_mobile",
+      "label": "Order (mobile)",
+      "options": [
+        {
+          "value": "row",
+          "label": "Row"
+        },
+        {
+          "value": "row-reverse",
+          "label": "Row reverse"
+        },
+        {
+          "value": "column",
+          "label": "Column"
+        },
+        {
+          "value": "column-reverse",
+          "label": "Column reverse"
+        }
+      ],
+      "default": "column",
+      "visible_if": "{{ section.settings.layout == 'columns' }}"
+    },
+    {
+      "type": "header",
+      "content": "Hero background",
+      "info": "Used in Hero layout only",
+      "visible_if": "{{ section.settings.layout == 'hero' }}"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "Background type",
+      "options": [
+        {
+          "value": "none",
+          "label": "Color only"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "video",
+          "label": "Video"
+        }
+      ],
+      "default": "image",
+      "visible_if": "{{ section.settings.layout == 'hero' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Image (desktop)",
+      "visible_if": "{{ section.settings.layout == 'hero' and section.settings.media_type == 'image' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Image (mobile)",
+      "visible_if": "{{ section.settings.layout == 'hero' and section.settings.media_type == 'image' }}"
+    },
+    {
+      "type": "text",
+      "id": "image_alt_text",
+      "label": "Image alt text",
+      "info": "Used for accessibility",
+      "visible_if": "{{ section.settings.layout == 'hero' and section.settings.media_type == 'image' }}"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video (desktop)",
+      "visible_if": "{{ section.settings.layout == 'hero' and section.settings.media_type == 'video' }}"
+    },
+    {
+      "type": "video",
+      "id": "video_mobile",
+      "label": "Video (mobile)",
+      "visible_if": "{{ section.settings.layout == 'hero' and section.settings.media_type == 'video' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_autoplay",
+      "label": "Autoplay",
+      "default": true,
+      "visible_if": "{{ section.settings.layout == 'hero' and section.settings.media_type == 'video' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_loop",
+      "label": "Loop",
+      "default": true,
+      "visible_if": "{{ section.settings.layout == 'hero' and section.settings.media_type == 'video' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_video_controls",
+      "label": "Show play / mute controls",
+      "default": true,
+      "visible_if": "{{ section.settings.layout == 'hero' and section.settings.media_type == 'video' }}"
+    },
+    {
+      "type": "header",
+      "content": "Hero layout",
+      "info": "Used in Hero layout only"
+    },
+    {
+      "type": "number",
+      "id": "section_height",
+      "label": "Height (desktop)",
+      "default": 825,
+      "visible_if": "{{ section.settings.layout == 'hero' }}"
+    },
+    {
+      "type": "number",
+      "id": "section_height_mobile",
+      "label": "Height (mobile)",
+      "default": 600,
+      "visible_if": "{{ section.settings.layout == 'hero' }}"
+    },
+    {
+      "type": "range",
+      "id": "hero_border_radius",
+      "label": "Corner radius (desktop)",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ section.settings.layout == 'hero' }}"
+    },
+    {
+      "type": "range",
+      "id": "hero_border_radius_mobile",
+      "label": "Corner radius (mobile)",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ section.settings.layout == 'hero' }}"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Content max-width (desktop)",
+      "min": 300,
+      "max": 1400,
+      "step": 20,
+      "unit": "px",
+      "default": 760,
+      "visible_if": "{{ section.settings.layout == 'hero' }}"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width_mobile",
+      "label": "Content max-width (mobile)",
+      "min": 200,
+      "max": 760,
+      "step": 20,
+      "unit": "px",
+      "default": 760,
+      "visible_if": "{{ section.settings.layout == 'hero' }}"
+    },
+    {
+      "type": "select",
+      "id": "content_align_h",
+      "label": "Horizontal alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center",
+      "visible_if": "{{ section.settings.layout == 'hero' }}"
+    },
+    {
+      "type": "select",
+      "id": "content_align_v",
+      "label": "Vertical alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center",
+      "visible_if": "{{ section.settings.layout == 'hero' }}"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center",
+      "visible_if": "{{ section.settings.layout == 'hero' }}"
+    },
+    {
+      "type": "select",
+      "id": "content_entrance",
+      "label": "Content entrance",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "fade", "label": "Fade in" },
+        { "value": "fade-up", "label": "Fade up" }
+      ],
+      "default": "none",
+      "info": "Plays once when the page loads. Off for visitors who ask for reduced motion.",
+      "visible_if": "{{ section.settings.layout == 'hero' }}"
+    },
+    {
+      "type": "range",
+      "id": "content_entrance_duration",
+      "label": "Appearing speed",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "unit": "s",
+      "default": 0.5,
+      "info": "How long each block takes to appear. 0 shows it at once.",
+      "visible_if": "{{ section.settings.layout == 'hero' and section.settings.content_entrance != 'none' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "content_entrance_stagger",
+      "label": "Show blocks one after another",
+      "default": true,
+      "visible_if": "{{ section.settings.layout == 'hero' and section.settings.content_entrance != 'none' }}"
+    },
+    {
+      "type": "header",
+      "content": "Overlay",
+      "info": "Used in Hero layout only"
+    },
+    {"$fragment": "overlay", "when": "section.settings.layout == 'hero' and section.settings.media_type != 'none'"},
+    {
+      "type": "select",
+      "id": "overlay_style",
+      "label": "Overlay style",
+      "options": [
+        { "value": "solid", "label": "Solid" },
+        { "value": "fade-left", "label": "Fade from the left" },
+        { "value": "fade-bottom", "label": "Fade from the bottom" }
+      ],
+      "default": "solid",
+      "info": "Fades darken behind the text and leave the rest of the image clear.",
+      "visible_if": "{{ section.settings.layout == 'hero' and section.settings.media_type != 'none' and section.settings.enable_overlay }}"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_container",
+      "label": "Enable container",
+      "default": true,
+      "info": "Constrains content to the container width set in Theme settings > Layout. The background, and a hero's image or video, stay full width unless contained below."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color"
+    },
+    {
+      "type": "checkbox",
+      "id": "contain_background",
+      "label": "Contain background to container width",
+      "default": false,
+      "info": "Boxes the background color, or a hero's image or video, to the container width instead of the full page width.",
+      "visible_if": "{{ section.settings.enable_container }}"
+    },
+    {
+      "type": "range",
+      "id": "container_border_radius",
+      "label": "Container corner radius (desktop)",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ section.settings.layout != 'hero' and section.settings.enable_container and section.settings.contain_background }}"
+    },
+    {
+      "type": "range",
+      "id": "container_border_radius_mobile",
+      "label": "Container corner radius (mobile)",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ section.settings.layout != 'hero' and section.settings.enable_container and section.settings.contain_background }}"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between blocks (desktop)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Gap between blocks (mobile)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Alignment",
+      "visible_if": "{{ section.settings.layout != 'hero' }}"
+    },
+    {
+      "type": "select",
+      "id": "align_items",
+      "label": "Align items (cross-axis, desktop)",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "End"
+        },
+        {
+          "value": "stretch",
+          "label": "Stretch"
+        }
+      ],
+      "default": "stretch",
+      "visible_if": "{{ section.settings.layout != 'hero' }}"
+    },
+    {
+      "type": "select",
+      "id": "align_items_mobile",
+      "label": "Align items (cross-axis, mobile)",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "End"
+        },
+        {
+          "value": "stretch",
+          "label": "Stretch"
+        }
+      ],
+      "default": "stretch",
+      "visible_if": "{{ section.settings.layout != 'hero' }}"
+    },
+    {
+      "type": "select",
+      "id": "justify_content",
+      "label": "Justify content (main-axis, desktop)",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "End"
+        },
+        {
+          "value": "space-between",
+          "label": "Space between"
+        }
+      ],
+      "default": "flex-start",
+      "visible_if": "{{ section.settings.layout != 'hero' }}"
+    },
+    {
+      "type": "select",
+      "id": "justify_content_mobile",
+      "label": "Justify content (main-axis, mobile)",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Start"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "End"
+        },
+        {
+          "value": "space-between",
+          "label": "Space between"
+        }
+      ],
+      "default": "flex-start",
+      "visible_if": "{{ section.settings.layout != 'hero' }}"
+    },
+    {
+      "type": "number",
+      "id": "min_height",
+      "label": "Min height (desktop)",
+      "default": 0,
+      "visible_if": "{{ section.settings.layout != 'hero' }}"
+    },
+    {
+      "type": "select",
+      "id": "min_height_unit",
+      "label": "Min height unit (desktop)",
+      "options": [
+        {
+          "value": "px",
+          "label": "Pixels (px)"
+        },
+        {
+          "value": "dvh",
+          "label": "Viewport height (dvh)"
+        }
+      ],
+      "default": "px",
+      "visible_if": "{{ section.settings.layout != 'hero' }}"
+    },
+    {
+      "type": "number",
+      "id": "min_height_mobile",
+      "label": "Min height (mobile)",
+      "default": 0,
+      "visible_if": "{{ section.settings.layout != 'hero' }}"
+    },
+    {
+      "type": "select",
+      "id": "min_height_unit_mobile",
+      "label": "Min height unit (mobile)",
+      "options": [
+        {
+          "value": "px",
+          "label": "Pixels (px)"
+        },
+        {
+          "value": "dvh",
+          "label": "Viewport height (dvh)"
+        }
+      ],
+      "default": "px",
+      "visible_if": "{{ section.settings.layout != 'hero' }}"
+    },
+    {
+      "type": "header",
+      "content": "Padding (desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "Left and right",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Padding (mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "label": "Left and right",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Margin (desktop)"
+    },
+    {"$fragment": "margin", "var": "builder", "max": 120},
+    {
+      "type": "header",
+      "content": "Margin (mobile)"
+    },
+    {"$fragment": "margin", "var": "builder", "breakpoint": "mobile", "max": 120}
+  ],
+  "blocks": [
+    { "type": "_tr-block-product-card-root" },
+    { "type": "_tr-block-product-card-mini" },
+    { "type": "_tr-block-layout-simple-group" },
+    { "type": "_tr-block-layout-simple-grid-group" },
+    { "type": "_tr-block-layout-group" },
+    { "type": "_tr-block-content-heading" },
+    { "type": "_tr-block-content-text" },
+    { "type": "_tr-block-content-button" },
+    { "type": "_tr-block-content-icon" },
+    { "type": "_tr-block-content-image" },
+    { "type": "_tr-block-layout-spacer" },
+    { "type": "_tr-block-layout-divider" },
+    { "type": "_tr-block-layout-slider" },
+    { "type": "_tr-block-collection-links" },
+    { "type": "_tr-block-disclosure-dropdown" },
+    { "type": "_tr-block-disclosure-dropdown-item" },
+    { "type": "_tr-block-contact-form" },
+    { "type": "_tr-block-email-signup" },
+    { "type": "_tr-block-hotspot-root" },
+    { "type": "_tr-block-product-form" },
+    { "type": "_tr-block-disclosure-tabs" },
+    { "type": "_tr-block-layout-product-slider" },
+    { "type": "_tr-block-content-countdown" },
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "Hero",
+      "category": "Banners",
+      "settings": {
+        "layout": "hero",
+        "media_type": "image",
+        "section_height": 760,
+        "section_height_mobile": 640,
+        "content_max_width": 1000,
+        "content_max_width_mobile": 760,
+        "content_align_h": "center",
+        "content_align_v": "center",
+        "text_align": "center",
+        "content_entrance": "fade",
+        "content_entrance_stagger": true,
+        "enable_overlay": true,
+        "overlay_color": "#000000",
+        "overlay_opacity": 35,
+        "overlay_style": "solid",
+        "enable_container": false,
+        "background_color": "#333333",
+        "gap": 24,
+        "gap_mobile": 16,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_left": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "padding_left_mobile": 0
+      },
+      "blocks": [
+        {
+          "type": "_tr-block-content-heading",
+          "settings": {
+            "text": "Your heading here",
+            "tag": "h1",
+            "color": "#ffffff",
+            "font_size": 112,
+            "font_size_mobile": 56,
+            "line_height": 0.9,
+            "line_height_mobile": 0.9,
+            "alignment": "center",
+            "alignment_mobile": "center"
+          }
+        },
+        {
+          "type": "_tr-block-content-text",
+          "settings": {
+            "text": "<p>Tell shoppers what this collection or campaign is about.</p>",
+            "color": "#ffffff",
+            "font_size": 22,
+            "font_size_mobile": 18,
+            "line_height": 1.4,
+            "alignment": "center",
+            "alignment_mobile": "center"
+          }
+        },
+        {
+          "type": "_tr-block-content-button",
+          "settings": {
+            "label": "Shop now",
+            "style": "primary",
+            "enable_custom_colors": true,
+            "custom_text_color": "#111111",
+            "custom_background_color": "#ffffff",
+            "custom_border_color": "#ffffff",
+            "custom_hover_text_color": "#111111",
+            "custom_hover_background_color": "#f2f2f2",
+            "custom_hover_border_color": "#f2f2f2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product slider",
+      "category": "Sliders",
+      "settings": {
+        "layout": "stack",
+        "padding_bottom": 24,
+        "padding_bottom_mobile": 24
+      },
+      "blocks": [
+        {
+          "type": "_tr-block-layout-product-slider",
+          "blocks": [
+            {
+              "type": "_tr-block-product-card-root",
+              "id": "product-card",
+              "static": true,
+              "blocks": [
+                { "type": "_tr-block-product-card-media" },
+                {
+                  "type": "_tr-block-product-card-content",
+                  "blocks": [
+                    { "type": "_tr-block-product-card-title" },
+                    { "type": "_tr-block-product-card-form" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "50/50",
+      "category": "Content",
+      "settings": {
+        "layout": "columns",
+        "gap": 32,
+        "gap_mobile": 16
+      },
+      "blocks": [
+        {
+          "type": "_tr-block-content-image"
+        },
+        {
+          "type": "_tr-block-layout-group",
+          "settings": {
+            "direction": "column",
+            "gap": 16,
+            "padding_top": 32,
+            "padding_bottom": 32,
+            "padding_left": 32,
+            "padding_right": 32,
+            "align_items": "flex-start",
+            "justify_content": "center"
+          },
+          "blocks": [
+            {
+              "type": "_tr-block-content-heading"
+            },
+            {
+              "type": "_tr-block-content-text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Banner",
+      "category": "Banners",
+      "settings": {
+        "layout": "stack",
+        "padding_top": 64,
+        "padding_bottom": 64
+      },
+      "blocks": [
+        {
+          "type": "_tr-block-content-heading",
+          "settings": {
+            "alignment": "center",
+            "alignment_mobile": "center"
+          }
+        },
+        {
+          "type": "_tr-block-layout-spacer",
+          "settings": {
+            "height": 16,
+            "height_mobile": 8
+          }
+        },
+        {
+          "type": "_tr-block-content-text",
+          "settings": {
+            "alignment": "center",
+            "alignment_mobile": "center"
+          }
+        }
+      ]
+    },
+    {
+      "name": "FAQ",
+      "category": "Content",
+      "settings": {
+        "layout": "columns",
+        "text_align": "left",
+        "gap": 64,
+        "gap_mobile": 28,
+        "align_items": "flex-start",
+        "justify_content": "space-between",
+        "padding_top": 96,
+        "padding_bottom": 120,
+        "padding_left": 28,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 64
+      },
+      "blocks": [
+        {
+          "type": "_tr-block-layout-simple-group",
+          "settings": {
+            "gap": 20,
+            "max_width": 420
+          },
+          "blocks": [
+            {
+              "type": "_tr-block-content-heading",
+              "settings": {
+                "text": "Help",
+                "tag": "p",
+                "text_style": "label",
+                "font_size": 12,
+                "font_size_mobile": 12,
+                "line_height": 1.4,
+                "line_height_mobile": 1.4
+              }
+            },
+            {
+              "type": "_tr-block-content-heading",
+              "settings": {
+                "text": "FAQ",
+                "font_size": 104,
+                "font_size_mobile": 48,
+                "line_height": 0.9,
+                "line_height_mobile": 0.9
+              }
+            },
+            {
+              "type": "_tr-block-content-text",
+              "settings": {
+                "text": "<p>Shipping, returns and order changes. Anything else, we reply within a day.</p>"
+              }
+            },
+            {
+              "type": "_tr-block-content-button",
+              "settings": {
+                "label": "Contact us",
+                "link": "shopify://pages/contact",
+                "style": "secondary"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_tr-block-disclosure-dropdown",
+          "settings": {
+            "max_width": 600
+          },
+          "blocks": [
+            {
+              "type": "_tr-block-disclosure-dropdown-item",
+              "settings": {
+                "title": "How long does shipping take?",
+                "border_color": "",
+                "font_bold": false,
+                "font_size": 24,
+                "font_size_mobile": 18,
+                "padding_top": 22,
+                "padding_bottom": 22,
+                "title_offset": 32,
+                "title_offset_mobile": 20,
+                "content_padding_inline": 32,
+                "content_padding_inline_mobile": 20,
+                "border_radius": 12,
+                "border_radius_mobile": 12
+              },
+              "blocks": [
+                {
+                  "type": "_tr-block-content-text",
+                  "settings": {
+                    "text": "<p>Your answer here.</p>"
+                  }
+                },
+                {
+                  "type": "_tr-block-layout-spacer",
+                  "settings": {
+                    "height": 24,
+                    "height_mobile": 16
+                  }
+                }
+              ]
+            },
+            {
+              "type": "_tr-block-disclosure-dropdown-item",
+              "settings": {
+                "title": "What is your return policy?",
+                "border_color": "",
+                "font_bold": false,
+                "font_size": 24,
+                "font_size_mobile": 18,
+                "padding_top": 22,
+                "padding_bottom": 22,
+                "title_offset": 32,
+                "title_offset_mobile": 20,
+                "content_padding_inline": 32,
+                "content_padding_inline_mobile": 20,
+                "border_radius": 12,
+                "border_radius_mobile": 12
+              },
+              "blocks": [
+                {
+                  "type": "_tr-block-content-text",
+                  "settings": {
+                    "text": "<p>Your answer here.</p>"
+                  }
+                },
+                {
+                  "type": "_tr-block-layout-spacer",
+                  "settings": {
+                    "height": 24,
+                    "height_mobile": 16
+                  }
+                }
+              ]
+            },
+            {
+              "type": "_tr-block-disclosure-dropdown-item",
+              "settings": {
+                "title": "How do I track my order?",
+                "border_color": "",
+                "font_bold": false,
+                "font_size": 24,
+                "font_size_mobile": 18,
+                "padding_top": 22,
+                "padding_bottom": 22,
+                "title_offset": 32,
+                "title_offset_mobile": 20,
+                "content_padding_inline": 32,
+                "content_padding_inline_mobile": 20,
+                "border_radius": 12,
+                "border_radius_mobile": 12
+              },
+              "blocks": [
+                {
+                  "type": "_tr-block-content-text",
+                  "settings": {
+                    "text": "<p>Your answer here.</p>"
+                  }
+                },
+                {
+                  "type": "_tr-block-layout-spacer",
+                  "settings": {
+                    "height": 24,
+                    "height_mobile": 16
+                  }
+                }
+              ]
+            },
+            {
+              "type": "_tr-block-disclosure-dropdown-item",
+              "settings": {
+                "title": "Can I change or cancel my order?",
+                "border_color": "",
+                "font_bold": false,
+                "font_size": 24,
+                "font_size_mobile": 18,
+                "padding_top": 22,
+                "padding_bottom": 22,
+                "title_offset": 32,
+                "title_offset_mobile": 20,
+                "content_padding_inline": 32,
+                "content_padding_inline_mobile": 20,
+                "border_radius": 12,
+                "border_radius_mobile": 12
+              },
+              "blocks": [
+                {
+                  "type": "_tr-block-content-text",
+                  "settings": {
+                    "text": "<p>Your answer here.</p>"
+                  }
+                },
+                {
+                  "type": "_tr-block-layout-spacer",
+                  "settings": {
+                    "height": 24,
+                    "height_mobile": 16
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Custom section",
+      "category": "Content",
+      "settings": {
+        "layout": "stack"
+      },
+      "blocks": []
+    }
+  ]
+}
+{% endschema %}

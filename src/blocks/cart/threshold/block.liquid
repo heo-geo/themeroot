@@ -1,0 +1,170 @@
+{% doc %}
+A spend progress bar for the cart drawer: free shipping or reward tiers,
+each a child Tier block with its own amount and messages. `<tr-cart-threshold>`
+follows the cart, fills the bar and shows the next tier's message (or the
+last reached tier's, once every tier is reached).
+
+Intentionally not registered in the Builder — it needs a cart to render
+meaningfully.
+
+{% render 'tr-block-cart-threshold' %}
+{% enddoc %}
+
+{%- liquid
+  assign threshold_vars = '--threshold-bar-height: ' | append: block.settings.bar_height | append: 'px'
+  if block.settings.track_color != blank
+    assign threshold_vars = threshold_vars | append: '; --threshold-track: ' | append: block.settings.track_color
+  endif
+  if block.settings.fill_color != blank
+    assign threshold_vars = threshold_vars | append: '; --threshold-fill: ' | append: block.settings.fill_color
+  endif
+  if block.settings.text_color != blank
+    assign threshold_vars = threshold_vars | append: '; --threshold-text: ' | append: block.settings.text_color
+  endif
+  if block.settings.note_color != blank
+    assign threshold_vars = threshold_vars | append: '; --threshold-note: ' | append: block.settings.note_color
+  endif
+-%}
+<tr-cart-threshold
+  class="<% style.Root %>{% unless block.settings.show_labels %} <% style.Root--no-labels %>{% endunless %}"
+  style="{{ threshold_vars }}; <% fragments.css %>"
+  data-based-on="{{ block.settings.based_on }}"
+  data-show-when-empty="{{ block.settings.show_when_empty }}"
+  {% if cart.item_count == 0 and block.settings.show_when_empty == false %}hidden{% endif %}
+  {{ block.shopify_attributes }}
+>
+  {%- if block.settings.title != blank -%}
+    <p class="<% style.Title %>">{{ block.settings.title }}</p>
+  {%- endif -%}
+  <div class="<% style.Bar %>" aria-hidden="true">
+    <div class="<% style.Track %>">
+      <div class="<% style.Fill %>" data-threshold-fill></div>
+    </div>
+    <ol class="<% style.Tiers %>">
+      {% content_for 'blocks' %}
+    </ol>
+  </div>
+  <div class="<% style.Messages %>" role="status">
+    <p class="<% style.Message %>" data-threshold-message></p>
+    <p class="<% style.Note %>" data-threshold-note hidden></p>
+  </div>
+</tr-cart-threshold>
+
+{% schema %}
+{
+  "name": "Spend threshold",
+  "tag": null,
+  "blocks": [{ "type": "_tr-block-cart-threshold-tier" }],
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Title",
+      "info": "Optional line above the bar."
+    },
+    {
+      "type": "select",
+      "id": "based_on",
+      "label": "Based on",
+      "options": [
+        { "value": "total", "label": "Cart total after discounts" },
+        { "value": "original", "label": "Cart total before discounts" }
+      ],
+      "default": "total"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_when_empty",
+      "label": "Show when the cart is empty",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_labels",
+      "label": "Show tier labels",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Bar"
+    },
+    {
+      "type": "range",
+      "id": "bar_height",
+      "label": "Bar height",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "track_color",
+      "label": "Track color",
+      "info": "Leave blank for a light version of the text color."
+    },
+    {
+      "type": "color",
+      "id": "fill_color",
+      "label": "Fill color",
+      "info": "Leave blank to use the text color."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color"
+    },
+    {
+      "type": "color",
+      "id": "note_color",
+      "label": "Second line color",
+      "info": "Leave blank for a muted text color."
+    },
+    {
+      "type": "header",
+      "content": "Spacing (desktop)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "threshold"
+    },
+    {
+      "type": "header",
+      "content": "Spacing (mobile)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "threshold",
+      "breakpoint": "mobile"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Spend threshold",
+      "blocks": [
+        {
+          "type": "_tr-block-cart-threshold-tier",
+          "settings": {
+            "threshold": 75,
+            "label": "Free shipping",
+            "before_text": "[remaining] away from free shipping",
+            "goal_text": "Free shipping from [threshold]",
+            "after_text": "You've unlocked free shipping!"
+          }
+        },
+        {
+          "type": "_tr-block-cart-threshold-tier",
+          "settings": {
+            "threshold": 150,
+            "label": "Free gift",
+            "before_text": "[remaining] away from a free gift",
+            "goal_text": "A free gift from [threshold]",
+            "after_text": "You've unlocked a free gift!"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

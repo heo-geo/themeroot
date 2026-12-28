@@ -1,0 +1,123 @@
+{% doc %}
+Wraps a set of `_tr-block-disclosure-dropdown-item` accordion panels,
+controlling the vertical gap between them and an optional max width.
+
+{% render 'tr-block-disclosure-dropdown' %}
+{% enddoc %}
+
+{% liquid
+  assign max_width_mob = 'none'
+  if block.settings.max_width_mobile > 0
+    assign max_width_mob = block.settings.max_width_mobile | append: 'px'
+  endif
+  assign max_width = 'none'
+  if block.settings.max_width > 0
+    assign max_width = block.settings.max_width | append: 'px'
+  endif
+
+  assign css_vars = '--dropdown-gap-mob: ' | append: block.settings.gap_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-gap: ' | append: block.settings.gap | append: 'px'
+  assign css_vars = css_vars | append: '; --dropdown-max-width-mob: ' | append: max_width_mob
+  assign css_vars = css_vars | append: '; --dropdown-max-width: ' | append: max_width
+
+  assign root_class = ''
+  case block.settings.alignment
+    when 'center'
+      assign root_class = ' <% style.Root--align-center %>'
+    when 'end'
+      assign root_class = ' <% style.Root--align-end %>'
+  endcase
+%}
+
+<div
+  class="<% style.Root %>{{ root_class }}"
+  style="{{ css_vars }}"
+  {{ block.shopify_attributes }}
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "Dropdown",
+  "tag": null,
+  "blocks": [
+    { "type": "_tr-block-disclosure-dropdown-item" }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "end", "label": "Right" }
+      ],
+      "default": "start",
+      "info": "Places the dropdown when a max width is set.",
+      "visible_if": "{{ block.settings.max_width > 0 or block.settings.max_width_mobile > 0 }}"
+    },
+    {
+      "type": "header",
+      "content": "Desktop"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between items",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max width",
+      "min": 0,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = no limit"
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "Gap between items",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "max_width_mobile",
+      "label": "Max width",
+      "min": 0,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 0,
+      "info": "0 = no limit"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dropdown",
+      "blocks": [
+        { "type": "_tr-block-disclosure-dropdown-item" },
+        { "type": "_tr-block-disclosure-dropdown-item" },
+        { "type": "_tr-block-disclosure-dropdown-item" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,138 @@
+
+{% doc %}
+Renders the shared `tr-snippet-product-form` (variant options and swatches,
+price, Shop Pay installments, quantity, gift card recipient, add to cart,
+accelerated checkout) for a picked product, or falls back to
+`closest.product`/the current product context when no product setting is
+chosen — self-sufficient, no required parent.
+
+{% render 'tr-block-product-form' %}
+{% enddoc %}
+
+{% liquid
+  assign form_product = block.settings.product | default: closest.product | default: product
+%}
+
+{% render 'tr-snippet-product-form',
+  form_product: form_product,
+  section_id: section.id,
+  show_option_labels: block.settings.show_option_labels,
+  show_quantity: block.settings.show_quantity,
+  show_dynamic_checkout: block.settings.show_dynamic_checkout,
+  swatch_size: block.settings.swatch_size,
+  swatch_size_mobile: block.settings.swatch_size_mobile,
+  options_fill: block.settings.options_fill,
+  option_labels_caps: block.settings.option_labels_caps,
+  button_icon: block.settings.button_icon,
+  button_price: block.settings.button_price,
+  price_position: block.settings.price_position,
+  shopify_attributes: block.shopify_attributes
+%}
+
+{% schema %}
+{
+  "name": "Product Form",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Leave blank to use the current page product automatically."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_option_labels",
+      "label": "Show option labels",
+      "default": true,
+      "info": "Shows labels such as Color: Green above product option values."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "Show quantity selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show accelerated checkout button",
+      "info": "Shows the buyer's preferred payment method, like Shop Pay or Apple Pay.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "options_fill",
+      "label": "Equal-width option buttons",
+      "info": "Text options (not swatches) share the row, 48px tall.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "option_labels_caps",
+      "label": "Uppercase option labels",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "price_position",
+      "label": "Price",
+      "options": [
+        { "value": "above", "label": "Above the options" },
+        { "value": "below", "label": "Below the options" }
+      ],
+      "default": "below"
+    },
+    {
+      "type": "header",
+      "content": "Buy button"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_icon",
+      "label": "Show cart icon",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "button_price",
+      "label": "Show price",
+      "info": "Adds the selected price, e.g. Add to cart · $85.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Swatches"
+    },
+    {
+      "type": "range",
+      "id": "swatch_size",
+      "label": "Swatch size (desktop)",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "swatch_size_mobile",
+      "label": "Swatch size (mobile)",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Form"
+    }
+  ]
+}
+{% endschema %}

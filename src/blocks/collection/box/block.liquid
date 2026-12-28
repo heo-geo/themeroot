@@ -1,0 +1,167 @@
+{% doc %}
+  One collection in a `_tr-block-collection-links` row: the collection's
+  image (or a custom one) above its title (or a custom label), linking to the
+  collection (or a custom link, e.g. `/collections/all` for an "All" box).
+
+  Outlined with `aria-current="page"` when it's the page you're on, decided
+  in Liquid so it's right on first paint and through filtering and sorting:
+  on a collection page its collection matches, or its link's path and
+  `?view=` match the current path and alternate view.
+
+  Not registered in the Style Guide on its own: it renders as a list item
+  and takes its tile styles from its Collection links parent.
+
+  Intentionally not registered in the Builder — it only works inside
+  `_tr-block-collection-links`.
+
+  {% content_for 'block', type: '_tr-block-collection-box', id: 'collection-box' %}
+{% enddoc %}
+
+{% liquid
+  assign box_collection = block.settings.collection
+  assign href = block.settings.link | default: box_collection.url | default: routes.collections_url
+  # A typed custom link (e.g. /collections/all) isn't localized like collection.url; add the locale prefix.
+  if block.settings.link != blank and routes.root_url != '/'
+    assign link_head = href | slice: 0, 1
+    assign locale_prefix = routes.root_url | append: '/'
+    assign prefix_head = href | slice: 0, locale_prefix.size
+    if link_head == '/' and prefix_head != locale_prefix and href != routes.root_url
+      assign href = routes.root_url | append: href
+    endif
+  endif
+  assign label = block.settings.label | default: box_collection.title
+  if label == blank
+    assign label = 'collections.links.placeholder' | t
+  endif
+  assign image = block.settings.image | default: box_collection.featured_image
+
+  assign is_active = false
+  if box_collection != blank and template.name == 'collection'
+    if collection.handle == box_collection.handle
+      assign is_active = true
+    endif
+  endif
+  unless is_active
+    capture href_path
+      render 'tr-snippet-url-path', url: href
+    endcapture
+    capture current_path
+      render 'tr-snippet-url-path'
+    endcapture
+    if href_path == current_path
+      # The path ignores ?view=: an alternate view only matches a link to that view.
+      assign href_view = ''
+      if href contains 'view='
+        assign href_view = href | split: 'view=' | last | split: '&' | first | split: '#' | first
+      endif
+      case template.name
+        when 'page'
+          assign assigned_suffix = page.template_suffix
+        when 'product'
+          assign assigned_suffix = product.template_suffix
+        when 'collection'
+          assign assigned_suffix = collection.template_suffix
+        else
+          assign assigned_suffix = template.suffix
+      endcase
+      assign rendered_suffix = template.suffix | default: ''
+      assign assigned_suffix = assigned_suffix | default: ''
+      assign current_view = ''
+      if rendered_suffix != assigned_suffix
+        assign current_view = rendered_suffix
+      endif
+      if href_view == current_view
+        assign is_active = true
+      endif
+    endif
+  endunless
+
+  # Hover falls back to this box's normal color, not the list's hover color.
+  assign box_vars = ''
+  if block.settings.enable_custom_colors
+    assign color_map = 'color:custom_text_color:custom_hover_text_color,bg:custom_background_color:custom_hover_background_color,border:custom_border_color:custom_hover_border_color' | split: ','
+    for entry in color_map
+      assign parts = entry | split: ':'
+      assign normal = block.settings[parts[1]]
+      assign hover = block.settings[parts[2]] | default: normal
+      if normal != blank
+        assign box_vars = box_vars | append: '--cl-label-' | append: parts[0] | append: ': ' | append: normal | append: '; '
+      endif
+      if hover != blank
+        assign box_vars = box_vars | append: '--cl-label-' | append: parts[0] | append: '-hover: ' | append: hover | append: '; '
+      endif
+    endfor
+  endif
+%}
+
+<li
+  class="<% style.Root %>{% if block.settings.image_fit == 'contain' %} <% style.Root--contain %>{% endif %}{% if is_active %} <% style.Root--active %>{% endif %}"
+  {% if box_vars != blank %}style="{{ box_vars }}"{% endif %}
+  {{ block.shopify_attributes }}
+>
+  <a class="<% style.Root__link %>" href="{{ href }}"{% if is_active %} aria-current="page"{% endif %}>
+    <span class="<% style.Root__media %>">
+      {%- if image != blank -%}
+        {% render 'tr-snippet-picture',
+          desktop: image,
+          widths: '600,400,300,200',
+          sizes: '(min-width: 1024px) 20vw, 40vw',
+          alt: '',
+          classImg: '<% style.Root__image %>'
+        %}
+      {%- else -%}
+        {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg <% style.Root__image %>' }}
+      {%- endif -%}
+    </span>
+    <span class="<% style.Root__label %>">{{ label }}</span>
+  </a>
+</li>
+
+{% schema %}
+{
+  "name": "Collection box",
+  "tag": null,
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Its image and title fill the box unless you set them below."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Custom image",
+      "info": "Replaces the collection image."
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        { "value": "cover", "label": "Fill the tile" },
+        { "value": "contain", "label": "Fit inside" }
+      ],
+      "default": "cover",
+      "info": "Fit inside suits product cut-outs; the tile background shows around them."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Custom label",
+      "info": "Replaces the collection title."
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Custom link",
+      "info": "Replaces the collection link. For an \"All\" box, leave the collection empty and link to all products."
+    },
+    {
+      "$fragment": "custom-colors",
+      "info": "Overrides the Collection links label colors for this box only. Background and border show on the Pill style."
+    }
+  ],
+  "presets": [{ "name": "Collection box" }]
+}
+{% endschema %}

@@ -1,0 +1,170 @@
+@use '../../scss/abstracts/settings';
+@use '../../scss/abstracts/spacing';
+@use '../../scss/abstracts/theme-colors' as colors;
+@use '../../scss/mixins/mq';
+@use '../../scss/functions/units';
+@use '../../scss/mixins/typography' as typography;
+
+.Root {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: var(--pw-bg, transparent);
+  color: var(--pw-text, inherit);
+  padding: var(--password-main-pt, 0) units.rem-calc(spacing.$small)
+    var(--password-main-pb, 0);
+
+  &__label-text {
+    @include typography.font-label;
+
+    margin: 0;
+    font-size: units.rem-calc(12);
+    font-weight: 500;
+    color: var(--color-special-text, inherit);
+    line-height: 1.3;
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: units.rem-calc(spacing.$regular);
+    width: 100%;
+    max-width: units.rem-calc(560);
+    text-align: center;
+  }
+
+  &__brand {
+    display: flex;
+    justify-content: center;
+
+    picture {
+      display: block;
+    }
+  }
+
+  &__logo {
+    display: block;
+    width: auto;
+    max-width: units.rem-calc(200);
+    height: auto;
+  }
+
+  &__shop-name {
+    @include typography.font-heading;
+
+    margin: 0;
+    font-size: units.rem-calc(24);
+  }
+
+  &__heading {
+    @include typography.font-heading;
+
+    margin: 0;
+    font-size: units.rem-calc(48);
+    line-height: 0.9;
+    color: var(--pw-text, #{colors.$color-text-primary});
+
+    @include mq.media-laptop {
+      font-size: units.rem-calc(88);
+    }
+  }
+
+  &__message {
+    @include typography.font-body;
+
+    margin: 0;
+    color: var(--pw-text-muted, #{colors.$color-text-muted});
+  }
+
+  &__blocks {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: units.rem-calc(spacing.$small);
+    width: 100%;
+    text-align: left;
+  }
+
+  &__form {
+    width: 100%;
+  }
+
+  &__disclosure {
+    border-top: 1px solid colors.$color-border-default;
+    padding-top: units.rem-calc(spacing.$small);
+  }
+
+  &__summary {
+    @include typography.link-medium;
+
+    cursor: pointer;
+    color: var(--pw-text, #{colors.$color-text-primary});
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(spacing.$xxsmall);
+    margin-top: units.rem-calc(spacing.$small);
+    text-align: left;
+  }
+
+  &__label {
+    @include typography.font-body;
+
+    font-size: units.rem-calc(14);
+  }
+
+  &__row {
+    display: flex;
+    gap: units.rem-calc(spacing.$xxsmall);
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    min-height: units.rem-calc(44);
+    padding: units.rem-calc(10) units.rem-calc(12);
+    color: inherit;
+    font: inherit;
+    background: colors.$color-input-background;
+    border: 1px solid colors.$color-input-border;
+    border-radius: settings.$input-radius;
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--color-error, #b42318);
+    }
+  }
+
+  &__error {
+    @include typography.font-body;
+
+    margin: 0;
+    font-size: units.rem-calc(14);
+    color: var(--color-error, #b42318);
+  }
+
+  &__admin,
+  &__powered {
+    @include typography.font-body;
+
+    margin: 0;
+    font-size: units.rem-calc(14);
+    color: colors.$color-text-muted;
+
+    a {
+      color: inherit;
+    }
+  }
+}

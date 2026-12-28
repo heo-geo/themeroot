@@ -1,0 +1,225 @@
+{% doc %}
+  Product slider: product cards from a collection, or recommendations for the
+  current product, in the shared slider (tr-snippet-slider). Every card is
+  the one static Product card, so its layout is edited once. Recommendations
+  arrive as lean cards from the recommendations endpoint once the page opens.
+
+  {% render 'tr-block-layout-product-slider' %}
+{% enddoc %}
+
+{% render 'tr-snippet-slider-styles' %}
+{% render 'tr-snippet-slider-navigation-styles' %}
+
+{%- liquid
+  assign rec_product = closest.product | default: product
+  assign rec_mode = false
+  if block.settings.product_source == 'recommendations' and rec_product != blank
+    assign rec_mode = true
+  endif
+  assign slider_class = ''
+  assign slider_title = ''
+  assign slider_attributes = ''
+  if rec_mode
+    if block.settings.recommendations_card_style == 'small'
+      assign slider_class = 'upsell-cards--compact'
+    endif
+    assign slider_title = block.settings.recommendations_title
+    assign slider_attributes = 'data-recommendations-product="' | append: rec_product.id | append: '" data-recommendations-limit="' | append: block.settings.products_limit | append: '" data-recommendations-intent="' | append: block.settings.recommendations_intent | append: '"'
+  endif
+  assign card_button_vars = ''
+  if rec_mode and block.settings.recommendations_card_style == 'small' and block.settings.card_button_custom_colors
+    assign card_button_map = 'upsell-action-bg:card_button_background,upsell-action-text:card_button_icon,upsell-action-bg-hover:card_button_background_hover,upsell-action-text-hover:card_button_icon_hover' | split: ','
+    for pair in card_button_map
+      assign parts = pair | split: ':'
+      assign value = block.settings[parts[1]]
+      if value != blank
+        assign card_button_vars = card_button_vars | append: '--' | append: parts[0] | append: ': ' | append: value | append: '; '
+      endif
+    endfor
+    if card_button_vars != blank
+      assign slider_attributes = slider_attributes | append: ' data-card-buttons="' | append: block.id | append: '"'
+    endif
+  endif
+-%}
+
+{%- if card_button_vars != blank -%}
+  {%- style -%}
+    [data-card-buttons="{{ block.id }}"] { {{ card_button_vars }} }
+  {%- endstyle -%}
+{%- endif -%}
+
+{%- capture slides -%}
+  {%- unless rec_mode -%}
+    {%- if block.settings.collection != blank -%}
+      {%- assign source_products = block.settings.collection.products -%}
+    {%- else -%}
+      {%- assign source_products = collections.all.products -%}
+    {%- endif -%}
+    {% for product in source_products limit: block.settings.products_limit %}
+      {% content_for 'block',
+        type: '_tr-block-product-card-root',
+        id: 'product-card',
+        closest.product: product,
+        product: product
+      %}
+    {% endfor %}
+  {%- endunless -%}
+{%- endcapture -%}
+
+{% render 'tr-snippet-slider',
+  block_settings: block.settings,
+  slides: slides,
+  title: slider_title,
+  class: slider_class,
+  attributes: slider_attributes,
+  shopify_attributes: block.shopify_attributes
+%}
+
+{% schema %}
+{
+  "name": "Product slider",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Products"
+    },
+    {
+      "type": "select",
+      "id": "product_source",
+      "label": "Products from",
+      "options": [
+        {
+          "value": "collection",
+          "label": "Collection"
+        },
+        {
+          "value": "recommendations",
+          "label": "Recommendations for this product"
+        }
+      ],
+      "default": "collection",
+      "info": "Recommendations work on product pages and load when the page opens. The slider hides when there are none."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Used when products come from a collection, in its sort order. Empty shows all products."
+    },
+    {
+      "type": "select",
+      "id": "recommendations_intent",
+      "label": "Recommendation type",
+      "options": [
+        {
+          "value": "complementary",
+          "label": "Complementary (falls back to related)"
+        },
+        {
+          "value": "related",
+          "label": "Related"
+        }
+      ],
+      "default": "complementary",
+      "visible_if": "{{ block.settings.product_source == 'recommendations' }}"
+    },
+    {
+      "type": "text",
+      "id": "recommendations_title",
+      "label": "Title",
+      "default": "Pairs well with",
+      "visible_if": "{{ block.settings.product_source == 'recommendations' }}"
+    },
+    {
+      "type": "select",
+      "id": "recommendations_card_style",
+      "label": "Card style",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small: image beside the text, icon button"
+        },
+        {
+          "value": "standard",
+          "label": "Standard: image above, text button"
+        }
+      ],
+      "default": "small",
+      "visible_if": "{{ block.settings.product_source == 'recommendations' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "card_button_custom_colors",
+      "label": "Custom card button colors",
+      "info": "Off: Theme settings > Colors > Product Card button colors.",
+      "default": false,
+      "visible_if": "{{ block.settings.product_source == 'recommendations' and block.settings.recommendations_card_style == 'small' }}"
+    },
+    {
+      "type": "color",
+      "id": "card_button_background",
+      "label": "Button background",
+      "visible_if": "{{ block.settings.product_source == 'recommendations' and block.settings.recommendations_card_style == 'small' and block.settings.card_button_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "card_button_icon",
+      "label": "Button icon",
+      "visible_if": "{{ block.settings.product_source == 'recommendations' and block.settings.recommendations_card_style == 'small' and block.settings.card_button_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "card_button_background_hover",
+      "label": "Button background (hover)",
+      "visible_if": "{{ block.settings.product_source == 'recommendations' and block.settings.recommendations_card_style == 'small' and block.settings.card_button_custom_colors }}"
+    },
+    {
+      "type": "color",
+      "id": "card_button_icon_hover",
+      "label": "Button icon (hover)",
+      "visible_if": "{{ block.settings.product_source == 'recommendations' and block.settings.recommendations_card_style == 'small' and block.settings.card_button_custom_colors }}"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "label": "Products to show",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "$fragment": "slider"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product slider",
+      "blocks": [
+        {
+          "type": "_tr-block-product-card-root",
+          "id": "product-card",
+          "static": true,
+          "blocks": [
+            {
+              "type": "_tr-block-product-card-media"
+            },
+            {
+              "type": "_tr-block-product-card-content",
+              "blocks": [
+                {
+                  "type": "_tr-block-product-card-title"
+                },
+                {
+                  "type": "_tr-block-product-card-form"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

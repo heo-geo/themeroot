@@ -1,0 +1,67 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "tr-section-search-main",
+      "blocks": {
+        "product-card": {
+          "type": "_tr-block-product-card-root",
+          "static": true,
+          "settings": {},
+          "blocks": {
+            "product_card_media_2": {
+              "type": "_tr-block-product-card-media",
+              "settings": {},
+              "blocks": {}
+            },
+            "product_card_content_2": {
+              "type": "_tr-block-product-card-content",
+              "settings": {},
+              "blocks": {
+                "product_card_title_2": {
+                  "type": "_tr-block-product-card-title",
+                  "settings": {
+                    "font_family": "heading",
+                    "text_transform": "none"
+                  },
+                  "blocks": {}
+                },
+                "product_card_form_2": {
+                  "type": "_tr-block-product-card-form",
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "product_card_title_2",
+                "product_card_form_2"
+              ]
+            }
+          },
+          "block_order": [
+            "product_card_media_2",
+            "product_card_content_2"
+          ]
+        }
+      },
+      "settings": {
+        "padding_horizontal": 28,
+        "padding_horizontal_mobile": 16,
+        "no_results_collection": "best-sellers",
+        "no_results_heading": "Best sellers",
+        "no_results_suggestions": "Hoodie, Denim, Sneakers, Caps"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

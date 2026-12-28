@@ -1,0 +1,36 @@
+{
+  "description": "Top/bottom section padding. CSS: --<var>-pt / --<var>-pb.",
+  "params": {
+    "var": null,
+    "heading": "Section padding",
+    "max": 120,
+    "default": 40
+  },
+  "settings": [
+    { "type": "header", "content": "$heading" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": "$max",
+      "step": 4,
+      "unit": "px",
+      "default": "$default"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": "$max",
+      "step": 4,
+      "unit": "px",
+      "default": "$default"
+    }
+  ],
+  "css": [
+    "--$var-pt: {{ $settings.padding_top }}px;",
+    "--$var-pb: {{ $settings.padding_bottom }}px;"
+  ]
+}

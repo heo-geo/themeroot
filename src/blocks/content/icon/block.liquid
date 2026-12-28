@@ -1,0 +1,301 @@
+{% doc %}
+Renders a custom-SVG icon with configurable size, color, background, padding,
+border, and alignment, per breakpoint.
+
+{% render 'tr-block-content-icon' %}
+{% enddoc %}
+
+{% liquid
+  assign custom_svg = block.settings.custom_svg
+  assign accessible_label = block.settings.accessible_label | strip
+
+  assign css_vars = '--icon-width-mob: ' | append: block.settings.width_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --icon-height-mob: ' | append: block.settings.height_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --icon-width: ' | append: block.settings.width | append: 'px'
+  assign css_vars = css_vars | append: '; --icon-height: ' | append: block.settings.height | append: 'px'
+  assign css_vars = css_vars | append: '; --icon-align-mob: ' | append: block.settings.alignment_mobile
+  assign css_vars = css_vars | append: '; --icon-align: ' | append: block.settings.alignment
+  if block.settings.color != blank
+    assign css_vars = css_vars | append: '; --icon-color: ' | append: block.settings.color
+  endif
+  if block.settings.background_color != blank
+    assign bg_opacity = block.settings.background_opacity | default: 100
+    assign css_vars = css_vars | append: '; --icon-bg: color-mix(in srgb, ' | append: block.settings.background_color | append: ' ' | append: bg_opacity | append: '%, transparent)'
+  endif
+  assign css_vars = css_vars | append: '; --icon-pv-mob: ' | append: block.settings.padding_vertical_mobile   | append: 'px'
+  assign css_vars = css_vars | append: '; --icon-ph-mob: ' | append: block.settings.padding_horizontal_mobile | append: 'px'
+  assign css_vars = css_vars | append: '; --icon-pv: '     | append: block.settings.padding_vertical          | append: 'px'
+  assign css_vars = css_vars | append: '; --icon-ph: '     | append: block.settings.padding_horizontal        | append: 'px'
+  if block.settings.show_border
+    assign css_vars = css_vars | append: '; --icon-border-width-mob: ' | append: block.settings.border_width_mobile | append: 'px'
+    assign css_vars = css_vars | append: '; --icon-border-width: ' | append: block.settings.border_width | append: 'px'
+    assign css_vars = css_vars | append: '; --icon-radius-mob: ' | append: block.settings.border_radius_mobile | append: 'px'
+    assign css_vars = css_vars | append: '; --icon-radius: ' | append: block.settings.border_radius | append: 'px'
+    if block.settings.border_color != blank
+      assign css_vars = css_vars | append: '; --icon-border-color: ' | append: block.settings.border_color
+    endif
+  endif
+%}
+
+<div
+  class="<% style.Root %>"
+  style="{{ css_vars }}"
+  {% if accessible_label != blank %}
+    role="img"
+    aria-label="{{ accessible_label | escape }}"
+  {% else %}
+    aria-hidden="true"
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  {% if custom_svg != blank %}
+    {{ custom_svg }}
+  {% else %}
+    {% case block.settings.icon %}
+      {% when 'truck' %}
+        {% render 'tr-snippet-icon-truck', color: 'var(--icon-color, currentColor)' %}
+      {% when 'leaf' %}
+        {% render 'tr-snippet-icon-leaf', color: 'var(--icon-color, currentColor)' %}
+      {% when 'heart' %}
+        {% render 'tr-snippet-icon-heart', color: 'var(--icon-color, currentColor)' %}
+      {% when 'star' %}
+        {% render 'tr-snippet-icon-star', color: 'var(--icon-color, currentColor)' %}
+      {% when 'shield' %}
+        {% render 'tr-snippet-icon-shield', color: 'var(--icon-color, currentColor)' %}
+      {% when 'gift' %}
+        {% render 'tr-snippet-icon-gift', color: 'var(--icon-color, currentColor)' %}
+      {% when 'arrow' %}
+        {% render 'tr-snippet-icon-arrow', color: 'var(--icon-color, currentColor)' %}
+      {% else %}
+        {% render 'tr-snippet-icon-check', color: 'var(--icon-color, currentColor)' %}
+    {% endcase %}
+  {% endif %}
+</div>
+
+{% comment %}check-allow: fragment-border — its border_radius is a number, the fragment's a range; converting resets saved values{% endcomment %}
+{% schema %}
+{
+  "name": "Icon",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        { "value": "check", "label": "Check" },
+        { "value": "truck", "label": "Truck" },
+        { "value": "leaf", "label": "Leaf" },
+        { "value": "heart", "label": "Heart" },
+        { "value": "star", "label": "Star" },
+        { "value": "shield", "label": "Shield" },
+        { "value": "gift", "label": "Gift" },
+        { "value": "arrow", "label": "Arrow" }
+      ],
+      "default": "check"
+    },
+    {
+      "type": "liquid",
+      "id": "custom_svg",
+      "label": "Custom SVG",
+      "info": "Paste SVG markup. This overrides the selected icon."
+    },
+    {
+      "type": "text",
+      "id": "accessible_label",
+      "label": "Accessible label",
+      "info": "Leave blank when the icon is decorative."
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "Color"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color"
+    },
+    {
+      "type": "range",
+      "id": "background_opacity",
+      "label": "Background opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ block.settings.background_color != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "Padding (desktop)"
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical",
+      "label": "Vertical",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "label": "Horizontal",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Padding (mobile)"
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical_mobile",
+      "label": "Vertical",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal_mobile",
+      "label": "Horizontal",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Border"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "visible_if": "{{ block.settings.show_border }}"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Border width (desktop)",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ block.settings.show_border }}"
+    },
+    {
+      "type": "range",
+      "id": "border_width_mobile",
+      "label": "Border width (mobile)",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ block.settings.show_border }}"
+    },
+    {
+      "type": "number",
+      "id": "border_radius",
+      "label": "Border radius (desktop)",
+      "info": "In pixels.",
+      "default": 0,
+      "visible_if": "{{ block.settings.show_border }}"
+    },
+    {
+      "type": "number",
+      "id": "border_radius_mobile",
+      "label": "Border radius (mobile)",
+      "info": "In pixels.",
+      "default": 0,
+      "visible_if": "{{ block.settings.show_border }}"
+    },
+    {
+      "type": "header",
+      "content": "Desktop"
+    },
+    {
+      "type": "number",
+      "id": "width",
+      "label": "Width",
+      "info": "In pixels.",
+      "default": 32
+    },
+    {
+      "type": "number",
+      "id": "height",
+      "label": "Height",
+      "info": "In pixels.",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "number",
+      "id": "width_mobile",
+      "label": "Width",
+      "info": "In pixels.",
+      "default": 24
+    },
+    {
+      "type": "number",
+      "id": "height_mobile",
+      "label": "Height",
+      "info": "In pixels.",
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "alignment_mobile",
+      "label": "Alignment",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" }
+      ],
+      "default": "flex-start"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icon"
+    }
+  ]
+}
+{% endschema %}

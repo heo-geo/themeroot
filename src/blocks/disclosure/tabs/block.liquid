@@ -1,0 +1,81 @@
+{% doc %}
+Groups Tab blocks into a tab list (`<tr-tabs>`, APG Tabs pattern with
+automatic activation). Without JavaScript each Tab reads as a heading
+followed by its content.
+
+{% render 'tr-block-disclosure-tabs' %}
+{% enddoc %}
+
+<tr-tabs class="<% style.Root %>" style="<% fragments.css %>" {{ block.shopify_attributes }}>
+  <div
+    class="<% style.Root__list %> js-tabs-list"
+    role="tablist"
+    aria-label="{{ block.settings.label | escape }}"
+    hidden
+  ></div>
+  {% content_for 'blocks' %}
+</tr-tabs>
+
+{% schema %}
+{
+  "name": "Tabs",
+  "tag": null,
+  "blocks": [
+    { "type": "_tr-block-disclosure-tab" }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Accessible label",
+      "default": "Product information",
+      "info": "Read by screen readers when entering the tab list."
+    },
+    {
+      "type": "header",
+      "content": "Spacing (desktop)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "tabs"
+    },
+    {
+      "type": "header",
+      "content": "Spacing (mobile)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "tabs",
+      "breakpoint": "mobile"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tabs",
+      "blocks": [
+        {
+          "type": "_tr-block-disclosure-tab",
+          "settings": { "title": "Details" },
+          "blocks": [
+            { "type": "_tr-block-content-text", "settings": { "text": "<p>Describe the fit, cut and details.</p>" } }
+          ]
+        },
+        {
+          "type": "_tr-block-disclosure-tab",
+          "settings": { "title": "Fabric & care" },
+          "blocks": [
+            { "type": "_tr-block-content-text", "settings": { "text": "<p>Describe the fabric and how to care for it.</p>" } }
+          ]
+        },
+        {
+          "type": "_tr-block-disclosure-tab",
+          "settings": { "title": "Shipping & returns" },
+          "blocks": [
+            { "type": "_tr-block-content-text", "settings": { "text": "<p>Describe delivery times and your returns policy.</p>" } }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

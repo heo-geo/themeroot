@@ -1,0 +1,307 @@
+{% doc %}
+  Product/search results page body: result count, filter drawer toggle, sort
+  listbox, the results grid with pagination and the filters drawer, driven by
+  `initResultsGrid()`. Render it inside the section's paginate tag; the
+  section renders the grid items itself (static blocks need the section) and
+  passes them as `items`. Consumers render `tr-snippet-results-layout-styles`,
+  `tr-snippet-filters-styles` and `tr-snippet-pagination-styles`.
+
+  @param {string} section_id - The section's id
+  @param {object} results - A collection or search: filters, sort_options, sort_by, default_sort_by
+  @param {object} paginate - The paginate object from the surrounding paginate tag
+  @param {string} items - Grid items markup, one `<li data-result-key>` per result
+  @param {number} results_total - Total number of results across pages
+  @param {string} count_text - Result count line
+  @param {string} empty_text - Shown when there are no results
+  @param {string} [style] - Inline style for the container (columns, padding, grid gaps: --results-gap-x/-y and -mob)
+  @param {string} [data_attributes] - Extra attributes for the container
+  @param {string} [pagination_type] - 'paged', 'load_more' or 'infinite'. Default: 'paged'
+  @param {boolean} [show_filters] - Default: true
+  @param {boolean} [show_sorting] - Default: true
+  @param {boolean} [show_active_count] - Show the applied filter chips. Default: true
+  @param {string} [toolbar_layout] - 'compact' (count left; icon filter button and sort right) or 'labelled' (labelled Filters pill left; count, visible Sort label and sort right). Default: 'compact'
+  @param {boolean} [show_filter_labels] - Prefix chips with the filter name. Default: false
+  @param {boolean} [show_toolbar_chips] - The applied filter chips in a row under the toolbar too. Default: false
+  @param {string} [reset_url] - Where "Clear all" and "Reset" go. Default: results.url
+  @param {string} [search_terms] - Search query, kept in the filter and sort requests
+
+  @example
+  {% render 'tr-snippet-results-layout', section_id: section.id, results: collection, paginate: paginate, items: items, results_total: collection.products_count, count_text: count_text, empty_text: empty_text %}
+{% enddoc %}
+
+{% liquid
+  assign pagination_type = pagination_type | default: 'paged'
+  assign show_filters = show_filters | default: true, allow_false: true
+  assign show_sorting = show_sorting | default: true, allow_false: true
+  assign show_active_count = show_active_count | default: true, allow_false: true
+  assign toolbar_labelled = false
+  if toolbar_layout == 'labelled'
+    assign toolbar_labelled = true
+  endif
+  assign show_filter_labels = show_filter_labels | default: false, allow_false: true
+
+  assign active_filter_count = 0
+  for results_filter in results.filters
+    assign active_filter_count = active_filter_count | plus: results_filter.active_values.size
+  endfor
+
+  assign has_filters = false
+  if show_filters and results.filters.size > 0
+    assign has_filters = true
+  endif
+
+  assign current_sort = results.sort_by | default: results.default_sort_by
+  assign drawer_id = 'results-filters-' | append: section_id
+%}
+
+<div
+  class="<% style.Results-container %>"
+  data-section-id="{{ section_id }}"
+  {{ data_attributes }}
+  style="{{ style }}"
+>
+  <div class="<% style.Results-layout %>">
+    <div
+      class="<% style.Results-loading %>"
+      data-results-loading
+      aria-hidden="true"
+    ></div>
+
+    {%- capture toolbar_count -%}
+      <p
+        class="<% style.Results-count %>"
+        data-results-count
+        aria-live="polite"
+      >
+        {{ count_text }}
+      </p>
+    {%- endcapture -%}
+    {%- capture toolbar_filters -%}
+      {% if has_filters %}
+        {%- capture filters_toggle_content -%}
+          {% render 'tr-snippet-icon-filter', icon_class: '<% style.Results-filtersIcon %>' %}
+          {%- if toolbar_labelled -%}
+            <span class="<% style.Results-filtersToggleLabel %>" aria-hidden="true">{{ 'collections.filters.title' | t }}</span>
+          {%- endif -%}
+          <span class="visually-hidden">
+            {{- 'collections.filters.title' | t -}}
+            {%- if active_filter_count > 0 -%}
+              , {{ 'collections.filters.active_count' | t: count: active_filter_count }}
+            {%- endif -%}
+          </span>
+          {% if active_filter_count > 0 %}
+            <span class="<% style.Results-filtersToggleBadge %>" aria-hidden="true">
+              {{ active_filter_count }}
+            </span>
+          {% endif %}
+        {%- endcapture -%}
+        <button
+          type="button"
+          class="<% style.Results-filtersToggle %> <% style.Results-jsOnly %>"
+          aria-haspopup="dialog"
+          aria-controls="ResultsFilters-{{ section_id }}"
+          data-filters-toggle
+        >
+          {{ filters_toggle_content }}
+        </button>
+        <noscript>
+          <a class="<% style.Results-filtersToggle %>" href="#ResultsFilters-{{ section_id }}">
+            {{ filters_toggle_content }}
+          </a>
+        </noscript>
+      {% endif %}
+    {%- endcapture -%}
+    {%- capture toolbar_sort -%}
+      {% if show_sorting and results.sort_options.size > 0 %}
+        <form
+          class="<% style.Results-sort %> <% style.Results-jsOnly %>"
+          method="get"
+          data-results-sort-form
+        >
+          {% if search_terms != blank %}
+            <input type="hidden" name="q" value="{{ search_terms | escape }}">
+          {% endif %}
+          <input type="hidden" name="sort_by" value="{{ current_sort }}" data-sort-input>
+          {%- if toolbar_labelled -%}
+            <span id="SortLabel-{{ section_id }}" class="<% style.Results-sortLabel %>">
+              {{- 'collections.sorting.label' | t -}}
+            </span>
+          {%- else -%}
+            <span id="SortLabel-{{ section_id }}" class="visually-hidden">
+              {{ 'collections.sorting.title' | t }}
+            </span>
+          {%- endif -%}
+          <button
+            type="button"
+            id="SortTrigger-{{ section_id }}"
+            class="<% style.Results-sortTrigger %>"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="SortList-{{ section_id }}"
+            aria-labelledby="SortLabel-{{ section_id }} SortTrigger-{{ section_id }}"
+            data-sort-trigger
+          >
+            <span data-sort-label>
+              {%- for option in results.sort_options -%}
+                {%- if option.value == current_sort -%}{{ option.name }}{%- endif -%}
+              {%- endfor -%}
+            </span>
+            <span class="<% style.Results-sortChevron %>" aria-hidden="true">
+              {% render 'tr-snippet-icon-chevron', icon_class: '<% style.Results-sortChevronIcon %>' %}
+            </span>
+          </button>
+          <ul
+            id="SortList-{{ section_id }}"
+            class="<% style.Results-sortList %>"
+            role="listbox"
+            tabindex="-1"
+            aria-labelledby="SortLabel-{{ section_id }}"
+            data-sort-list
+            hidden
+          >
+            {% for option in results.sort_options %}
+              <li
+                id="SortOption-{{ section_id }}-{{ option.value }}"
+                class="<% style.Results-sortOption %>"
+                role="option"
+                aria-selected="{% if option.value == current_sort %}true{% else %}false{% endif %}"
+                data-value="{{ option.value }}"
+              >
+                {{ option.name }}
+              </li>
+            {% endfor %}
+          </ul>
+        </form>
+        <noscript>
+          <form class="<% style.Results-sortFallback %>" method="get">
+            {% if search_terms != blank %}
+              <input type="hidden" name="q" value="{{ search_terms | escape }}">
+            {% endif %}
+            <label class="visually-hidden" for="ResultsSort-{{ section_id }}">
+              {{ 'collections.sorting.title' | t }}
+            </label>
+            <select
+              id="ResultsSort-{{ section_id }}"
+              class="<% style.Results-sortSelect %>"
+              name="sort_by"
+            >
+              {% for option in results.sort_options %}
+                <option
+                  value="{{ option.value }}"
+                  {% if option.value == current_sort %}selected{% endif %}
+                >
+                  {{ option.name }}
+                </option>
+              {% endfor %}
+            </select>
+            <button type="submit" class="<% style.Results-sortSubmit %>">
+              {{ 'collections.sorting.label' | t }}
+            </button>
+          </form>
+        </noscript>
+      {% endif %}
+    {%- endcapture -%}
+
+    {%- comment -%} Labelled: Filters pill left; count, visible Sort label and sort right. Same hooks either way. {%- endcomment -%}
+    <div class="<% style.Results-toolbar %>{% if toolbar_labelled %} <% style.Results-toolbar--labelled %>{% endif %}">
+      {%- if toolbar_labelled -%}
+        {{ toolbar_filters }}
+        <div class="<% style.Results-actions %>">
+          {{ toolbar_count }}
+          {{ toolbar_sort }}
+        </div>
+      {%- else -%}
+        {{ toolbar_count }}
+        <div class="<% style.Results-actions %>">
+          {{ toolbar_filters }}
+          {{ toolbar_sort }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if has_filters and show_toolbar_chips -%}
+      <div class="<% style.Results-chips %>" data-results-chips>
+        {% render 'tr-snippet-filters',
+          results: results,
+          show_active_count: true,
+          show_filter_labels: show_filter_labels,
+          reset_url: reset_url,
+          search_terms: search_terms,
+          chips_only: true
+        %}
+      </div>
+    {%- endif -%}
+
+    <div
+      data-results
+      data-pagination="{{ pagination_type }}"
+      data-results-total="{{ results_total }}"
+      aria-busy="false"
+    >
+      <ul
+        class="<% style.Results-grid %>"
+        role="list"
+        data-results-grid
+      >
+        {{ items }}
+      </ul>
+
+      <div data-results-tail>
+        {% if paginate.items == 0 %}
+          <p class="<% style.Results-empty %>">{{ empty_text }}</p>
+        {% endif %}
+
+        {% render 'tr-snippet-pagination', paginate: paginate, type: pagination_type %}
+      </div>
+    </div>
+  </div>
+
+  {% if has_filters %}
+    <div
+      id="ResultsFilters-{{ section_id }}"
+      class="<% style.Results-drawer %> js-drawer-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ResultsFiltersTitle-{{ section_id }}"
+      aria-hidden="true"
+      data-drawer-id="{{ drawer_id }}"
+    >
+      <div class="<% style.Results-drawerPanel %> js-drawer-panel">
+        <div class="<% style.Results-drawerHeader %>">
+          <h2
+            id="ResultsFiltersTitle-{{ section_id }}"
+            class="<% style.Results-drawerTitle %>"
+          >
+            {{ 'collections.filters.title' | t }}
+          </h2>
+          <button
+            type="button"
+            class="<% style.Results-drawerClose %> <% style.Results-jsOnly %> js-drawer-close"
+            aria-label="{{ 'actions.close' | t }}"
+          >
+            {% render 'tr-snippet-icon-cross', icon_class: '<% style.Results-drawerCloseIcon %>' %}
+          </button>
+          <noscript>
+            <a
+              class="<% style.Results-drawerClose %>"
+              href="#shopify-section-{{ section_id }}"
+              aria-label="{{ 'actions.close' | t }}"
+            >
+              {% render 'tr-snippet-icon-cross', icon_class: '<% style.Results-drawerCloseIcon %>' %}
+            </a>
+          </noscript>
+        </div>
+        <div class="<% style.Results-drawerBody %>" data-results-filters>
+          {% render 'tr-snippet-filters',
+            results: results,
+            show_active_count: show_active_count,
+            show_filter_labels: show_filter_labels,
+            reset_url: reset_url,
+            results_total: results_total,
+            search_terms: search_terms
+          %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>

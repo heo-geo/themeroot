@@ -1,0 +1,79 @@
+{% doc %}
+  The selected variant's price, compare-at price and unit price, then the
+  taxes-included / shipping note. A selected selling plan's price wins.
+  `<tr-product-form>` re-renders it (data-product-region="price") on every
+  variant or plan change.
+
+  @param {variant} [variant] - The selected variant; blank when the chosen options match none
+  @param {boolean} [show_tax_note] - Default: true
+  @param {product} [from_product] - Shown as "From" its lowest price while no variant is chosen yet (quick shop without preselection)
+
+  @example
+  {% render 'tr-snippet-product-price', variant: product.selected_or_first_available_variant %}
+{% enddoc %}
+
+{%- liquid
+  assign show_tax_note = show_tax_note | default: true, allow_false: true
+  assign allocation = variant.selected_selling_plan_allocation
+  assign price = variant.price
+  assign compare_at_price = variant.compare_at_price
+  assign unit_price = variant.unit_price
+  if allocation
+    assign price = allocation.price
+    assign compare_at_price = allocation.compare_at_price
+    assign unit_price = allocation.unit_price | default: variant.unit_price
+  endif
+-%}
+
+<div class="product-form__price-block" data-product-region="price">
+  {%- if variant == blank and from_product != blank -%}
+  <p class="product-form__price">
+    <span class="product-form__price-current">
+      {%- if from_product.price_varies -%}{{ 'general.product_card.from' | t }} {% endif -%}
+      {%- render 'tr-snippet-money', amount: from_product.price_min -%}
+    </span>
+  </p>
+  {%- endif -%}
+  {%- if variant -%}
+  <p class="product-form__price">
+    {%- if compare_at_price > price -%}
+      <span class="visually-hidden">{{ 'products.form.sale_price' | t }}</span>
+    {%- endif -%}
+    <span class="product-form__price-current">{% render 'tr-snippet-money', amount: price %}</span>
+    {%- if compare_at_price > price -%}
+      <span class="visually-hidden">{{ 'products.form.regular_price' | t }}</span>
+      <s class="product-form__price-compare">{% render 'tr-snippet-money', amount: compare_at_price %}</s>
+    {%- endif -%}
+  </p>
+
+  {%- if variant.unit_price_measurement -%}
+    {%- liquid
+      assign measurement = variant.unit_price_measurement
+      assign reference = measurement.reference_unit
+      if measurement.reference_value != 1
+        assign reference = measurement.reference_value | append: measurement.reference_unit
+      endif
+    -%}
+    <p class="product-form__unit-price">
+      <span class="visually-hidden">{{ 'products.form.unit_price' | t }}</span>
+      {% render 'tr-snippet-money', amount: unit_price -%}
+      <span aria-hidden="true">/</span>
+      <span class="visually-hidden">{{ 'products.form.unit_price_separator' | t }}</span>
+      {{- reference -}}
+    </p>
+  {%- endif -%}
+
+  {%- if show_tax_note -%}
+    {%- if cart.taxes_included or shop.shipping_policy.body != blank -%}
+      <p class="product-form__tax-note">
+        {%- if cart.taxes_included -%}
+          {{ 'products.form.taxes_included' | t }}
+        {%- endif -%}
+        {%- if shop.shipping_policy.body != blank %}
+          {{ 'products.form.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+  {%- endif -%}
+  {%- endif -%}
+</div>

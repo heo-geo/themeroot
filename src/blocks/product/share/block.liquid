@@ -1,0 +1,68 @@
+{% doc %}
+Renders a Share button for the product: the system share sheet where the
+browser has one (`navigator.share`), otherwise it copies the link and
+announces it. Reads `closest.product`, falling back to the page's product.
+
+Intentionally not registered in the Builder — it needs a product
+context (`closest.product` or the product page) to render meaningfully.
+
+{% render 'tr-block-product-share' %}
+{% enddoc %}
+
+{%- assign block_product = closest.product | default: product -%}
+{%- if block_product != blank -%}
+  <tr-product-share
+    class="<% style.Root %>"
+    style="<% fragments.css %>"
+    data-share-url="{{ shop.url }}{{ block_product.url }}"
+    data-share-title="{{ block_product.title | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    <button type="button" class="<% style.Root__button %>">
+      {%- render 'tr-snippet-icon-arrow', icon_class: '<% style.Root__icon %>' -%}
+      <span>{{ block.settings.label }}</span>
+    </button>
+    <span class="visually-hidden" role="status" data-share-status></span>
+  </tr-product-share>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Share",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Share"
+    },
+    {
+      "type": "header",
+      "content": "Spacing (desktop)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "share"
+    },
+    {
+      "type": "header",
+      "content": "Spacing (mobile)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "share",
+      "breakpoint": "mobile"
+    },
+    {
+      "$fragment": "border",
+      "var": "share"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Share"
+    }
+  ]
+}
+{% endschema %}

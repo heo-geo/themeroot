@@ -1,0 +1,227 @@
+{% doc %}
+Renders a positioned trigger + popover panel for the Hotspot block.
+
+Intentionally not registered in the Builder — it needs the parent
+Hotspot block's image and positioning context to render meaningfully; the
+Hotspot block's own Style Guide demo already shows it nested.
+{% enddoc %}
+
+{% liquid
+  assign pos_x = block.settings.pos_x | at_least: 0 | at_most: 100
+  assign pos_y = block.settings.pos_y | at_least: 0 | at_most: 100
+  assign pos_x_mobile = block.settings.pos_x_mobile | at_least: 0 | at_most: 100
+  assign pos_y_mobile = block.settings.pos_y_mobile | at_least: 0 | at_most: 100
+
+  assign css_vars = '--point-x: ' | append: pos_x | append: '%'
+  assign css_vars = css_vars | append: '; --point-y: ' | append: pos_y | append: '%'
+  assign css_vars = css_vars | append: '; --point-x-mob: ' | append: pos_x_mobile | append: '%'
+  assign css_vars = css_vars | append: '; --point-y-mob: ' | append: pos_y_mobile | append: '%'
+
+# Coarse anchor flip computed server-side; custom-elements/hotspot nudges the
+# rest at runtime.
+  assign anchor_x = 'left'
+  if pos_x >= 50
+    assign anchor_x = 'right'
+  endif
+
+  assign anchor_y = 'top'
+  if pos_y >= 50
+    assign anchor_y = 'bottom'
+  endif
+
+  assign anchor_x_mobile = 'left'
+  if pos_x_mobile >= 50
+    assign anchor_x_mobile = 'right'
+  endif
+
+  assign anchor_y_mobile = 'top'
+  if pos_y_mobile >= 50
+    assign anchor_y_mobile = 'bottom'
+  endif
+
+  assign panel_id = 'HotspotPanel-' | append: block.id
+
+  assign trigger_label = block.settings.trigger_label
+  if trigger_label == blank
+    assign trigger_label = 'general.hotspot_point.default_label' | t
+  endif
+
+  assign arrow_label = block.settings.arrow_label
+  if arrow_label == blank
+    assign arrow_label = 'general.hotspot_point.default_arrow_label' | t
+  endif
+%}
+
+<div
+  class="<% style.Root %> js-hotspot-point"
+  style="{{ css_vars }}"
+  data-anchor-x="{{ anchor_x }}"
+  data-anchor-y="{{ anchor_y }}"
+  data-anchor-x-mobile="{{ anchor_x_mobile }}"
+  data-anchor-y-mobile="{{ anchor_y_mobile }}"
+  data-open-by-default="{{ block.settings.open_by_default }}"
+  data-point-id="{{ block.settings.point_id | escape }}"
+  data-pos-json="{{ block.settings.pos_json | escape }}"
+  data-pos-json-mobile="{{ block.settings.pos_json_mobile | escape }}"
+  {{ block.shopify_attributes }}
+>
+  <button
+    type="button"
+    class="<% style.Root__trigger %> js-hotspot-point-trigger"
+    aria-expanded="false"
+    aria-controls="{{ panel_id }}"
+    aria-label="{{ trigger_label | escape }}"
+  >
+    <span class="<% style.Root__dot %>" aria-hidden="true"></span>
+    <span class="<% style.Root__close-icon %>" aria-hidden="true">
+      {% render 'tr-snippet-icon-cross', icon_class: '<% style.Root__close-icon-svg %>', color: 'var(--hotspot-open-icon-color, #fff)' %}
+    </span>
+  </button>
+
+  <div
+    id="{{ panel_id }}"
+    class="<% style.Root__panel %> js-hotspot-point-panel"
+    hidden
+  >
+    {% if block.settings.enable_arrow and block.settings.arrow_target_id != blank %}
+      <button
+        type="button"
+        class="<% style.Root__arrow %> js-hotspot-point-arrow"
+        aria-label="{{ arrow_label | escape }}"
+        data-hotspot-arrow-target="{{ block.settings.arrow_target_id | escape }}"
+      >
+        {% render 'tr-snippet-icon-chevron', icon_class: '<% style.Root__arrow-svg %>', color: 'var(--hotspot-arrow-color, currentColor)' %}
+      </button>
+    {% endif %}
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hotspot Point",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Accessibility"
+    },
+    {
+      "type": "text",
+      "id": "trigger_label",
+      "label": "Hotspot label",
+      "info": "Describes what this hotspot reveals, e.g. \"View Red Cardigan\"."
+    },
+    {
+      "type": "header",
+      "content": "Identification"
+    },
+    {
+      "type": "text",
+      "id": "point_id",
+      "label": "Point ID",
+      "info": "Optional. Give this point a short, unique ID (e.g. \"01\") so another point's arrow can link to it."
+    },
+    {
+      "type": "header",
+      "content": "Behavior"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_by_default",
+      "label": "Open by default",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Arrow (advance to another point)"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_arrow",
+      "label": "Show arrow",
+      "default": false,
+      "info": "Adds a button that closes this point and opens another point in the same Hotspot."
+    },
+    {
+      "type": "text",
+      "id": "arrow_target_id",
+      "label": "Target point ID",
+      "info": "Enter the Point ID (set under \"Identification\") of the point to open next.",
+      "visible_if": "{{ block.settings.enable_arrow }}"
+    },
+    {
+      "type": "text",
+      "id": "arrow_label",
+      "label": "Accessible label (optional)",
+      "info": "Overrides the default label announced to screen readers, e.g. \"Next: Shipping details\".",
+      "visible_if": "{{ block.settings.enable_arrow }}"
+    },
+    {
+      "type": "header",
+      "content": "Position (desktop)"
+    },
+    {
+      "type": "number",
+      "id": "pos_x",
+      "label": "X position (%)",
+      "info": "0–100. Decimals allowed, e.g. 12.5.",
+      "default": 50
+    },
+    {
+      "type": "number",
+      "id": "pos_y",
+      "label": "Y position (%)",
+      "info": "0–100. Decimals allowed, e.g. 12.5.",
+      "default": 50
+    },
+    {
+      "type": "text",
+      "id": "pos_json",
+      "label": "Position (JSON override)",
+      "info": "Optional. Paste JSON copied from the locator tool's \"Copy JSON\" button, e.g. {\"x\": 71.9, \"y\": 84.4}. Takes priority over the X/Y fields above when set."
+    },
+    {
+      "type": "header",
+      "content": "Position (mobile)"
+    },
+    {
+      "type": "number",
+      "id": "pos_x_mobile",
+      "label": "X position (%)",
+      "info": "0–100. Decimals allowed, e.g. 12.5.",
+      "default": 50
+    },
+    {
+      "type": "number",
+      "id": "pos_y_mobile",
+      "label": "Y position (%)",
+      "info": "0–100. Decimals allowed, e.g. 12.5.",
+      "default": 50
+    },
+    {
+      "type": "text",
+      "id": "pos_json_mobile",
+      "label": "Position (JSON override)",
+      "info": "Optional. Paste JSON copied from the locator tool's \"Copy JSON\" button. Takes priority over the X/Y fields above when set."
+    }
+  ],
+  "blocks": [
+    { "type": "_tr-block-layout-simple-group" },
+    { "type": "_tr-block-layout-group" }
+  ],
+  "presets": [
+    {
+      "name": "Hotspot Point",
+      "blocks": [
+        {
+          "type": "_tr-block-layout-group",
+          "blocks": [
+            { "type": "_tr-block-content-text", "settings": { "text": "<p>Your content here.</p>" } }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

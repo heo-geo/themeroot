@@ -1,0 +1,158 @@
+@use '../../scss/abstracts/settings';
+@use '../../scss/mixins/mq';
+@use '../../scss/mixins/typography';
+@use '../../scss/functions/units';
+@use '../../scss/abstracts/theme-colors' as colors;
+
+.Root {
+  --rail-tabs-gutter: #{settings.$gutter-mob};
+
+  max-width: var(--theme-container, 1512px);
+  margin-inline: auto;
+  padding: var(--recommendation-tabs-pt, 0) var(--rail-tabs-gutter)
+    var(--recommendation-tabs-pb, 0);
+
+  @include mq.media-laptop {
+    --rail-tabs-gutter: #{settings.$gutter};
+  }
+
+  // Keeps the text off the edges when the card background differs from the page.
+  :global(.upsell-card__body) {
+    padding: units.rem-calc(10) units.rem-calc(12) units.rem-calc(12);
+  }
+
+  // The rail runs to the viewport edges; the tabs keep the page gutter.
+  &--bleed {
+    max-width: none;
+    padding-inline: 0;
+
+    .Root__list {
+      padding-inline: var(--rail-tabs-gutter);
+
+      @include mq.media-laptop {
+        padding-inline: calc(var(--rail-tabs-gutter) + #{units.rem-calc(112)});
+      }
+    }
+
+    .Root__arrows {
+      right: var(--rail-tabs-gutter);
+    }
+  }
+
+  &--square {
+    :global(.upsell-card__media),
+    :global(.upsell-card__image) {
+      border-radius: 0;
+    }
+  }
+
+  &__tabs {
+    display: block;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: units.rem-calc(24);
+    min-height: units.rem-calc(44);
+    margin-bottom: units.rem-calc(20);
+
+    // Room for the arrows on both sides keeps the centered tabs clear of them.
+    @include mq.media-laptop {
+      padding-inline: units.rem-calc(112);
+    }
+  }
+
+  &__list [role='tab'] {
+    @include typography.font-heading;
+
+    padding: units.rem-calc(8) 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: colors.$color-text-subdued;
+    font-size: units.rem-calc(20);
+    line-height: 1;
+    cursor: pointer;
+
+    @include mq.media-laptop {
+      font-size: units.rem-calc(28);
+    }
+
+    &[aria-selected='true'] {
+      border-bottom-color: currentColor;
+      color: colors.$color-text-primary;
+    }
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  // Without JS (or before the tabs build) each tab reads as a titled rail.
+  &__tab-heading {
+    @include typography.font-heading;
+
+    margin: 0 var(--rail-tabs-gutter) units.rem-calc(16);
+    font-size: units.rem-calc(24);
+    text-align: center;
+  }
+
+  &__panel:focus-visible {
+    outline: 3px solid colors.$color-focus;
+    outline-offset: 2px;
+  }
+
+  &__rail {
+    position: relative;
+  }
+
+  // Sits on the tab row, top right of the section; touch scrolls the rail on
+  // smaller screens.
+  &__arrows {
+    position: absolute;
+    top: units.rem-calc(-64);
+    right: 0;
+    display: none;
+    gap: units.rem-calc(8);
+
+    @include mq.media-laptop {
+      display: flex;
+    }
+  }
+
+  &__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: units.rem-calc(44);
+    height: units.rem-calc(44);
+    padding: 0;
+    border: 1px solid colors.$color-slider-arrow-border;
+    border-radius: 50%;
+    background: colors.$color-slider-arrow-bg;
+    color: colors.$color-slider-arrow-icon;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 3px solid colors.$color-focus;
+      outline-offset: 2px;
+    }
+  }
+
+  &__arrow-icon {
+    width: units.rem-calc(16);
+    height: units.rem-calc(16);
+
+    &--prev {
+      transform: rotate(180deg);
+    }
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "date_formats": {
+    "month_day_year": "%d de %B de %Y"
+  },
+  "accessibility": {
+    "account": "Cuenta de cliente",
+    "logo_alt": "Logotipo",
+    "skip_to_content": "Ir al contenido principal",
+    "carousel": {
+      "label": "Carrusel",
+      "previous_slide": "Diapositiva anterior",
+      "next_slide": "Diapositiva siguiente",
+      "start_rotation": "Iniciar la rotación de diapositivas",
+      "stop_rotation": "Detener la rotación de diapositivas",
+      "slide": "Diapositiva {{ index }} de {{ total }}"
+    },
+    "new_window": "Se abre en una pestaña nueva"
+  },
+  "actions": {
+    "close": "Cerrar",
+    "submit": "Enviar"
+  },
+  "contact": {
+    "form": {
+      "post_success": "Gracias por contactarnos. Te responderemos lo antes posible.",
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "phone": "Número de teléfono (opcional)",
+      "message": "Mensaje",
+      "send": "Enviar mensaje"
+    }
+  },
+  "general": {
+    "breadcrumbs": {
+      "label": "Ruta de navegación",
+      "home": "Inicio"
+    },
+    "search": {
+      "title": "Búsqueda",
+      "search": "Buscar",
+      "placeholder": "Buscar en la tienda",
+      "results_for": "Resultados de búsqueda para \"{{ terms }}\"",
+      "no_results_html": "No se encontraron resultados para &ldquo;{{ terms }}&rdquo;.",
+      "results_count": {
+        "one": "{{ count }} resultado para \"{{ terms }}\"",
+        "other": "{{ count }} resultados para \"{{ terms }}\""
+      },
+      "hint": "Escribe una palabra o frase para buscar productos, artículos y páginas.",
+      "types": {
+        "page": "Página"
+      },
+      "from_blog": "Del blog",
+      "try_instead": "Prueba con una de estas"
+    },
+    "password_page": {
+      "login_form_error": "La contraseña que has introducido no es correcta.",
+      "login_form_password_label": "Contraseña",
+      "login_form_password_placeholder": "Tu contraseña",
+      "login_form_submit": "Entrar",
+      "enter_using_password": "Entrar con contraseña",
+      "admin_link_html": "¿Eres el propietario de la tienda? <a href=\"/admin\">Inicia sesión aquí</a>"
+    },
+    "notification": {
+      "welcome": "¡Te damos la bienvenida a nuestra tienda!",
+      "message": "Este es un mensaje de notificación. \"{{ name }}\" "
+    },
+    "pagination": {
+      "label": "Paginación",
+      "previous": "Página anterior",
+      "next": "Página siguiente",
+      "page": "Página {{ number }}",
+      "load_more": "Cargar más"
+    },
+    "hotspot_locator": {
+      "toggle_label": "Buscar la posición del punto",
+      "toggle_label_active": "Haz clic en la imagen para leer su posición",
+      "readout": "X: {{ x }} %, Y: {{ y }} %: introduce estos valores en los ajustes de posición del bloque",
+      "json_label": "{{ json }}"
+    },
+    "hotspot_point": {
+      "default_label": "Ver detalles",
+      "default_arrow_label": "Siguiente"
+    },
+    "overlay": {
+      "drawer_default_title": "Panel lateral",
+      "modal_default_title": "Ventana modal",
+      "drawer_content_empty_placeholder": "Elige una entrada de contenido en los ajustes del bloque."
+    },
+    "product_card": {
+      "view_product": "Ver producto",
+      "from": "Desde",
+      "sale": "Oferta",
+      "sale_percent": "-{{ percent }} %",
+      "sale_amount": "Ahorra {{ amount }}",
+      "low_stock": "Últimas {{ quantity }}"
+    },
+    "gift_card": {
+      "title": "¡Aquí tienes tu tarjeta de regalo de {{ value }} para {{ shop }}!",
+      "balance": "Saldo",
+      "initial_value": "Valor inicial: {{ value }}",
+      "expires_on": "Vence el {{ date }}",
+      "expired": "Vencida",
+      "disabled": "Desactivada",
+      "code": "Código de la tarjeta de regalo",
+      "copy_code": "Copiar código",
+      "qr_image_alt": "Código QR: escanéalo para canjear la tarjeta de regalo",
+      "shop_link": "Empezar a comprar",
+      "print": "Imprimir tarjeta de regalo",
+      "add_to_apple_wallet": "Añadir a Apple Wallet",
+      "for_recipient": "Para {{ name }}",
+      "send_on": "Envío programado para el {{ date }}"
+    },
+    "copy": {
+      "success": "Copiado al portapapeles",
+      "error": "No se pudo copiar: selecciona el código y cópialo manualmente"
+    },
+    "countdown": {
+      "days": "Días",
+      "hours": "Horas",
+      "minutes": "Minutos",
+      "seconds": "Segundos",
+      "days_short": "d",
+      "hours_short": "h",
+      "minutes_short": "min",
+      "seconds_short": "s",
+      "ends": "Termina el {{ date }} {{ time }}",
+      "invalid": "Introduce la fecha de finalización como año-mes-día, por ejemplo 2026-12-31, y una hora en formato de 24 horas.",
+      "hidden_after_end": "Este temporizador ha terminado. Está oculto en tu tienda online."
+    }
+  },
+  "collections": {
+    "general": {
+      "no_matches": "No se encontraron productos en esta colección.",
+      "products_count": {
+        "one": "{{ count }} producto",
+        "other": "{{ count }} productos"
+      },
+      "products_count_of": "{{ shown }} de {{ total }} productos"
+    },
+    "sorting": {
+      "title": "Ordenar por",
+      "label": "Ordenar"
+    },
+    "filters": {
+      "title": "Filtrar",
+      "apply": "Aplicar",
+      "reset": "Restablecer",
+      "clear_all": "Borrar todo",
+      "clear_filter": "Borrar {{ name }}",
+      "from": "Desde",
+      "to": "Hasta",
+      "price_range": "Rango de precios",
+      "max_price": "El precio más alto es {{ price }}",
+      "active_count": {
+        "one": "{{ count }} filtro activo",
+        "other": "{{ count }} filtros activos"
+      },
+      "view_results": {
+        "one": "Mostrar {{ count }} producto",
+        "other": "Mostrar {{ count }} productos"
+      },
+      "in_stock_only": "Solo en stock"
+    },
+    "list": {
+      "empty": "Todavía no hay colecciones."
+    },
+    "links": {
+      "label": "Colecciones",
+      "placeholder": "Colección"
+    }
+  },
+  "blogs": {
+    "article": {
+      "no_articles": "No hay artículos en este blog.",
+      "back_to_blog": "Volver al blog",
+      "on_this_page": "En esta página",
+      "comments": {
+        "one": "{{ count }} comentario",
+        "other": "{{ count }} comentarios"
+      },
+      "comment_form_title": "Deja un comentario",
+      "success": "Tu comentario se ha publicado correctamente. ¡Gracias!",
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "message": "Comentario",
+      "post": "Publicar comentario",
+      "tags": "Etiquetas",
+      "more_articles": "Más artículos",
+      "previous": "Artículo anterior",
+      "next": "Artículo siguiente",
+      "success_moderated": "¡Gracias! Tu comentario aparecerá cuando sea aprobado.",
+      "moderated": "Los comentarios se revisan antes de publicarse.",
+      "read_time": "{{ minutes }} min de lectura",
+      "words_by": "Texto de {{ author }}",
+      "share": "Compartir"
+    },
+    "grid": {
+      "no_blog_selected": "Selecciona un blog en los ajustes de la sección para mostrar artículos.",
+      "tablist_label": "Filtrar artículos por etiqueta",
+      "tab_all": "Todos",
+      "read_article": "Leer artículo"
+    }
+  },
+  "cart": {
+    "header": {
+      "title": "Tu carrito",
+      "close": "Cerrar carrito"
+    },
+    "empty_message": "Tu carrito está vacío.",
+    "loading": "Cargando carrito",
+    "empty_cta": "Seguir comprando",
+    "footer": {
+      "subtotal": "Subtotal",
+      "total": "Total",
+      "checkout": "Pagar",
+      "taxes_included": "Impuestos incluidos. Gastos de envío calculados al pagar.",
+      "taxes_at_checkout": "Impuestos y gastos de envío calculados al pagar.",
+      "view_cart": "Ver carrito",
+      "share_cart": "Compartir carrito"
+    },
+    "share": {
+      "copied": "Enlace copiado",
+      "copy_failed": "Copia el enlace de abajo para compartir tu carrito",
+      "link_label": "Enlace del carrito"
+    },
+    "item": {
+      "decrease_qty": "Reducir la cantidad de {{ title }}",
+      "increase_qty": "Aumentar la cantidad de {{ title }}",
+      "remove": "Eliminar {{ title }}",
+      "update_error": "No se pudo actualizar la cantidad. Inténtalo de nuevo."
+    },
+    "note": {
+      "label": "Nota del pedido",
+      "apply": "Aplicar",
+      "error": "No se pudo guardar la nota. Inténtalo de nuevo."
+    },
+    "discount": {
+      "label": "Código de descuento",
+      "placeholder": "Introduce el código",
+      "apply": "Aplicar",
+      "remove_aria": "Eliminar descuento",
+      "not_applicable": "Este código no se puede aplicar a tu carrito. Si es una tarjeta de regalo, introdúcela al pagar.",
+      "error": "No se pudo aplicar el código. Inténtalo de nuevo.",
+      "remove_error": "No se pudo quitar el código. Inténtalo de nuevo.",
+      "pending": "No aplicado"
+    },
+    "actions": {
+      "remove_all": "Eliminar todo",
+      "remove_all_error": "No se pudo vaciar el carrito. Inténtalo de nuevo."
+    }
+  },
+  "products": {
+    "gift": {
+      "redirect": "Ir a la página de inicio"
+    },
+    "form": {
+      "add_to_cart": "Añadir al carrito",
+      "adding": "Añadiendo...",
+      "added": "Añadido",
+      "swatch_count": "{{ count }} colores",
+      "sticky_add": "Añadir",
+      "view_options": "Ver opciones",
+      "choose_options": "Elegir opciones",
+      "choose_option": "Elige {{ option }}",
+      "sold_out": "Agotado",
+      "unavailable": "No disponible",
+      "error": "No se pudo agregar al carrito. Inténtalo de nuevo.",
+      "option_error": "No se pudo cargar esta opción. Inténtalo de nuevo.",
+      "variant": "Variante",
+      "sale_price": "Precio de oferta",
+      "regular_price": "Precio habitual",
+      "unit_price": "Precio por unidad",
+      "unit_price_separator": "por",
+      "taxes_included": "Impuestos incluidos.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Gastos de envío</a> calculados al pagar.",
+      "quantity": "Cantidad",
+      "decrease_quantity": "Reducir cantidad",
+      "increase_quantity": "Aumentar cantidad",
+      "quantity_increment": "En incrementos de {{ quantity }}.",
+      "quantity_min": "Mínimo de {{ quantity }}.",
+      "quantity_max": "Máximo de {{ quantity }}."
+    },
+    "gift_card_recipient": {
+      "checkbox": "Quiero enviarlo como regalo",
+      "email_label": "Correo electrónico del destinatario",
+      "name_label": "Nombre del destinatario (opcional)",
+      "message_label": "Mensaje (opcional)",
+      "characters_left": "Quedan {{ count }} caracteres",
+      "send_on_label": "Enviar el (opcional)",
+      "send_on_hint": "Déjalo en blanco para enviarla ahora. Hasta 90 días después.",
+      "email_required": "Introduce el correo electrónico del destinatario",
+      "email_invalid": "Introduce un correo electrónico válido",
+      "name_too_long": "Usa 255 caracteres o menos",
+      "message_too_long": "Usa 200 caracteres o menos",
+      "send_on_range": "Elige una fecha entre hoy y dentro de 90 días",
+      "error": "Revisa los datos del regalo e inténtalo de nuevo."
+    },
+    "selling_plans": {
+      "title": "Opciones de compra",
+      "one_time": "Compra única"
+    },
+    "pickup": {
+      "available_at_html": "Retiro disponible en <strong>{{ location }}</strong>",
+      "unavailable_at_html": "Retiro no disponible por ahora en <strong>{{ location }}</strong>",
+      "view_store_info": "Ver información de la tienda",
+      "check_other_stores": "Consultar disponibilidad en otras tiendas",
+      "pick_up_available": "Retiro disponible",
+      "pick_up_unavailable": "Retiro no disponible por ahora"
+    },
+    "media": {
+      "gallery_label": "Contenido multimedia de {{ title }}",
+      "show_media": "Mostrar contenido {{ index }}",
+      "play_video": "Reproducir video",
+      "view_model": "Ver en 3D"
+    },
+    "featured": {
+      "view_details": "Ver todos los detalles",
+      "placeholder_title": "Tu producto"
+    },
+    "description": {
+      "heading": "Descripción"
+    },
+    "sku": {
+      "label": "SKU"
+    },
+    "rail_tabs": {
+      "label": "Más productos"
+    },
+    "quick_shop": {
+      "view_details": "Ver todos los detalles"
+    }
+  },
+  "header": {
+    "menu": "Menú",
+    "menu_label": "Menú principal",
+    "close_menu": "Cerrar menú",
+    "back": "Volver al menú principal",
+    "search": "Buscar",
+    "search_placeholder": "Buscar un producto",
+    "close_search": "Cerrar búsqueda",
+    "account": "Cuenta",
+    "cart_count": {
+      "one": "Carrito, {{ count }} artículo",
+      "other": "Carrito, {{ count }} artículos"
+    },
+    "search_suggestions": "Sugerencias",
+    "search_popular": "Búsquedas populares",
+    "search_products": "Productos",
+    "search_view_all": "Ver todos los resultados para «{{ terms }}»",
+    "search_no_results": "No hay resultados para «{{ terms }}»",
+    "search_results_count": {
+      "one": "{{ count }} resultado",
+      "other": "{{ count }} resultados"
+    },
+    "search_collections": "Colecciones",
+    "search_articles": "Artículos",
+    "search_pages": "Páginas",
+    "search_error": "La búsqueda no está disponible en este momento. Inténtalo de nuevo."
+  },
+  "footer": {
+    "menu_label": "Pie de página",
+    "legal_label": "Información legal",
+    "social_label": "Redes sociales",
+    "payment_methods": "Métodos de pago"
+  },
+  "localization": {
+    "country": "País/región",
+    "language": "Idioma"
+  }
+}

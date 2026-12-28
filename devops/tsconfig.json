@@ -1,0 +1,11 @@
+{
+  // Editor-only entry point: VS Code only auto-discovers files named
+  // tsconfig.json, so without this devops/*.ts would lose @types/node.
+  // Builds keep using ../tsconfig.devops.json, which leaves out the tests.
+  "extends": "../tsconfig.devops.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["./**/*.ts"],
+  "exclude": ["./dist"]
+}

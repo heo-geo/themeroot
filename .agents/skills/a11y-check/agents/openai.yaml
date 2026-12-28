@@ -1,0 +1,4 @@
+interface:
+  display_name: "A11y Check"
+  short_description: "Audit UI accessibility against project docs"
+  default_prompt: "Use $a11y-check to audit this UI code against the project accessibility patterns."

@@ -1,0 +1,47 @@
+@use '../../../scss/mixins/mq';
+
+.Root {
+  padding: var(--cl-pt-mob, 0) var(--cl-pr-mob, 0) var(--cl-pb-mob, 0)
+    var(--cl-pl-mob, 0);
+  color: var(--cl-text, inherit);
+
+  @include mq.media-laptop {
+    padding: var(--cl-pt, 0) var(--cl-pr, 0) var(--cl-pb, 0) var(--cl-pl, 0);
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(var(--cl-cols-mob, 2), minmax(0, 1fr));
+    gap: var(--cl-gap-mob, 12px);
+
+    @include mq.media-laptop {
+      grid-template-columns: repeat(var(--cl-cols, 5), minmax(0, 1fr));
+      gap: var(--cl-gap, 20px);
+    }
+  }
+
+  // Mobile: one row; --cl-cols-mob boxes in view, the next one peeking in.
+  &--scroll-mobile &__list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(
+      (100% - var(--cl-cols-mob, 2) * var(--cl-gap-mob, 12px)) /
+        (var(--cl-cols-mob, 2) + 0.35)
+    );
+    // Room for the active outline, which the scroll box would clip.
+    padding-block: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    @include mq.media-laptop {
+      grid-template-columns: repeat(var(--cl-cols, 5), minmax(0, 1fr));
+      grid-auto-flow: row;
+      grid-auto-columns: auto;
+      padding-block: 0;
+      overflow-x: visible;
+      scroll-snap-type: none;
+    }
+  }
+}

@@ -1,0 +1,20 @@
+// This file is auto-generated. Do not edit manually.
+export const style = {
+  'wrapper': 'tr-section-builder-wrapper',
+  'root': 'tr-section-builder-root',
+  'content--stack': 'tr-section-builder-content--stack',
+  'content--columns': 'tr-section-builder-content--columns',
+  'hero': 'tr-section-builder-hero',
+  'hero__media': 'tr-section-builder-hero__media',
+  'hero__overlay': 'tr-section-builder-hero__overlay',
+  'hero__overlay--fade-left': 'tr-section-builder-hero__overlay--fade-left',
+  'hero__overlay--fade-bottom': 'tr-section-builder-hero__overlay--fade-bottom',
+  'hero__content-wrapper': 'tr-section-builder-hero__content-wrapper',
+  'hero__content': 'tr-section-builder-hero__content',
+  'hero__content--fade': 'tr-section-builder-hero__content--fade',
+  'hero__content--fade-up': 'tr-section-builder-hero__content--fade-up',
+  'hero__content--stagger': 'tr-section-builder-hero__content--stagger',
+  'hero__controls': 'tr-section-builder-hero__controls',
+  'hero__video--desktop': 'tr-section-builder-hero__video--desktop',
+  'hero__video--mobile': 'tr-section-builder-hero__video--mobile',
+} as const

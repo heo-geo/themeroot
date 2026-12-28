@@ -1,0 +1,8 @@
+@use '../abstracts/theme-colors' as colors;
+
+// Shopify's placeholder_svg_tag drawings have no fill of their own.
+.placeholder-svg {
+  display: block;
+  background-color: colors.$color-placeholder-bg;
+  fill: colors.$color-placeholder-fill;
+}

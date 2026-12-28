@@ -1,0 +1,1 @@
+import{a as e,o as t}from"./tr-chunk-cart-app-DO_E0ZAe.js";function n(n){return{render:function(t){e(t,n)},unmount:function(){t(n)}}}export{n as t};

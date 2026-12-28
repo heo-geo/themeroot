@@ -1,0 +1,71 @@
+{% doc %}
+Renders the product's vendor, optionally linked to the vendor's collection
+page. Reads `closest.product`, falling back to the page's product.
+
+Intentionally not registered in the Builder — it needs a product
+context (`closest.product` or the product page) to render meaningfully.
+
+{% render 'tr-block-product-vendor' %}
+{% enddoc %}
+
+{%- assign block_product = closest.product | default: product -%}
+{%- if block_product.vendor != blank -%}
+  <p class="<% style.Root %>{% if block.settings.text_style == 'label' %} <% style.Root--label %>{% endif %}" style="<% fragments.css %>" {{ block.shopify_attributes }}>
+    {%- if block.settings.link_to_vendor -%}
+      {{- block_product.vendor | link_to_vendor -}}
+    {%- else -%}
+      {{- block_product.vendor -}}
+    {%- endif -%}
+  </p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Vendor",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "link_to_vendor",
+      "label": "Link to vendor page",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "text_style",
+      "label": "Text style",
+      "options": [
+        { "value": "body", "label": "Body" },
+        { "value": "label", "label": "Label: label font in the special button color" }
+      ],
+      "default": "body"
+    },
+    {
+      "type": "header",
+      "content": "Spacing (desktop)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "vendor"
+    },
+    {
+      "type": "header",
+      "content": "Spacing (mobile)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "vendor",
+      "breakpoint": "mobile"
+    },
+    {
+      "$fragment": "border",
+      "var": "vendor"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Vendor"
+    }
+  ]
+}
+{% endschema %}

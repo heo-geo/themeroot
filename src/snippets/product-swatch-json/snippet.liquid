@@ -1,0 +1,24 @@
+{% doc %}
+  Outputs a JSON object of option name → value → `{ color, image }` swatch
+  data, for embedding in a product form's data script.
+
+  @param {product} product - The product whose option swatches to serialize
+
+  @example
+  {% render 'tr-snippet-product-swatch-json', product: product %}
+{% enddoc %}
+
+{
+  {%- for option in product.options_with_values -%}
+    {%- unless forloop.first -%},{%- endunless -%}
+    {{ option.name | json }}: {
+      {%- for value in option.values -%}
+        {%- unless forloop.first -%},{%- endunless -%}
+        {{ value | json }}: {
+          "color": {% if value.swatch.color != blank %}{{ value.swatch.color | json }}{% else %}null{% endif %},
+          "image": {% if value.swatch.image != blank %}{{ value.swatch.image | image_url: width: 64 | json }}{% else %}null{% endif %}
+        }
+      {%- endfor -%}
+    }
+  {%- endfor -%}
+}

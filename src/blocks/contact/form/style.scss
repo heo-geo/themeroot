@@ -1,0 +1,101 @@
+@use '../../../scss/mixins/mq';
+@use '../../../scss/functions/units' as units;
+@use '../../../scss/abstracts/theme-colors' as colors;
+
+.Root {
+  display: block;
+  width: 100%;
+  max-width: var(--contact-form-max-width-mob, none);
+
+  @include mq.media-laptop {
+    max-width: var(
+      --contact-form-max-width,
+      var(--contact-form-max-width-mob, none)
+    );
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--contact-form-gap-mob, 12px);
+
+    @include mq.media-laptop {
+      gap: var(--contact-form-gap, var(--contact-form-gap-mob, 12px));
+    }
+  }
+
+  &__fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--contact-form-gap-mob, 12px);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 0.2s ease;
+    }
+
+    @include mq.media-laptop {
+      gap: var(--contact-form-gap, var(--contact-form-gap-mob, 12px));
+    }
+  }
+
+  &__submit {
+    align-self: var(--contact-form-submit-align-mob, flex-start);
+    width: var(--contact-form-submit-width-mob, auto);
+
+    @include mq.media-laptop {
+      align-self: var(
+        --contact-form-submit-align,
+        var(--contact-form-submit-align-mob, flex-start)
+      );
+      width: var(
+        --contact-form-submit-width,
+        var(--contact-form-submit-width-mob, auto)
+      );
+    }
+
+    :global(.btn) {
+      width: var(--contact-form-submit-width-mob, auto);
+      padding-top: units.rem-calc(20);
+      padding-bottom: units.rem-calc(20);
+      @include mq.media-laptop {
+        width: var(
+          --contact-form-submit-width,
+          var(--contact-form-submit-width-mob, auto)
+        );
+      }
+    }
+
+    :global(.btn):disabled,
+    :global(.btn)[aria-disabled='true'] {
+      cursor: wait;
+      opacity: 0.7;
+    }
+  }
+
+  &__message {
+    padding: units.rem-calc(12) units.rem-calc(16);
+    margin: 0;
+    border-inline-start: 3px solid currentColor;
+
+    &:empty {
+      display: none;
+    }
+
+    &--error {
+      color: var(--color-error, #b42318);
+    }
+
+    &--success {
+      color: var(--color-success, #067647);
+    }
+
+    &--pending {
+      color: colors.$color-text-primary;
+    }
+  }
+
+  &[data-submitting] &__fields,
+  &[data-submitting] &__submit {
+    opacity: 0.5;
+  }
+}

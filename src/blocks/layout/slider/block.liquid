@@ -1,0 +1,77 @@
+{% doc %}
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SLIDER - Swiper-backed carousel of nested content blocks
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Any content block is a slide. Slides-per-view, gap, transition, arrows,
+  scrollbar, loop and autorotate per breakpoint come from the slider
+  fragment (markup in tr-snippet-slider). Products from a collection or
+  recommendations are the Product slider block.
+
+  {% render 'tr-block-layout-slider' %}
+{% enddoc %}
+
+{% render 'tr-snippet-slider-styles' %}
+{% render 'tr-snippet-slider-navigation-styles' %}
+
+{%- capture slides -%}
+  {% content_for 'blocks' %}
+{%- endcapture -%}
+
+{% render 'tr-snippet-slider',
+  block_settings: block.settings,
+  slides: slides,
+  shopify_attributes: block.shopify_attributes
+%}
+
+{% schema %}
+{
+  "name": "Slider",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_tr-block-product-card-root"
+    },
+    {
+      "type": "_tr-block-product-card-mini"
+    },
+    {
+      "type": "_tr-block-layout-simple-group"
+    },
+    {
+      "type": "_tr-block-layout-group"
+    },
+    {
+      "type": "_tr-block-content-heading"
+    },
+    {
+      "type": "_tr-block-content-text"
+    },
+    {
+      "type": "_tr-block-content-button"
+    },
+    {
+      "type": "_tr-block-content-image"
+    },
+    {
+      "type": "_tr-block-layout-spacer"
+    },
+    {
+      "type": "_tr-block-layout-divider"
+    },
+    {
+      "type": "_tr-block-layout-slider"
+    }
+  ],
+  "settings": [
+    {
+      "$fragment": "slider"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Slider"
+    }
+  ]
+}
+{% endschema %}

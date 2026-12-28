@@ -1,0 +1,58 @@
+@use '../../scss/mixins/mq';
+@use '../../scss/functions/units';
+@use '../../scss/abstracts/theme-colors' as colors;
+
+.Root {
+  padding: var(--featured-product-pt, 0) units.rem-calc(16)
+    var(--featured-product-pb, 0);
+
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: units.rem-calc(24);
+    max-width: var(--theme-container, 1512px);
+    margin-inline: auto;
+
+    @include mq.media-tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: units.rem-calc(40);
+      align-items: start;
+    }
+  }
+
+  &__media,
+  &__info {
+    min-width: 0;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: units.rem-calc(16);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: units.rem-calc(28);
+    line-height: 1.2;
+  }
+
+  &__title-link {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__details {
+    color: colors.$color-link;
+  }
+
+  &__placeholder {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}

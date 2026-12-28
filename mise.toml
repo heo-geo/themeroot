@@ -1,0 +1,10 @@
+[tools]
+node = '24.22.3'
+pnpm = '10.26.1'
+'npm:@shopify/cli' = '5.1.0'
+
+[env]
+_.file = '.env'
+
+[settings]
+lockfile = true

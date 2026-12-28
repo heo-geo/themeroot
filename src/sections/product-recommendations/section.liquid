@@ -1,0 +1,199 @@
+{%- comment -%}
+  Product recommendations on any template. On a product page they are for that
+  product; elsewhere for the last product this shopper viewed. Shopify only
+  computes them on the recommendations endpoint, so index.ts fetches this
+  section from it. Without a product to recommend for, or when there are
+  none, the fallback collection shows; with neither the section hides.
+{%- endcomment -%}
+{% liquid
+  assign heading = section.settings.heading
+  assign side_padding = section.settings.padding_horizontal | default: 16
+  assign rail_vars = '--rail-per-view: ' | append: section.settings.columns | append: '; --rail-per-view-mob: ' | append: section.settings.columns_mobile
+  assign rail_products = blank
+  if recommendations.performed? and recommendations.products_count > 0
+    assign rail_products = recommendations.products
+  elsif section.settings.fallback_collection != blank
+    assign rail_products = section.settings.fallback_collection.products
+  endif
+%}
+
+<div
+  class="<% style.Root %>"
+  style="--product-recommendations-ph: {{ side_padding }}px; <% fragments.css %>"
+  data-recommendations
+  data-product-id="{{ product.id }}"
+  data-base-url="{{ routes.product_recommendations_url }}?limit={{ section.settings.products_to_show }}&intent={{ section.settings.intent }}"
+>
+  {%- if rail_products != blank -%}
+    <tr-scroll-rail class="scroll-rail <% style.Root__rail %>" style="{{ rail_vars }}" data-label="{{ heading | escape }}">
+      <div class="<% style.Root__header %>">
+        {%- if heading != blank -%}
+          <h2 class="<% style.Root__heading %>">{{ heading }}</h2>
+        {%- endif -%}
+        <div class="<% style.Root__header-end %>">
+          {%- if section.settings.view_all_label != blank -%}
+            <a class="<% style.Root__view-all %>" href="{{ section.settings.view_all_link | default: routes.all_products_collection_url }}">
+              {{- section.settings.view_all_label -}}
+            </a>
+          {%- endif -%}
+          <div class="<% style.Root__arrows %>">
+            <button type="button" class="<% style.Root__arrow %>" data-rail-prev aria-label="{{ 'accessibility.carousel.previous_slide' | t }}">
+              {%- render 'tr-snippet-icon-chevron', icon_class: '<% style.Root__arrow-icon %> <% style.Root__arrow-icon--prev %>' -%}
+            </button>
+            <button type="button" class="<% style.Root__arrow %>" data-rail-next aria-label="{{ 'accessibility.carousel.next_slide' | t }}">
+              {%- render 'tr-snippet-icon-chevron', icon_class: '<% style.Root__arrow-icon %>' -%}
+            </button>
+          </div>
+        </div>
+      </div>
+      <ul class="scroll-rail__track" data-rail-track>
+        {%- for recommendation in rail_products limit: section.settings.products_to_show -%}
+          <li class="scroll-rail__item">
+            {% content_for 'block',
+              type: '_tr-block-product-card-root',
+              id: 'product-card',
+              closest.product: recommendation,
+              product: recommendation
+            %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </tr-scroll-rail>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Product recommendations",
+  "tag": "section",
+  "class": "js-product-recommendations-section",
+  "disabled_on": { "groups": ["*"] },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "On product pages: recommendations for that product. Elsewhere: for the last product the shopper viewed. Related products are generated automatically; complementary products are chosen in the Search & Discovery app."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You may also like"
+    },
+    {
+      "type": "select",
+      "id": "intent",
+      "label": "Products",
+      "options": [
+        { "value": "related", "label": "Related" },
+        { "value": "complementary", "label": "Complementary" }
+      ],
+      "default": "related"
+    },
+    {
+      "type": "collection",
+      "id": "fallback_collection",
+      "label": "Fallback collection",
+      "info": "Shown when there is no product to recommend for yet, or no recommendations. Leave empty to hide the section then."
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Products per row (desktop)",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Products per row (mobile)",
+      "options": [
+        { "value": "1.2", "label": "1" },
+        { "value": "2.2", "label": "2" }
+      ],
+      "default": "1.2"
+    },
+    {
+      "type": "header",
+      "content": "View all link"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "Label",
+      "info": "Shown beside the heading. Leave blank to hide the link."
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "Link",
+      "info": "Leave blank for all products.",
+      "visible_if": "{{ section.settings.view_all_label != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "$fragment": "section-padding",
+      "var": "product-recommendations",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "label": "Side padding (tablet and up)",
+      "info": "Match the Product main section's side padding to line up their edges.",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_tr-block-product-card-root"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product recommendations",
+      "category": "Product",
+      "blocks": [
+        {
+          "type": "_tr-block-product-card-root",
+          "id": "product-card",
+          "static": true,
+          "blocks": [
+            {
+              "type": "_tr-block-product-card-media"
+            },
+            {
+              "type": "_tr-block-product-card-content",
+              "blocks": [
+                {
+                  "type": "_tr-block-product-card-title"
+                },
+                {
+                  "type": "_tr-block-product-card-price"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+{% doc %}
+Renders the selected variant's SKU. `<tr-product-sku>` updates it when
+the product form in the same section selects another variant. Reads
+`closest.product`, falling back to the page's product.
+
+Intentionally not registered in the Builder — it needs a product
+context (`closest.product` or the product page) to render meaningfully.
+
+{% render 'tr-block-product-sku' %}
+{% enddoc %}
+
+{%- liquid
+  assign block_product = closest.product | default: product
+  assign block_variant = block_product.selected_or_first_available_variant
+-%}
+{%- if block_product != blank -%}
+  <tr-product-sku
+    class="<% style.Root %>"
+    style="<% fragments.css %>"
+    data-product-id="{{ block_product.id }}"
+    {% if block_variant.sku == blank %}hidden{% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {{- 'products.sku.label' | t -}}: <span data-sku-value>{{ block_variant.sku }}</span>
+  </tr-product-sku>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SKU",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Spacing (desktop)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "sku"
+    },
+    {
+      "type": "header",
+      "content": "Spacing (mobile)"
+    },
+    {
+      "$fragment": "padding",
+      "var": "sku",
+      "breakpoint": "mobile"
+    },
+    {
+      "$fragment": "border",
+      "var": "sku"
+    }
+  ],
+  "presets": [
+    {
+      "name": "SKU"
+    }
+  ]
+}
+{% endschema %}

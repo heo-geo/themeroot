@@ -1,0 +1,404 @@
+@use '../abstracts/settings';
+@use '../functions/units';
+@use '../mixins/mq';
+@use '../mixins/typography';
+@use '../abstracts/theme-colors' as colors;
+
+.cart-drawer {
+  // Cart drawer upsell: a side panel from desktop, and inside the drawer
+  // (CartUpsellSlot) below that. Colors come from the cart drawer settings.
+  &__dialog {
+    display: flex;
+  }
+
+  &__panel {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__upsell-panel {
+    display: none;
+  }
+}
+
+$upsell-width: units.rem-calc(440);
+// Blank Cart drawer colors: a tint of the text color over the page background.
+$upsell-panel-bg: color-mix(
+  in srgb,
+  #{colors.$color-text-primary} 6%,
+  #{colors.$color-bg-default}
+);
+$upsell-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+$drawer-slide: 0.4s;
+// Upsell starts unfolding this far into the cart's slide: late enough that the
+// (decelerating) cart is mostly in, early enough to read as one motion.
+$upsell-lag: 0.1s;
+$upsell-open: 0.45s;
+
+.cart-drawer {
+  // Desktop: the panel is always laid out but collapsed to zero width; it
+  // opens (and the dialog widens leftwards) when the upsell has something to
+  // show, and collapses again when it hides. Visibility flips only after the
+  // collapse, so the content stays visible while it slides away.
+  // It only opens once the drawer is open, just behind the cart: sliding both
+  // columns in as one showed the upsell first, as a strip at the screen edge.
+  @include mq.media-laptop {
+    &__dialog {
+      transition:
+        transform $drawer-slide $upsell-ease,
+        max-width 0.5s $upsell-ease;
+    }
+
+    &__dialog.is-open:has(&__upsell-panel > .cart-upsell:not([hidden])) {
+      max-width: units.rem-calc(940);
+      transition:
+        transform $drawer-slide $upsell-ease,
+        max-width $upsell-open $upsell-ease $upsell-lag;
+    }
+
+    &__upsell-panel {
+      display: block;
+      flex: 0 0 0;
+      overflow: hidden;
+      background: var(--upsell-bg, #{$upsell-panel-bg});
+      visibility: hidden;
+      transition:
+        flex-basis 0.5s $upsell-ease,
+        visibility 0s linear 0.5s;
+    }
+
+    &__upsell-panel > .cart-upsell {
+      width: $upsell-width;
+      min-height: 100%;
+      opacity: 0;
+      transform: translateX(units.rem-calc(32));
+      transition:
+        opacity 0.25s ease,
+        transform 0.5s $upsell-ease;
+
+      // Keep the content laid out while the panel collapses around it.
+      &[hidden] {
+        display: flex;
+      }
+    }
+
+    &__dialog.is-open &__upsell-panel:has(> .cart-upsell:not([hidden])) {
+      flex-basis: $upsell-width;
+      overflow-y: auto;
+      visibility: visible;
+      transition:
+        flex-basis $upsell-open $upsell-ease $upsell-lag,
+        visibility 0s $upsell-lag;
+
+      > .cart-upsell {
+        opacity: 1;
+        transform: none;
+        transition:
+          opacity 0.3s ease calc(#{$upsell-lag} + 0.1s),
+          transform $upsell-open $upsell-ease $upsell-lag;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__dialog,
+    &__upsell-panel,
+    &__upsell-panel > .cart-upsell {
+      transition: none !important;
+    }
+  }
+}
+
+.cart-upsell {
+  display: flex;
+  flex-direction: column;
+  gap: units.rem-calc(32);
+  padding: units.rem-calc(24);
+  background: var(--upsell-bg-mob, var(--upsell-bg, #{$upsell-panel-bg}));
+  color: var(
+    --upsell-text-mob,
+    var(--upsell-text, #{colors.$color-text-primary})
+  );
+
+  @include mq.media-laptop {
+    background: var(--upsell-bg, #{$upsell-panel-bg});
+    color: var(--upsell-text, #{colors.$color-text-primary});
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__list[hidden] {
+    display: none;
+  }
+
+  // Shown while a list waits for its first cards (cart-upsell/index.ts).
+  // Scoped to the list: .scroll-rail__track (display: flex) loads later.
+  &__list &__placeholder {
+    display: none;
+  }
+
+  &__list[data-loading] {
+    [data-rail-track] {
+      display: none;
+    }
+
+    .cart-upsell__placeholder {
+      display: flex;
+    }
+
+    .cart-upsell__arrows {
+      visibility: hidden;
+    }
+  }
+
+  &__placeholder-line {
+    width: 90%;
+    height: units.rem-calc(14);
+  }
+
+  // Best sellers and recently viewed: a rail of vertical cards, the image edge
+  // to edge on top and a full-width add button at the bottom.
+  &__rail {
+    --rail-gap-mob: #{units.rem-calc(12)};
+    --rail-gap: #{units.rem-calc(12)};
+    --rail-per-view-mob: 2.3;
+    --rail-per-view: 2.3;
+
+    font-size: units.rem-calc(14);
+
+    .upsell-card {
+      gap: 0;
+      overflow: hidden;
+    }
+
+    .upsell-card__media {
+      border-radius: 0;
+    }
+
+    .upsell-card__body {
+      gap: units.rem-calc(4);
+      padding: units.rem-calc(10) units.rem-calc(12) units.rem-calc(12);
+    }
+
+    .upsell-card__form,
+    .upsell-card__action--disabled {
+      margin-top: auto;
+      padding-top: units.rem-calc(8);
+    }
+
+    .upsell-card__action {
+      width: 100%;
+      min-height: units.rem-calc(36);
+      border-radius: var(--button-primary-border-radius, #{units.rem-calc(4)});
+    }
+  }
+
+  // Recommendations ("Frequently bought together"): a short list of rows, the
+  // thumbnail left, title over price and a compact add button right.
+  &__rail--featured {
+    .scroll-rail__track {
+      flex-direction: column;
+      gap: units.rem-calc(8);
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+
+    .scroll-rail__item {
+      flex: none;
+    }
+
+    // Three rows at most; cards already in the cart are hidden, not counted.
+    .scroll-rail__item:nth-child(n + 4 of :not([hidden])) {
+      display: none;
+    }
+
+    .cart-upsell__arrows {
+      display: none;
+    }
+
+    .upsell-card {
+      flex-direction: row;
+      align-items: center;
+      gap: units.rem-calc(12);
+      padding: units.rem-calc(8);
+    }
+
+    .upsell-card__media {
+      flex: 0 0 units.rem-calc(72);
+      width: units.rem-calc(72);
+      border-radius: units.rem-calc(2);
+    }
+
+    .upsell-card__body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'title action'
+        'price action';
+      align-items: center;
+      column-gap: units.rem-calc(12);
+      row-gap: units.rem-calc(2);
+      padding: 0;
+    }
+
+    .upsell-card__title {
+      grid-area: title;
+    }
+
+    .upsell-card__price {
+      grid-area: price;
+    }
+
+    .upsell-card__form,
+    .upsell-card__action--disabled {
+      grid-area: action;
+      margin: 0;
+      padding: 0;
+    }
+
+    .upsell-card__action {
+      width: auto;
+      padding-inline: units.rem-calc(14);
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: units.rem-calc(12);
+    margin-bottom: units.rem-calc(16);
+  }
+
+  &__heading {
+    @include typography.font-heading;
+
+    margin: 0;
+    font-size: units.rem-calc(18);
+    line-height: 1.2;
+  }
+
+  &__arrows {
+    display: flex;
+    gap: units.rem-calc(4);
+  }
+
+  &__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: units.rem-calc(36);
+    height: units.rem-calc(36);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentcolor;
+      outline-offset: 2px;
+    }
+  }
+
+  &__arrow-icon {
+    width: units.rem-calc(18);
+    height: units.rem-calc(18);
+
+    &--prev {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.cart-app {
+  // Bleeds over the cart-app padding so the background runs edge to edge, and
+  // lines its content up with the items and totals.
+  &__upsell-slot {
+    margin-inline: units.rem-calc(-16);
+
+    > .cart-upsell {
+      padding-inline: units.rem-calc(16);
+    }
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+// With the upsell inside the drawer the whole body scrolls (items, upsell,
+// totals); otherwise the tall upsell squeezes the scrolling item list.
+.cart-app:has(> .cart-app__upsell-slot:not(:empty)) {
+  height: auto;
+  overflow: visible;
+
+  .cart-app__list {
+    flex: none;
+    overflow: visible;
+  }
+}
+
+// The drawer's footer (order note, discount, totals, checkout) stays in view
+// while items and the upsell scroll; the negative margins cover the
+// cart-app padding edge to edge.
+.cart-drawer .cart-app__footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 0 units.rem-calc(-16) units.rem-calc(-16);
+  padding: 0 units.rem-calc(16) units.rem-calc(16);
+  background: var(--color-drawer-background);
+
+  // A gradient, not a box-shadow: a shadow's blur fades out before the edges.
+  &::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: units.rem-calc(12);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.07), transparent);
+    pointer-events: none;
+  }
+
+  > :first-child {
+    border-top: 0;
+  }
+}
+
+.cart-page {
+  // Cart page: the drawer's upsell lists below the cart, one column per list
+  // from laptop up (cart/index.tsx moves them here).
+  &__upsell {
+    margin-top: units.rem-calc(48);
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__upsell > .cart-upsell {
+    border-radius: settings.$card-radius;
+
+    @include mq.media-laptop {
+      display: grid;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+      gap: units.rem-calc(40);
+      padding: units.rem-calc(32);
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}

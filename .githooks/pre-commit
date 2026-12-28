@@ -1,0 +1,11 @@
+#!/bin/sh
+# Installed by `pnpm install` (core.hooksPath). Bypass once with --no-verify.
+check=devops/dist/checks/compiledOutput.js
+if [ ! -f "$check" ]; then
+  exit 0
+fi
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-commit: node is not on PATH, skipping the compiled output check" >&2
+  exit 0
+fi
+exec node "$check"
