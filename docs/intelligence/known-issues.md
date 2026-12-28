@@ -127,6 +127,22 @@ once it is fixed; record a new one with the file or feature it affects.
   shop section, and the fetch injects that wrapper's `innerHTML`.
 - **`listenForNewSections()` loads a new section's script but doesn't call its
   `onInit`**; the section's own `sectionInit` must register.
+- **`pnpm dev:inspect` can answer 401 on Shopify's product and search JSON.**
+  With Shopify CLI 5.2.9 (December 2026), `/products.json`,
+  `/products/<handle>.js` and `/search/suggest.json` on `127.0.0.1:9292`
+  returned "The access token provided is expired, revoked, malformed, or
+  invalid": the CLI proxy adds its own token to them. The inspector's product
+  list then shows "Error: HTTP 401" and predictive search fails, while the cart
+  works. It isn't a theme bug. To use the inspector, open the theme's share
+  preview link and run this in the console (again after each reload):
+
+  ```js
+  document.head.append(
+    Object.assign(document.createElement('script'), {
+      src: 'https://cdn.shopify.com/storefront/standard-events-inspector.js',
+    })
+  )
+  ```
 - **Chrome DevTools MCP needs a running Chrome on port 9222**; run
   `/chrome-preview` (Codex: `.agents/skills/chrome-preview/SKILL.md`) first.
 - **The library pages need two store pages.** A new store needs pages with the
