@@ -16,12 +16,13 @@ import {
   isOverlayOpenDetail,
   clearOverlayHash,
   parseOverlayHash,
+  isThemeEditor,
+  findOverlayDialog,
+  findOverlayTrigger,
 } from '../../core/features/hash-overlay/events'
 
 const getModal = (section: HTMLElement, modalId: string): HTMLElement | null =>
-  section.querySelector<HTMLElement>(
-    `.js-modal-dialog[data-modal-id="${CSS.escape(modalId)}"]`
-  )
+  findOverlayDialog(section, 'modal', modalId)
 
 const findModalByBlockId = (
   section: HTMLElement,
@@ -32,9 +33,7 @@ const findModalByBlockId = (
   )
 
 const findTriggerFallback = (modalId: string): HTMLElement | undefined =>
-  document.querySelector<HTMLElement>(
-    `a[href$="#theme-modal-${CSS.escape(modalId)}"]`
-  ) ?? undefined
+  findOverlayTrigger('modal', modalId)
 
 sectionInit('js-modals-section', {
   onInit: (section) => {
@@ -226,9 +225,12 @@ sectionInit('js-modals-section', {
       }
     )
 
-    // Reopen a modal still named in the hash: a Theme Editor re-render runs
-    // onInit again and would close it.
-    const initialHash = parseOverlayHash(location.hash)
+    // A Theme Editor re-render runs onInit again and would close a modal still
+    // named in the hash. On the storefront the core opens it once from the URL;
+    // opening it here too closed and reopened it, which dropped the hash.
+    const initialHash = isThemeEditor()
+      ? parseOverlayHash(location.hash)
+      : undefined
     if (initialHash?.kind === 'modal') {
       openModal(initialHash.id, findTriggerFallback(initialHash.id))
     }

@@ -8,12 +8,13 @@ import {
   isOverlayOpenDetail,
   clearOverlayHash,
   parseOverlayHash,
+  isThemeEditor,
+  findOverlayDialog,
+  findOverlayTrigger,
 } from '../hash-overlay/events'
 
 const getDrawer = (root: HTMLElement, drawerId: string): HTMLElement | null =>
-  root.querySelector<HTMLElement>(
-    `.js-drawer-dialog[data-drawer-id="${CSS.escape(drawerId)}"]`
-  )
+  findOverlayDialog(root, 'drawer', drawerId)
 
 const findDrawerByBlockId = (
   root: HTMLElement,
@@ -24,9 +25,7 @@ const findDrawerByBlockId = (
   )
 
 const findTriggerFallback = (drawerId: string): HTMLElement | undefined =>
-  document.querySelector<HTMLElement>(
-    `a[href$="#theme-drawer-${CSS.escape(drawerId)}"]`
-  ) ?? undefined
+  findOverlayTrigger('drawer', drawerId)
 
 export const initDrawerDialogs = (root: HTMLElement): (() => void) => {
   const ns = makeEventNamespace()
@@ -215,9 +214,12 @@ export const initDrawerDialogs = (root: HTMLElement): (() => void) => {
     }
   })
 
-  // Reopen a drawer still named in the hash: a Theme Editor re-render runs
-  // onInit again and would close it.
-  const initialHash = parseOverlayHash(location.hash)
+  // A Theme Editor re-render runs onInit again and would close a drawer still
+  // named in the hash. On the storefront the core opens it once from the URL;
+  // opening it here too closed and reopened it, which dropped the hash.
+  const initialHash = isThemeEditor()
+    ? parseOverlayHash(location.hash)
+    : undefined
   if (initialHash?.kind === 'drawer') {
     openDrawer(initialHash.id, findTriggerFallback(initialHash.id))
   }

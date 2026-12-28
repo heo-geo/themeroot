@@ -18,7 +18,8 @@
 {% enddoc %}
 
 {% liquid
-  assign panel_id = 'theme-drawer-' | append: block.settings.drawer_id
+  # Element ids can't hold spaces; the script matches data-drawer-id to links in normalized form.
+  assign panel_id = block.settings.drawer_id | handleize | prepend: 'theme-drawer-'
   assign panel_title_id = panel_id | append: '-title'
 
   assign css_vars = '--drawer-margin-mob: ' | append: block.settings.margin_mobile | append: 'px'
@@ -38,7 +39,7 @@
   aria-labelledby="{{ panel_title_id }}"
   aria-hidden="true"
   class="tr-block-overlay-drawer-Root js-drawer-dialog"
-  data-drawer-id="{{ block.settings.drawer_id }}"
+  data-drawer-id="{{ block.settings.drawer_id | escape }}"
   style="{{ css_vars }}"
   {{ block.shopify_attributes }}
 >
@@ -79,7 +80,7 @@
       "type": "text",
       "id": "drawer_id",
       "label": "Drawer ID",
-      "info": "Unique across the page. Triggers link to it via #theme-drawer-<id>.",
+      "info": "Unique across the page. Triggers link to it via #theme-drawer-<id>; case, spaces and accents don't matter (Size guide opens from #theme-drawer-size-guide).",
       "default": "drawer-1"
     },
     {

@@ -17,7 +17,8 @@
 {% enddoc %}
 
 {% liquid
-  assign panel_id = 'theme-modal-' | append: block.settings.modal_id
+  # Element ids can't hold spaces; the script matches data-modal-id to links in normalized form.
+  assign panel_id = block.settings.modal_id | handleize | prepend: 'theme-modal-'
   assign panel_title_id = panel_id | append: '-title'
   assign css_vars = '--modal-width: ' | append: block.settings.width | append: 'px'
   assign css_vars = css_vars | append: '; --modal-radius: ' | append: block.settings.border_radius | append: 'px'
@@ -30,7 +31,7 @@
   aria-labelledby="{{ panel_title_id }}"
   aria-hidden="true"
   class="<% style.Root %> js-modal-dialog"
-  data-modal-id="{{ block.settings.modal_id }}"
+  data-modal-id="{{ block.settings.modal_id | escape }}"
   {{ block.shopify_attributes }}
 >
   <div class="<% style.Root__panel %> js-modal-panel" style="{{ css_vars }}">
@@ -70,7 +71,7 @@
       "type": "text",
       "id": "modal_id",
       "label": "Modal ID",
-      "info": "Unique across the page. Triggers link to it via #theme-modal-<id>.",
+      "info": "Unique across the page. Triggers link to it via #theme-modal-<id>; case, spaces and accents don't matter (Size guide opens from #theme-modal-size-guide).",
       "default": "modal-1"
     },
     {
