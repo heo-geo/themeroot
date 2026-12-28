@@ -261,6 +261,8 @@ const compileSectionStyles = async (
     // Compile SCSS → CSS
     const compiledResult = sass.compile(inputPath, {
       style: 'compressed',
+      // Non-ASCII CSS would get a BOM, which breaks the first selector inline.
+      charset: false,
       loadPaths: [path.dirname(inputPath), paths.src.core],
     })
 

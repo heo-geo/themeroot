@@ -64,7 +64,10 @@ export const bundlePackages = async () => {
     for (const pkg of Object.keys(dependencies)) {
         const entries = [
             { specifier: pkg, subPath: undefined },
-            ...(PACKAGE_SUBPATHS[pkg] ?? []).map((sub) => ({ specifier: `${pkg}/${sub}`, subPath: sub })),
+            ...(PACKAGE_SUBPATHS[pkg] ?? []).map((sub) => ({
+                specifier: `${pkg}/${sub}`,
+                subPath: sub,
+            })),
         ];
         for (const { specifier, subPath } of entries) {
             const fileName = getFileName(pkg, subPath);

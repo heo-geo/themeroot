@@ -100,6 +100,8 @@ const compileBlockStyles = async (block) => {
     try {
         const compiled = sass.compile(inputPath, {
             style: 'compressed',
+            // Non-ASCII CSS would get a BOM, which breaks the first selector inline.
+            charset: false,
             loadPaths: [path.dirname(inputPath), paths.src.core],
         });
         const classMap = new Map();

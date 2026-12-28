@@ -14,8 +14,7 @@ const extractJson = (raw: string): string => {
 }
 
 type CliOutput =
-  | { ok: true; result: Record<string, unknown> }
-  | { ok: false; message: string }
+  { ok: true; result: Record<string, unknown> } | { ok: false; message: string }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)

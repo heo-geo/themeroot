@@ -675,15 +675,13 @@ const checkTemplateSettings = (): Violation[] => {
           `${dir}/${name}`,
           parseThemeJson(fs.readFileSync(file, 'utf-8')),
           schemaOf
-        ).map(
-          (message): Violation => ({
-            rule: 'template-settings',
-            severity: 'error',
-            file: rel(file),
-            line: 1,
-            message,
-          })
-        )
+        ).map((message): Violation => ({
+          rule: 'template-settings',
+          severity: 'error',
+          file: rel(file),
+          line: 1,
+          message,
+        }))
       })
   })
 }

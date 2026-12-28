@@ -86,9 +86,10 @@ export const bundlePackages = async (): Promise<void> => {
   for (const pkg of Object.keys(dependencies)) {
     const entries: SpecifierEntry[] = [
       { specifier: pkg, subPath: undefined },
-      ...(PACKAGE_SUBPATHS[pkg] ?? []).map(
-        (sub): SpecifierEntry => ({ specifier: `${pkg}/${sub}`, subPath: sub })
-      ),
+      ...(PACKAGE_SUBPATHS[pkg] ?? []).map((sub): SpecifierEntry => ({
+        specifier: `${pkg}/${sub}`,
+        subPath: sub,
+      })),
     ]
 
     for (const { specifier, subPath } of entries) {
