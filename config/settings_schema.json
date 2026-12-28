@@ -1826,7 +1826,7 @@
         "id": "google_analytics_id",
         "label": "Measurement ID",
         "placeholder": "G-XXXXXXXXXX",
-        "info": "Loads the Google tag (gtag.js) on every storefront page. Leave blank to disable. Not loaded in the theme editor."
+        "info": "Loads the Google tag (gtag.js) on storefront pages once the shopper's privacy choices allow analytics (Customer Privacy API). Leave blank to disable. Not loaded in the theme editor."
       },
       {
         "type": "header",

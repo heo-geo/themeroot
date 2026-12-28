@@ -52,15 +52,36 @@
 -%}
 {%- if google_analytics_id != blank -%}
   {%- comment -%}
+    Loaded only once the Customer Privacy API allows analytics; waits for
+    DOMContentLoaded because Shopify.loadFeatures comes from content_for_header.
     gtag must stay a function declaration: it pushes `arguments`.
   {%- endcomment -%}
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ google_analytics_id | url_encode }}"></script>
   <script>
-    window.dataLayer = window.dataLayer || []
-    function gtag() {
-      window.dataLayer.push(arguments)
-    }
-    gtag('js', new Date())
-    gtag('config', {{ google_analytics_id | json }})
+    document.addEventListener('DOMContentLoaded', () => {
+      const measurementId = {{ google_analytics_id | json }}
+      let loaded = false
+      const loadGoogleTag = () => {
+        if (loaded || !window.Shopify?.customerPrivacy?.analyticsProcessingAllowed()) return
+        loaded = true
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId)
+        document.head.append(script)
+        window.dataLayer = window.dataLayer || []
+        function gtag() {
+          window.dataLayer.push(arguments)
+        }
+        window.gtag = gtag
+        gtag('js', new Date())
+        gtag('config', measurementId)
+      }
+      document.addEventListener('visitorConsentCollected', loadGoogleTag)
+      window.Shopify?.loadFeatures?.(
+        [{ name: 'consent-tracking-api', version: '1.0' }],
+        (error) => {
+          if (!error) loadGoogleTag()
+        }
+      )
+    })
   </script>
 {%- endif -%}
